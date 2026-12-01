@@ -290,3 +290,22 @@ select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
   .top nav .home-link{display:none}
   .card{padding:14px}
 }
+
+/* ---- v3: QB scenarios, availability, team context and history */
+.scn{padding:12px;border:1px solid var(--gold);border-radius:10px}
+.scn h3{margin-bottom:8px}
+.scn h4,.more-body h4,.season-acc h4{margin:10px 0 4px}
+.scn ul,.rows{list-style:none;padding:0;margin:0}
+.card .scn li,.rows li,.card .rows li{border-top:1px solid var(--line);margin:0;padding:8px 0;font-size:14px;overflow-wrap:anywhere}
+.scn-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.scn-p{margin-left:auto;font-weight:700}
+.why ul{margin:4px 0}
+.rows dl{margin:6px 0 0}
+.rows dl div{display:flex;justify-content:space-between;gap:12px}
+.rows dt{color:var(--muted)}.rows dt::first-letter{text-transform:uppercase}
+.rows dd{margin:0;text-align:right}
+.season-acc:not(:empty){margin-top:20px;border-top:1px solid var(--line)}
+.history{display:grid;gap:8px}
+.drop-body{padding:0 14px 14px}
+.table-fit{overflow-x:auto}
+.record-grid>*{min-width:0}
