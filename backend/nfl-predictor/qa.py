@@ -38,7 +38,7 @@ def run(payload: dict, games: list[dict], now: datetime, rosters: dict, injuries
     add('Standings: wins equal losses league-wide', w == l, f'{w} wins, {l} losses')
     add('Standings: every played game counted', w + ties == played_reg, f'{played_reg} games played, {w} wins + {ties} ties')
     up = payload['upcoming']
-    unpicked = [g['game_id'] for g in up if not g['prediction'] and g['prediction_status'] != 'waiting for prior results']
+    unpicked = [g['game_id'] for g in up if not g['prediction'] and g['prediction_status'] not in ('waiting for prior results', 'too close to kickoff')]
     add('Picks: every game in the next 8 days has a locked pick', not unpicked, ', '.join(unpicked) or f'{len(up)} games')
     late = [p['game_id'] for p in list(opening.values()) + list(finals.values()) if p['created_at'] >= p['kickoff']]
     add('Picks: every stored pick was made before kickoff', not late, ', '.join(late) or f'{len(opening)} opening, {len(finals)} final')
@@ -48,6 +48,8 @@ def run(payload: dict, games: list[dict], now: datetime, rosters: dict, injuries
     add('Picks: no final pick locked late', not late_f, ', '.join(late_f[-5:]) or f'{len(finals)} finals on time', warn_only=True)
     ranged = [g['game_id'] for g in up if g['prediction'] and (not 0.5 <= g['prediction']['win_probability'] <= 1)]
     add('Picks: probabilities between 50% and 100%', not ranged, ', '.join(ranged) or 'ok')
+    rr = payload.get('run_records') or {}
+    add('Runs: inputs saved for every open game', not rr.get('failed'), ', '.join(rr.get('failed') or []) or f"{rr.get('saved', 0)} saved", warn_only=True)
     final_ids = {g['game_id'] for g in games if g['played']}
     should_grade = sum((1 for p in stored.values() if p['game_id'] in final_ids and p['created_at'] < p['kickoff']))
     graded = payload['live_record']['overall']['games']
