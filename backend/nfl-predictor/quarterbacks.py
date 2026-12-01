@@ -250,13 +250,18 @@ def situation(team: str, week: int, depth: dict, report: dict | None, tracker, s
             'primary_id': primary['id'], 'options': options}
 
 
-def add_numbers(team: str, qb: dict, tracker, evidence: dict, season: int) -> dict:
+def add_numbers(team: str, qb: dict, tracker, evidence: dict, season: int, starts: dict | None=None) -> dict:
+    # Each QB uses his own recent form, so a backup never gets the starter's.
+    def numbers(pid):
+        form = model.hot_qb((starts or {}).get(pid, []))['elo']
+        return {'elo': round(change_elo(team, pid, tracker, evidence, season) + form, 1), 'form_elo': form}
+
     if qb.get('available'):
-        qb['elo'] = change_elo(team, qb['id'], tracker, evidence, season)
+        qb.update(numbers(qb['id']))
         qb['evidence'] = describe(team, qb['id'], tracker, evidence)
         qb['evidence_missing'] = bool(tracker.share(team, qb['id'])) and not evidence['available']
         for o in qb['options']:
-            o['elo'] = change_elo(team, o['id'], tracker, evidence, season)
+            o.update(numbers(o['id']))
             o['evidence'] = describe(team, o['id'], tracker, evidence)
     return qb
 

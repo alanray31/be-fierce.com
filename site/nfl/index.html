@@ -6,7 +6,7 @@
 <meta name="description" content="Be Fierce NFL Predictor: hourly-updated win probabilities with QB, injury and roster tracking, plus a pregame forecast. Final picks locked 2 hours before kickoff and graded in public.">
 <meta name="theme-color" content="#0a0a0a">
 <title>NFL Predictor | Be Fierce Sports</title>
-<link rel="stylesheet" href="/nfl/style.css?v=4">
+<link rel="stylesheet" href="/nfl/style.css?v=5">
 </head>
 <body data-app="bf-nfl-app">
 <a class="skip" href="#main">Skip to content</a>
@@ -155,7 +155,7 @@
     <h2 id="method-h">How predictions work</h2>
     <ol class="how">
       <li><b>Team strength.</b> Every team has an Elo rating built from every game result since 1999. Wins against strong teams by wide margins raise it most.</li>
-      <li><b>This game.</b> The home team gets a home-field edge (none at neutral sites). A team's recent form and a new starting QB can change the rating gap. The QB change depends on his passing results, and small samples count less.</li>
+      <li><b>This game.</b> The home team gets a home-field edge (none at neutral sites). Team and QB form, clinched playoff places, missing regulars, age, time played and a new starting QB can change the rating gap. The QB change depends on his passing results, and small samples count less.</li>
       <li><b>Probability, margin and score.</b> The rating gap gives each team's win chance (the two add to 100%) and the expected margin. Each team's scoring this season sets the projected total.</li>
       <li><b>Confidence and flags.</b> Confidence comes from the probability: Toss-up is under 55%, Lean is 55% to under 65%, Solid is 65% to under 75%, and Strong is 75% or more. It drops one step when an input is missing or uncertain. Conditional means a starting QB is not settled and the scenarios cannot be reliably weighed. Flags list what could change the outlook: QB status, key injuries, rest, travel, roster moves and, shortly before kickoff, severe weather.</li>
       <li><b>Locked and graded.</b> An opening pick is saved when a game enters the 8-day window, and a final pick 2 hours before kickoff. Both are stored unchanged; the final pick is graded against the final score.</li>
@@ -175,7 +175,7 @@
   <a href="/">BE <b>FIERCE</b> Sports</a>
   <span>NFL Predictor · <span id="model-version">model</span></span>
 </footer>
-<script src="/nfl/menu.js?v=4" defer></script>
-<script src="/nfl/app.js?v=4" defer></script>
+<script src="/nfl/menu.js?v=5" defer></script>
+<script src="/nfl/app.js?v=5" defer></script>
 </body>
 </html>

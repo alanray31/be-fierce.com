@@ -58,7 +58,7 @@ def build(g: dict, kickoff: datetime, now: datetime, qb: dict, injuries: dict, i
             if a['name'] == qb_name and a['status'] == 'Questionable':
                 continue
             if a['status'] in ('Out', 'Doubtful'):
-                add('key_injury', 'medium', f"{g[side]}: {a['name']} ({a['position']}, {a['impact']}) listed {a['status']}.", g[side])
+                add('key_injury', 'medium', f"{g[side]}: {a['name']} ({a['position']}, {a['impact']}) listed {a['status']}.", g[side], model_input=True)
             elif a['status'] == 'Questionable':
                 add('key_injury', 'low', f"{g[side]}: {a['name']} ({a['position']}, {a['impact']}) listed Questionable.", g[side])
     for f in factors or []:
