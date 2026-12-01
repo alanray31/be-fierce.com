@@ -73,6 +73,7 @@ def run(payload: dict, games: list[dict], now: datetime, rosters: dict, injuries
         add('Fresh: news checked for every upcoming game in the last 24 h', checked == total, f'{checked} of {total} games', warn_only=True)
         down = [o['name'] + (f" ({o['games_checked']} of {o['games_total']} games)" if 'games_total' in o else '') for o in nw.get('outlets', []) if o['failed']]
         add('Fresh: every news source checked', not down, 'incomplete: ' + ', '.join(down) if down else 'all working', warn_only=True)
+        add('Fresh: snap counts loaded', (src.get('snap_counts') or {}).get('available') is not False or not week or week < 3, (src.get('snap_counts') or {}).get('source_updated') or 'unavailable; age, time played and missing regulars are not used', warn_only=True)
         ps = src.get('player_stats') or {}
         tw = ps.get('through_week')
         add('Fresh: player stats include last completed week', not ps.get('available') or not week or (tw or 0) >= week - 2, f'through week {tw}, current week {week}', warn_only=True)

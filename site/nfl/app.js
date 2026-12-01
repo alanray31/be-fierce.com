@@ -85,7 +85,7 @@
         chips.push(`<span class="chip ${ht.tag}" title="Last ${ht.games} games: ${ht.points > 0 ? '+' : ''}${ht.points} points per game vs. what Elo expected. Adjustment capped at ±25 Elo.">${ht.tag === 'hot' ? '🔥' : '🧊'} ${esc(t)} ${ht.tag} · ${ht.elo > 0 ? '+' : ''}${Math.round(ht.elo)} Elo</span>`);
       }
       if (hq.tag) {
-        chips.push(`<span class="chip ${hq.tag}" title="ANY/A in the last 3 starts vs. his season average. Shown for context; not weighted (no backtest gain).">${hq.tag === 'hot' ? '🔥' : '🧊'} ${esc(t)} QB ${esc(hq.name)} ${hq.tag} · ANY/A ${hq.recent} vs ${hq.season}</span>`);
+        chips.push(`<span class="chip ${hq.tag}" title="ANY/A in the last 3 starts vs. his season average. Counts 2 Elo per ANY/A in that QB's effect, capped at ±25.">${hq.tag === 'hot' ? '🔥' : '🧊'} ${esc(t)} QB ${esc(hq.name)} ${hq.tag} · ANY/A ${hq.recent} vs ${hq.season}</span>`);
       }
     }
     for (const s of ['away', 'home']) {
@@ -270,7 +270,7 @@
       const rows = q.options.map((o) => {
         const p = o.home_win_probability == null ? null : s === 'home' ? o.home_win_probability : 1 - o.home_win_probability;
         const ev = o.evidence || {};
-        const effect = `Effect on ${esc(team)}: ${o.elo ? `${signed(o.elo, 0)} Elo` : 'none'}. He started ${esc(ev.recent_starts)} of the team's last ${esc(ev.recent_games)} games.`;
+        const effect = `Effect on ${esc(team)}: ${o.elo ? `${signed(o.elo, 0)} Elo${o.form_elo ? `, including ${signed(o.form_elo, 1)} for recent form` : ''}` : 'none'}. He started ${esc(ev.recent_starts)} of the team's last ${esc(ev.recent_games)} games.`;
         return `<li><div class="scn-top"><b>${o.role === 'starter' ? 'Starter plays' : 'Backup starts'}: ${esc(o.player)}</b><span class="vf">${esc(BASIS[o.basis] || o.basis)}</span>
             <span class="scn-p">${p == null ? 'Not projected' : `${esc(team)} ${pct(p)}`}</span></div>
           <p>${esc(o.assumption)}${o.changes_pick ? ` <b>The pick would be ${esc(o.predicted_winner)}.</b>` : ''}</p>
@@ -318,7 +318,7 @@
     const team = (s) => {
       const a = g.availability[s];
       const old = a.state === 'not_recent' ? `Week ${a.report_week} ` : '';
-      const rows = a.players.map((p) => `<li><b>${esc(p.name)}</b> (${esc(p.position)}, ${esc(p.impact)})${p.injury ? `: ${esc(p.injury)}` : ''}
+      const rows = a.players.map((p) => `<li><b>${esc(p.name)}</b> (${esc(p.position)}${p.age ? `, age ${esc(p.age)}` : ''}${p.snap_share != null ? `, plays ${pct(p.snap_share)} of snaps` : ''}; ${esc(p.impact)})${p.injury ? `: ${esc(p.injury)}` : ''}
         <dl><div><dt>${esc(old)}practice</dt><dd>${esc(p.practice || 'Not listed')}</dd></div>
         <div><dt>${esc(old)}game status</dt><dd>${esc(p.game_status || 'Not listed')}</dd></div>
         <div><dt>Game-day inactive</dt><dd>${p.inactive.value ? `${esc(p.inactive.value)} (confirmed)<br>${sourceLine(p.inactive.source, p.inactive.source_updated)}` : 'Not available'}</dd></div></dl></li>`).join('');

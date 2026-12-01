@@ -1,13 +1,15 @@
 """Explain each forecast and build the record saved with each pick."""
 from __future__ import annotations
 import logging
+import athletics
 import model
+import playoffs
 
 LOG = logging.getLogger()
 
 
 def factors(g: dict, cand: dict, hot: dict, qb: dict, form: dict | None, pass_defense: dict, schedule: list[dict],
-            weather: dict, sources: dict) -> list[dict]:
+            weather: dict, sources: dict, standing: dict, body: dict) -> list[dict]:
     """List the inputs. effect_elo is positive when it helps the home team."""
     out = []
     h, a = g['home'], g['away']
@@ -32,6 +34,25 @@ def factors(g: dict, cand: dict, hot: dict, qb: dict, form: dict | None, pass_de
                          'conditional': f'Depends on an unconfirmed starter. Assumes {names}.'}.get(
                              cand['forecast_type'], f'Projected: {names}.'),
         parts['qb'], 'Depth charts, injury reports, rosters and player stats via nflverse', sources.get('depth'), known)
+    notes = [n for s in ('away', 'home') if (n := playoffs.describe(g[s], standing[s]))]
+    if notes or (g['game_type'] == 'REG' and g['week'] >= playoffs.FIRST_WEEK):
+        add('Clinched playoff place', ('. '.join(notes) + '.' if notes else 'Neither team has mathematically clinched.')
+            + (' Teams that had clinched did worse than expected.' if parts['clinch'] else ''), parts['clinch'], *results)
+    prof, gone = body['profile'], body['missing']
+    ready = bool(prof['home'] and prof['away'])
+    snap = (athletics.SOURCE, sources.get('snaps'))
+    listed = None not in gone.values()
+    add('Missing regulars', '; '.join(f'{g[s]} is missing {gone[s]:.1f} full-time players' for s in ('away', 'home'))
+        + '. Based on usual snap share for non-QBs listed Out or Doubtful so far this week.' if listed else
+        'Unavailable until both teams have a report for this week and at least 2 games of snap counts.',
+        parts['injuries'] if listed else None,
+        'Official NFL injury report and snap counts via nflverse', sources.get('injuries'), listed)
+    add('Average age', '; '.join(f"{g[s]} {prof[s]['age']:.1f}" for s in ('away', 'home'))
+        + '. Regulars only, weighted by playing time.' if ready else 'Unavailable until both teams have played 2 games.',
+        parts['age'] if ready else None, *snap, ready)
+    add('Time played', '; '.join(f"{g[s]} {prof[s]['snaps']:.0f} snaps per regular per game" for s in ('away', 'home'))
+        + '. This season, before this game.' if ready else 'Unavailable until both teams have played 2 games.',
+        parts['workload'] if ready else None, *snap, ready)
     for off, dfn in (('away', 'home'), ('home', 'away')):
         fo, fd = (form or {}).get(off) or {}, (form or {}).get(dfn) or {}
         o, d = fo.get('off_epa_per_play'), fd.get('def_epa_per_play')
@@ -71,7 +92,7 @@ def pick_record(g_out: dict, sources: dict, trail: dict) -> dict:
         av = g_out['availability'][s]
         players[s] = {'state': av['state'], 'report_week': av['report_week'], 'source_updated': av['source_updated'],
                       'checked_at': av['checked_at'],
-                      'players': [{k: p[k] for k in ('name', 'position', 'impact', 'practice', 'game_status')}
+                      'players': [{k: p[k] for k in ('name', 'position', 'impact', 'practice', 'game_status', 'age', 'snap_share')}
                                   | {'inactive': p['inactive']['value']}
                                   for p in av['players'] if p['game_status'] or p['practice'] or p['inactive']['value']]}
     return {'qb_news': g_out['qb_news'], 'reasons': g_out['reasons'], 'factors': g_out['factors'], 'qb': qb, 'availability': players,

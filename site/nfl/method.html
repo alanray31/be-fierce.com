@@ -6,7 +6,7 @@
 <meta name="description" content="How the Be Fierce NFL Predictor works: model, data sources, update schedule, grading and limitations.">
 <meta name="theme-color" content="#0a0a0a">
 <title>Methodology &amp; sources | Be Fierce NFL Predictor</title>
-<link rel="stylesheet" href="/nfl/style.css?v=4">
+<link rel="stylesheet" href="/nfl/style.css?v=5">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -58,6 +58,13 @@
       <li><b>Weighted forecasts:</b> scenarios are combined only when at least 30 past QBs had the same injury listing and had started the previous game (2016–2025). Questionable QBs started 31 of 34 times after full practice, 59 of 112 after limited practice, and 99 of 169 overall. The overall rate is used only when practice status is missing. These rates can change over time.</li>
       <li><b>Conditional forecasts:</b> there are too few past cases for Doubtful QBs (0 of 27 started) and Questionable QBs who missed practice (9 of 23). These and other unsettled cases use a stated assumption, not an invented likelihood. If both teams have an unsettled QB, weighted forecasts treat the two decisions as independent.</li>
       <li><b>Effect of a QB change:</b> this applies when other QBs started any of the team's last 4 games. It depends on the QB's share of those starts and how his EPA per dropback this season and last compares with the recent starters. The base penalty is halved for a usual starter, meaning no other QB has more starts for the team this season. Small samples move toward the league average, and fewer than 200 dropbacks is marked low confidence. In 821 games from 2021–2025 with a recent QB change, log loss was 0.6310 (0.6381 with the old flat penalty), the Brier score was 0.2205 (0.2234), and correct picks rose from 519 to 532. In the 237 of those games that included a QB with no recent starts, log loss was 0.6115 (0.6192), but correct picks fell from 161 to 158. This test was used while the method was being developed, so live results matter more.</li>
+      <li><b>Hot and cold:</b> a hot or cold team can move its rating by up to 25 Elo, based on its last 4 games. Each QB also gets 2 Elo for each point his ANY/A (adjusted net yards per attempt) over his last 3 starts is above or below his season average, up to ±25. He needs at least 4 starts. A backup uses his own form, not the starter's.</li>
+      <li><b>Clinched teams:</b> a team that has clinched a playoff place loses 60 Elo, and a team that has clinched the No. 1 seed loses another 100. They did worse than Elo expected, possibly because they rest players. From 2021–2025, teams that had clinched when their opponent had not won 62% of 78 games; the model expected 73%. Evidence for the extra No. 1 seed penalty is limited: 16 games from 2002–2020 where only one team had clinched it, 3 of them from 2013–2020, and 2 from 2021–2025. Only places that are certain without tiebreakers count, so some are missed.</li>
+      <li><b>Missing regulars:</b> each full-time non-QB listed Out or Doubtful costs 15 Elo, scaled by his usual share of snaps. This starts once both teams have a report for this week.</li>
+      <li><b>Age and time played:</b> a team loses 5 Elo for each year its regulars are older on average, and 1 Elo for each extra snap they play per game. Regulars have played at least half the snaps. These factors and hot/cold QBs were added by request, not because they improved the tests.</li>
+      <li><b>Test of elo-1.5:</b> in 1,420 games from 2021–2025, log loss was 0.6288 (0.6319 for elo-1.4), but correct picks fell from 922 to 917. In the first 178 games of 2026, log loss was 0.6200 (0.6198), and correct picks rose from 112 to 115. With only the clinch and missing regulars factors, log loss was 0.6286 with 919 correct in 2021–2025, and 0.6173 with 118 correct in 2026. No 2026 game had a clinched team.</li>
+      <li><b>Tested but not used:</b> birthplaces, home edge, current playoff position, extra playoff home field, rest, travel, short weeks, byes, altitude, experience, recent workload, young QBs, and Questionable or missed-practice listings did not improve 2013–2020 log loss by the required 0.001. Home edge was a rough stand-in for crowds because there is no attendance data. Wikidata has birthplaces, not hometowns. QB age over 35 looked helpful in 2013–2020, but made 2021–2025 worse. Other model types also did not pass.</li>
+      <li><b>Arrest records:</b> never collected or used. An arrest is not proof of wrongdoing and does not measure athletic ability.</li>
       <li><b>Conflicting starter data:</b> if the schedule lists a starter who had no dropbacks, the model uses the QB who had the most. The card shows recent conflicts, and the data checks count them all. Those games are left out of the backup-QB accuracy groups and counted as not known.</li>
       <li><b>Team context:</b> this low-confidence section has no effect on forecasts. It separates facts and attributed headlines from interpretation. Public data cannot measure unity or morale.</li>
       <li>A player is never assumed out because of a rumor or a missed practice. Only the official game designation counts.</li>
@@ -101,8 +108,8 @@
   <section id="limits" aria-labelledby="limits-h">
     <h2 id="limits-h">Limitations</h2>
     <ul>
-      <li>Elo knows only results, home field, QB changes and recent form. It cannot see scheme changes, many injuries, motivation, coaching decisions, or how well a QB fits the offense or matchup.</li>
-      <li>Non-QB injuries, weather, rest and travel are shown as flags but are not weighted. Rest showed no gain in backtests, and the others are not modeled.</li>
+      <li>The model uses results, home field, QBs, form, clinched places, missing regulars, age and time played. It cannot see scheme changes, injuries missing from the reports, motivation, coaching decisions, or how well a QB fits the offense or matchup.</li>
+      <li>Weather, rest and travel are shown but do not change the forecast. Questionable players do not change it either, except for QBs. Weather is not modeled; rest and travel did not help enough in tests.</li>
       <li>Projected scores started with model elo-1.3 and their error is tracked from then on. The projected total uses only season scoring rates, so it is rougher than the margin.</li>
       <li>Live in-game scores are not tracked. Games show as in progress until the final score is published, usually within a few hours.</li>
       <li>Depth charts are published unofficially by teams and can lag. They are used only when under 24 hours old.</li>
@@ -121,7 +128,7 @@
   <a href="/">BE <b>FIERCE</b> Sports</a>
   <span><a href="/nfl/" style="font-family:inherit;letter-spacing:0">NFL Predictor</a> · <span id="model-version">model</span></span>
 </footer>
-<script src="/nfl/menu.js?v=4" defer></script>
-<script src="/nfl/method.js?v=4" defer></script>
+<script src="/nfl/menu.js?v=5" defer></script>
+<script src="/nfl/method.js?v=5" defer></script>
 </body>
 </html>
