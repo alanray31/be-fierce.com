@@ -6,7 +6,7 @@
 <meta name="description" content="Be Fierce NFL Predictor: hourly-updated win probabilities with QB, injury and roster tracking, plus a pregame forecast. Final picks locked 2 hours before kickoff and graded in public.">
 <meta name="theme-color" content="#0a0a0a">
 <title>NFL Predictor | Be Fierce Sports</title>
-<link rel="stylesheet" href="/nfl/style.css?v=3">
+<link rel="stylesheet" href="/nfl/style.css?v=4">
 </head>
 <body data-app="bf-nfl-app">
 <a class="skip" href="#main">Skip to content</a>
@@ -22,7 +22,7 @@
       <a href="#team-guide">Team guide</a><a href="#standings">Power ratings</a>
     </div></details>
     <details class="menu"><summary>Model</summary><div class="menu-list">
-      <a href="#record">Prediction record</a><a href="#pick-history">Prediction history</a><a href="#method">How it works</a><a href="/nfl/method.html">Sources &amp; limits</a>
+      <a href="#record">Prediction record</a><a href="#review">Learning from results</a><a href="#pick-history">Prediction history</a><a href="#method">How it works</a><a href="/nfl/method.html">Sources &amp; limits</a>
     </div></details>
     <a href="/" class="home-link">Be Fierce home</a>
   </nav>
@@ -121,6 +121,11 @@
     </div>
   </section>
 
+  <section id="review" aria-labelledby="review-h" hidden>
+    <div class="sec-head"><h2 id="review-h">Learning from results</h2></div>
+    <div id="review-body" class="panel"></div>
+  </section>
+
   <section id="pick-history" aria-labelledby="pick-history-h">
     <div class="sec-head"><h2 id="pick-history-h">Prediction history</h2></div>
     <p class="stamp">The 20 latest graded games. Each shows the original pregame pick, which never changes.</p>
@@ -170,7 +175,7 @@
   <a href="/">BE <b>FIERCE</b> Sports</a>
   <span>NFL Predictor · <span id="model-version">model</span></span>
 </footer>
-<script src="/nfl/menu.js?v=3" defer></script>
-<script src="/nfl/app.js?v=3" defer></script>
+<script src="/nfl/menu.js?v=4" defer></script>
+<script src="/nfl/app.js?v=4" defer></script>
 </body>
 </html>

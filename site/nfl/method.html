@@ -6,7 +6,7 @@
 <meta name="description" content="How the Be Fierce NFL Predictor works: model, data sources, update schedule, grading and limitations.">
 <meta name="theme-color" content="#0a0a0a">
 <title>Methodology &amp; sources | Be Fierce NFL Predictor</title>
-<link rel="stylesheet" href="/nfl/style.css?v=3">
+<link rel="stylesheet" href="/nfl/style.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -22,7 +22,7 @@
       <a href="/nfl/#team-guide">Team guide</a><a href="/nfl/#standings">Power ratings</a>
     </div></details>
     <details class="menu"><summary>Model</summary><div class="menu-list">
-      <a href="/nfl/#record">Prediction record</a><a href="/nfl/#pick-history">Prediction history</a><a href="/nfl/#method">How it works</a><a href="/nfl/method.html">Sources &amp; limits</a>
+      <a href="/nfl/#record">Prediction record</a><a href="/nfl/#review">Learning from results</a><a href="/nfl/#pick-history">Prediction history</a><a href="/nfl/#method">How it works</a><a href="/nfl/method.html">Sources &amp; limits</a>
     </div></details>
     <a href="/" class="home-link">Be Fierce home</a>
   </nav>
@@ -78,6 +78,7 @@
       <li><a href="https://github.com/nflverse/nflverse-data" target="_blank" rel="noopener">nflverse data releases</a> and <a href="https://nflreadr.nflverse.com/" target="_blank" rel="noopener">data dictionaries</a>: schedules and scores, official injury reports, depth charts, weekly rosters and player/team stats. Open data compiled from public league sources. Check the nflverse license terms before any commercial use.</li>
       <li><a href="https://www.nfl.com/injuries/" target="_blank" rel="noopener">NFL.com injury reports</a>: the official reports the injury data comes from. Linked for checking, not scraped.</li>
       <li><a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener">National Weather Service API</a>: each game's forecast is saved once, within 3 hours of kickoff, for outdoor and retractable-roof US stadiums. Failed requests are retried. Public domain.</li>
+      <li><a href="https://www.espn.com/nfl/" target="_blank" rel="noopener">ESPN</a> and <a href="https://sports.yahoo.com/nfl/" target="_blank" rel="noopener">Yahoo Sports</a>: public RSS feeds. Yahoo also carries other outlets, such as USA TODAY Sports and SB Nation. Headlines are shown exactly as published, with the outlet's name and a link to the full story. Each game shows no more than 3 headlines per outlet. "Sources:" headlines and other unconfirmed reports are labelled.</li>
       <li><a href="https://www.gdeltproject.org/" target="_blank" rel="noopener">The GDELT Project</a>: an index of news headlines. Only the headline, outlet and link are used, and article text is never copied. Items from the league or team sites are labelled <i>official</i>, other outlets <i>reported</i>, and hedged headlines ("could", "may", "rumor") <i>unconfirmed</i>.</li>
     </ul>
   </section>
@@ -90,6 +91,8 @@
       <li>Metrics: winner accuracy on decided games, Brier score (probability accuracy; 0.250 equals a coin flip, lower is better), accuracy by confidence label, season and week, and projected-score error. Log loss is also shown; lower is better. Sample sizes are always shown.</li>
       <li>The season view also shows calibration, games where a backup or changed QB started, and picks marked uncertain. QB games use the actual starters: either team changed starters since its last game or did not start its most-used QB. Older picks that did not record uncertainty are listed separately.</li>
       <li>From model elo-1.4, each new pick also saves its reasons, factors, QB assumptions, key player statuses, source times and earlier forecast updates. Results and later updates are saved separately. Older picks are unchanged, and their missing details are not recreated.</li>
+      <li><b>Learning from results:</b> the review compares missed and correct picks. It also checks whether the number of misses is within two standard deviations of what the forecasts expected. It never changes the model.</li>
+      <li><b>Testing changes:</b> the latest test tried 77 settings for home field, rating speed, season reset, recent form, rest, probability scale and an expected points (EPA) rating. A change had to improve log loss by at least 0.001 on 2,130 games from 2013–2020 before any later games were checked. The best gain was 0.0006, so nothing changed.</li>
       <li>The backtest is a separate walk-forward replay of past seasons using only data available before each game. It is labelled as a simulation and never mixed into the live record.</li>
     </ul>
     <div id="record-summary" class="stamp"></div>
@@ -106,6 +109,8 @@
       <li>The injury feed has one update time, not one for each player. No reliable pregame source for game-day inactives is connected, so that field shows as not available.</li>
       <li>Performance after turnovers needs play-by-play data, which is not loaded.</li>
       <li>The predictor checks for changes every hour. The final pick locks 2 to 3 hours before kickoff, usually before inactives are announced. Later changes are shown but never replace that pick.</li>
+      <li>A confirmed or reported QB headline newer than the depth chart can lower confidence by one step and mark a pick uncertain. It never changes the win probability or pick. Headlines are matched by keyword, so some may be missed or misread.</li>
+      <li>Similar past games compare win chances, not teams or playing styles.</li>
       <li>News headlines are context only and can be wrong. Open the link for the full story.</li>
     </ul>
     <p class="muted small">Independent analysis for entertainment and research. Not affiliated with or endorsed by the NFL or any team. Nothing here is betting advice. Sports betting is not legal in every state, including Idaho.</p>
@@ -116,7 +121,7 @@
   <a href="/">BE <b>FIERCE</b> Sports</a>
   <span><a href="/nfl/" style="font-family:inherit;letter-spacing:0">NFL Predictor</a> · <span id="model-version">model</span></span>
 </footer>
-<script src="/nfl/menu.js?v=3" defer></script>
-<script src="/nfl/method.js?v=3" defer></script>
+<script src="/nfl/menu.js?v=4" defer></script>
+<script src="/nfl/method.js?v=4" defer></script>
 </body>
 </html>
