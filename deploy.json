@@ -13,6 +13,12 @@
       "content_type": "text/html"
     },
     {
+      "key": "Polly/",
+      "file": "Polly/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=60"
+    },
+    {
       "key": "Polly/index.html",
       "file": "Polly/index.html",
       "content_type": "text/html"
@@ -61,6 +67,12 @@
       "key": "assets/zoom.js",
       "file": "assets/zoom.js",
       "content_type": "text/rtf"
+    },
+    {
+      "key": "image/",
+      "file": "image/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=60"
     },
     {
       "key": "image/index.html",
@@ -116,6 +128,24 @@
       "cache_control": "public, max-age=300"
     },
     {
+      "key": "polly",
+      "file": "polly-redirect.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=60"
+    },
+    {
+      "key": "polly/",
+      "file": "polly-redirect.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=60"
+    },
+    {
+      "key": "polly/index.html",
+      "file": "polly-redirect.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=60"
+    },
+    {
       "key": "zoom.js",
       "file": "zoom.js",
       "content_type": "application/javascript"
@@ -143,6 +173,18 @@
     {
       "url": "https://be-fierce.com/nfl/data.json",
       "contains": "{"
+    },
+    {
+      "url": "https://be-fierce.com/polly/",
+      "contains": "/image/index.html#game-section"
+    },
+    {
+      "url": "https://be-fierce.com/Polly/",
+      "contains": "/assets/alan-profile.jpeg"
+    },
+    {
+      "url": "https://be-fierce.com/image/",
+      "contains": "/assets/polly-character.svg"
     }
   ]
 }
