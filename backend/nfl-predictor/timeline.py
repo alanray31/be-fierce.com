@@ -1,6 +1,7 @@
 from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 import model
+import playoffs
 FINAL_LOCK_BEFORE = timedelta(hours=2)
 FINAL_WINDOW = timedelta(hours=3)
 TRAIL_KEY = '__trail__'
@@ -49,6 +50,9 @@ def facts(g_out: dict) -> list[str]:
             out.append(f"{team} QB: {q['projected']}" + (' (new starter)' if q.get('change') else ''))
             if q.get('uncertain'):
                 out.append(f"{team} QB status: {q['uncertain_reason']}")
+        playoff = playoffs.describe(team, (c.get('playoffs') or {}).get(side) or playoffs.NONE)
+        if playoff:
+            out.append(playoff)
         for p in ((g_out.get('availability') or {}).get(side) or {}).get('players', []):
             if p['inactive']['value'] == 'Inactive':
                 out.append(f"{team} inactive: {p['name']} ({p['position']})")
@@ -127,6 +131,7 @@ def forecast_change(t: dict, g_out: dict, stamp: str) -> dict | None:
     cur, qbs = g_out['current'], (g_out.get('context') or {}).get('qb') or {}
     state = {'p': cur['home_win_probability'], 'pick': cur.get('predicted_winner'), 'engine': cur.get('engine'),
              'results': (cur.get('data_as_of') or {}).get('results'),
+             'extra': {k: (cur.get('drivers') or {}).get(k) for k in model.EXTRA_NAMES},
              'qb': {s: [q.get('projected'), q.get('uncertain_reason') or q.get('reason'), q.get('elo')] for s, q in qbs.items()}}
     old = t.get('last')
     moved = bool(old) and (abs(old['p'] - state['p']) >= TRAIL_MIN_MOVE or old['pick'] != state['pick'])
@@ -145,6 +150,10 @@ def forecast_change(t: dict, g_out: dict, stamp: str) -> dict | None:
             causes.append(f"{team} QB status changed" + (f': {b[1]}' if b[1] else ''))
         elif a[2] != b[2]:
             causes.append(f'{team} QB evidence changed')
+    for k, name in model.EXTRA_NAMES.items():
+        a, b = (old.get('extra') or {}).get(k), state['extra'][k]
+        if a is not None and b is not None and abs(a - b) >= 1:
+            causes.append(f'{name.lower()} changed from {a:+.0f} to {b:+.0f} Elo')
     if old['results'] != state['results']:
         causes.append('newer game results')
     if old['engine'] != state['engine']:
@@ -178,6 +187,8 @@ INJURY_REPORT_URL = 'https://www.nfl.com/injuries/'
 NEWS_PANEL_CATEGORIES = ('injury', 'suspension', 'roster', 'lineup', 'local', 'coaching')
 
 def classify_fact(text: str) -> dict:
+    if ' has clinched ' in text or text.endswith(' is out of the playoffs'):
+        return {'source': 'Be Fierce calculation from final scores', 'verification': 'calculated', 'factor': 'Playoff status', 'model_input': ' has clinched ' in text, 'summary': 'Mathematically certain even if every tiebreaker goes against the team.' if ' has clinched ' in text else 'Mathematically certain from current records.'}
     if text.startswith('Forecast:'):
         return {'source': 'Be Fierce model', 'verification': 'calculated', 'factor': 'Forecast', 'model_input': True, 'summary': 'Compares this forecast with the last one recorded.'}
     if ' QB status: ' in text:
@@ -186,9 +197,9 @@ def classify_fact(text: str) -> dict:
         return {'source': 'Team depth chart via nflverse', 'verification': 'reported', 'factor': 'Starting QB', 'model_input': '(new starter)' in text, 'summary': "Projected starter from the team's latest depth chart (teams publish these unofficially)."}
     for st in ('Out:', 'Doubtful:', 'Questionable:'):
         if f' {st} ' in text:
-            return {'source': 'Official NFL injury report via nflverse', 'verification': 'official', 'factor': 'Injuries', 'model_input': False, 'url': INJURY_REPORT_URL, 'summary': f'Official game designation: {st[:-1]}.'}
+            return {'source': 'Official NFL injury report via nflverse', 'verification': 'official', 'factor': 'Injuries', 'model_input': st != 'Questionable:', 'url': INJURY_REPORT_URL, 'summary': f'Official game designation: {st[:-1]}.'}
     if ' hot:' in text or ' cold:' in text:
-        return {'source': 'Be Fierce model, from final scores', 'verification': 'calculated', 'factor': 'Recent form' if ' QB ' not in text else 'QB form (shown, not weighted)', 'model_input': ' QB ' not in text, 'summary': 'Recent results compared with what Elo expected.'}
+        return {'source': 'Be Fierce model, from final scores', 'verification': 'calculated', 'factor': 'Recent form' if ' QB ' not in text else 'QB form', 'model_input': True, 'summary': 'Recent results compared with what Elo expected.'}
     if text.startswith('Weather:'):
         return {'source': 'National Weather Service forecast', 'verification': 'official', 'factor': 'Weather', 'model_input': False, 'summary': 'Forecast for kickoff; shown for context, not a model input.'}
     return {'source': 'Weekly team rosters via nflverse', 'verification': 'official', 'factor': 'Roster', 'model_input': False, 'summary': 'Roster status change between the two latest weekly rosters.'}
