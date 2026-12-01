@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Be Fierce NFL Predictor: hourly-updated win probabilities with QB, injury, roster and weather tracking. Final picks locked 2 hours before kickoff and graded in public.">
+<meta name="description" content="Be Fierce NFL Predictor: hourly-updated win probabilities with QB, injury and roster tracking, plus a pregame forecast. Final picks locked 2 hours before kickoff and graded in public.">
 <meta name="theme-color" content="#0a0a0a">
 <title>NFL Predictor | Be Fierce Sports</title>
-<link rel="stylesheet" href="/nfl/style.css">
+<link rel="stylesheet" href="/nfl/style.css?v=2">
 </head>
 <body data-app="bf-nfl-app">
 <a class="skip" href="#main">Skip to content</a>
@@ -14,15 +14,17 @@
   <a class="brand" href="/" aria-label="Back to Be Fierce Sports home">
     <span class="brand-mark">BE <b>FIERCE</b></span><span class="brand-sub">NFL Predictor</span>
   </a>
-  <nav aria-label="Sections">
-    <a href="#changes">Latest</a>
-    <a href="#matchups">Matchups</a>
-    <a href="#schedule">Schedule</a>
-    <a href="#record">Record</a>
-    <a href="#standings">Power</a>
-    <a href="#method">Method</a>
-    <a href="/nfl/method.html">Sources</a>
-    <a href="/" class="home-link">← Be Fierce home</a>
+  <nav aria-label="Main">
+    <details class="menu"><summary>Games</summary><div class="menu-list">
+      <a href="#matchups">This week's matchups</a><a href="#schedule">Schedule &amp; results</a><a href="#changes">Latest updates</a>
+    </div></details>
+    <details class="menu"><summary>Teams</summary><div class="menu-list">
+      <a href="#team-guide">Team guide</a><a href="#standings">Power ratings</a>
+    </div></details>
+    <details class="menu"><summary>Model</summary><div class="menu-list">
+      <a href="#record">Prediction record</a><a href="#method">How it works</a><a href="/nfl/method.html">Sources &amp; limits</a>
+    </div></details>
+    <a href="/" class="home-link">Be Fierce home</a>
   </nav>
 </header>
 
@@ -30,11 +32,13 @@
   <section class="hero">
     <p class="eyebrow">Independent · No sportsbook inputs</p>
     <h1>Every matchup.<br><em>Called before kickoff.</em></h1>
-    <p class="lede">Win probabilities from an Elo model built on game results, updated every hour with the latest quarterback, injury, roster and weather information. Every game's final pick is locked 2 hours before kickoff and graded in public.</p>
+    <p class="lede">Win probabilities from an Elo model built on game results, updated every hour with the latest quarterback, injury and roster information. Forecasts post once, before kickoff. Every game's final pick is locked 2 hours before kickoff and graded in public.</p>
     <div id="freshness" class="freshness" role="status" aria-live="polite">
       <span class="dot"></span><span id="freshness-text">Loading latest data…</span>
     </div>
-    <div id="sources-strip" class="srcstrip" aria-label="Data freshness by source"></div>
+    <div id="glance" class="glance" aria-label="At a glance"></div>
+    <details class="drop"><summary>Data status <span id="sources-count" class="pill"></span></summary>
+      <div id="sources-strip" class="srcstrip"></div></details>
     <ul id="notices" class="notices" hidden></ul>
   </section>
 
@@ -50,14 +54,20 @@
     </div>
     <p class="stamp tz" id="tz-note"></p>
     <div class="toolbar">
-      <div id="day-tabs" class="tabs" role="tablist" aria-label="Game day"></div>
       <div class="selects">
-        <label><span class="sr">Team</span><select id="team-filter"></select></label>
-        <label><span class="sr">Sort</span><select id="sort">
-          <option value="kick">Sort: kickoff</option><option value="close">Sort: closest games</option>
-          <option value="fav">Sort: biggest favorites</option><option value="move">Sort: most movement</option>
+        <label for="day-filter">Day <select id="day-filter"></select></label>
+        <label for="team-filter">Team <select id="team-filter"></select></label>
+        <label for="conf-filter">Confidence <select id="conf-filter">
+          <option value="">Any</option><option>Strong</option><option>Solid</option><option>Lean</option><option>Toss-up</option>
+        </select></label>
+        <label for="sort">Sort by <select id="sort">
+          <option value="kick">Kickoff</option><option value="close">Closest games</option>
+          <option value="fav">Biggest favorites</option><option value="move">Most movement</option>
         </select></label>
       </div>
+      <div class="actions"><span id="shown" class="stamp" role="status"></span>
+        <button type="button" id="reset" class="btn">Reset</button>
+        <button type="button" id="expand" class="btn" aria-pressed="false">Expand all</button></div>
     </div>
     <p id="filter-empty" class="empty" hidden>No games match this filter.</p>
     <div id="games" class="games" aria-busy="true">
@@ -108,8 +118,17 @@
     </div>
   </section>
 
+  <section id="team-guide" aria-labelledby="team-guide-h">
+    <div class="sec-head"><h2 id="team-guide-h">Team guide</h2>
+      <div class="selects"><label for="team-pick">Choose a team <select id="team-pick"></select></label></div></div>
+    <div id="team-panel" class="panel" aria-live="polite"></div>
+  </section>
+
   <section id="standings" aria-labelledby="standings-h">
-    <div class="sec-head"><h2 id="standings-h">Power ratings</h2><span class="pill" id="season-label"></span></div>
+    <div class="sec-head"><h2 id="standings-h">Power ratings</h2><span class="pill" id="season-label"></span>
+      <div class="selects"><label for="power-sort">Sort by <select id="power-sort">
+        <option value="rank">Power rating</option><option value="pct">Win percentage</option><option value="diff">Point difference</option><option value="name">Team name</option>
+      </select></label></div></div>
     <div class="table-wrap"><table id="standings-table">
       <caption class="sr">Teams ranked by Elo rating with season record</caption>
       <thead><tr><th scope="col">#</th><th scope="col">Team</th><th scope="col">Elo</th><th scope="col">W-L-T</th><th scope="col">Diff</th><th scope="col">Last 5</th></tr></thead>
@@ -123,7 +142,7 @@
       <li><b>Team strength.</b> Every team has an Elo rating built from every game result since 1999. Wins against strong teams by wide margins raise it most.</li>
       <li><b>This game.</b> The home team gets a home-field edge (none at neutral sites). A new starting QB and a team's recent form against expectations adjust the rating gap.</li>
       <li><b>Probability, margin and score.</b> The rating gap gives each team's win chance (the two add to 100%) and the expected margin. Each team's scoring this season sets the projected total.</li>
-      <li><b>Confidence and flags.</b> Confidence comes from the probability and is lowered one step when an input is missing or uncertain. Flags list what could change the outlook: QB status, key injuries, rest, travel, weather, roster moves.</li>
+      <li><b>Confidence and flags.</b> Confidence comes from the probability and is lowered one step when an input is missing or uncertain. Flags list what could change the outlook: QB status, key injuries, rest, travel, roster moves and, shortly before kickoff, severe weather.</li>
       <li><b>Locked and graded.</b> An opening pick is saved when a game enters the 8-day window, and a final pick 2 hours before kickoff. Both are stored unchanged; the final pick is graded against the final score.</li>
     </ol>
     <p><a href="/nfl/method.html">Full methodology, sources and limitations →</a></p>
@@ -141,6 +160,7 @@
   <a href="/">BE <b>FIERCE</b> Sports</a>
   <span>NFL Predictor · <span id="model-version">model</span></span>
 </footer>
-<script src="/nfl/app.js" defer></script>
+<script src="/nfl/menu.js?v=2" defer></script>
+<script src="/nfl/app.js?v=2" defer></script>
 </body>
 </html>

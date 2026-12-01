@@ -6,7 +6,7 @@
 <meta name="description" content="How the Be Fierce NFL Predictor works: model, data sources, update schedule, grading and limitations.">
 <meta name="theme-color" content="#0a0a0a">
 <title>Methodology &amp; sources | Be Fierce NFL Predictor</title>
-<link rel="stylesheet" href="/nfl/style.css">
+<link rel="stylesheet" href="/nfl/style.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -14,13 +14,17 @@
   <a class="brand" href="/" aria-label="Back to Be Fierce Sports home">
     <span class="brand-mark">BE <b>FIERCE</b></span><span class="brand-sub">NFL Predictor</span>
   </a>
-  <nav aria-label="Sections">
-    <a href="/nfl/" class="home-link">← Predictions</a>
-    <a href="#model">Model</a>
-    <a href="#sources">Sources</a>
-    <a href="#grading">Grading</a>
-    <a href="#limits">Limitations</a>
-    <a href="/">Be Fierce home</a>
+  <nav aria-label="Main">
+    <details class="menu"><summary>Games</summary><div class="menu-list">
+      <a href="/nfl/#matchups">This week's matchups</a><a href="/nfl/#schedule">Schedule &amp; results</a><a href="/nfl/#changes">Latest updates</a>
+    </div></details>
+    <details class="menu"><summary>Teams</summary><div class="menu-list">
+      <a href="/nfl/#team-guide">Team guide</a><a href="/nfl/#standings">Power ratings</a>
+    </div></details>
+    <details class="menu"><summary>Model</summary><div class="menu-list">
+      <a href="/nfl/#record">Prediction record</a><a href="/nfl/#method">How it works</a><a href="/nfl/method.html">Sources &amp; limits</a>
+    </div></details>
+    <a href="/" class="home-link">Be Fierce home</a>
   </nav>
 </header>
 
@@ -48,7 +52,7 @@
     </ul>
     <h3>Uncertainty flags</h3>
     <ul>
-      <li>Shown on each game when reliable data exists: QB status and changes, key players listed Out, Doubtful or Questionable, short rest, long travel or international games, roster moves involving key players, and severe weather in the NWS forecast.</li>
+      <li>Shown on each game when reliable data exists: QB status and changes, key players listed Out, Doubtful or Questionable, short rest, long travel or international games, roster moves involving key players, and severe weather in the pregame NWS forecast.</li>
       <li>Each flag says whether it is a model input. If a starting QB is Questionable, the card shows what the win probability would be if his backup started, and whether the pick would change.</li>
       <li>A player is never assumed out because of a rumor or a missed practice. Only the official game designation counts.</li>
     </ul>
@@ -67,7 +71,7 @@
     <ul>
       <li><a href="https://github.com/nflverse/nflverse-data" target="_blank" rel="noopener">nflverse data releases</a> and <a href="https://nflreadr.nflverse.com/" target="_blank" rel="noopener">data dictionaries</a>: schedules and scores, official injury reports, depth charts, weekly rosters and player/team stats. Open data compiled from public league sources. Check the nflverse license terms before any commercial use.</li>
       <li><a href="https://www.nfl.com/injuries/" target="_blank" rel="noopener">NFL.com injury reports</a>: the official reports the injury data comes from. Linked for checking, not scraped.</li>
-      <li><a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener">National Weather Service API</a>: hourly forecasts for outdoor and retractable-roof US stadiums. Public domain.</li>
+      <li><a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener">National Weather Service API</a>: each game's forecast is saved once, within 3 hours of kickoff, for outdoor and retractable-roof US stadiums. Failed requests are retried. Public domain.</li>
       <li><a href="https://www.gdeltproject.org/" target="_blank" rel="noopener">The GDELT Project</a>: an index of news headlines. Only the headline, outlet and link are used, and article text is never copied. Items from the league or team sites are labelled <i>official</i>, other outlets <i>reported</i>, and hedged headlines ("could", "may", "rumor") <i>unconfirmed</i>.</li>
     </ul>
   </section>
@@ -101,6 +105,7 @@
   <a href="/">BE <b>FIERCE</b> Sports</a>
   <span><a href="/nfl/" style="font-family:inherit;letter-spacing:0">NFL Predictor</a> · <span id="model-version">model</span></span>
 </footer>
-<script src="/nfl/method.js" defer></script>
+<script src="/nfl/menu.js?v=2" defer></script>
+<script src="/nfl/method.js?v=2" defer></script>
 </body>
 </html>

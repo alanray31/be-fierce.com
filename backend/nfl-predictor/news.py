@@ -9,7 +9,8 @@ import model
 LOG = logging.getLogger()
 GDELT_URL = 'https://api.gdeltproject.org/api/v2/doc/doc'
 GDELT_ATTRIBUTION = {'name': 'The GDELT Project', 'url': 'https://www.gdeltproject.org/'}
-MIN_INTERVAL_S = 6.0
+MIN_INTERVAL_S = 15.0
+MAX_LIMITED = 2
 TIMESPAN = '72h'
 PER_GAME = 8
 NICKNAMES = {'ARI': ['Cardinals'], 'ATL': ['Falcons'], 'BAL': ['Ravens'], 'BUF': ['Bills'], 'CAR': ['Panthers'], 'CHI': ['Bears'], 'CIN': ['Bengals'], 'CLE': ['Browns'], 'DAL': ['Cowboys'], 'DEN': ['Broncos'], 'DET': ['Lions'], 'GB': ['Packers'], 'HOU': ['Texans'], 'IND': ['Colts'], 'JAX': ['Jaguars', 'Jags'], 'KC': ['Chiefs'], 'LA': ['Rams'], 'LAC': ['Chargers'], 'LV': ['Raiders'], 'MIA': ['Dolphins'], 'MIN': ['Vikings'], 'NE': ['Patriots', 'Pats'], 'NO': ['Saints'], 'NYG': ['Giants'], 'NYJ': ['Jets'], 'PHI': ['Eagles'], 'PIT': ['Steelers'], 'SEA': ['Seahawks'], 'SF': ['49ers', 'Niners'], 'TB': ['Buccaneers', 'Bucs'], 'TEN': ['Titans'], 'WAS': ['Commanders']}
@@ -76,22 +77,19 @@ def build_query(teams: list[str]) -> str:
     body = phrases[0] if len(phrases) == 1 else '(' + ' OR '.join(phrases) + ')'
     return f'{body} sourcelang:english'
 
-def fetch_group(teams: list[str], ua: str, fetch, sleep=time.sleep) -> list[dict]:
+def _rate_limited(e: Exception) -> bool:
+    return getattr(e.__cause__, 'code', None) == 429 or 'limit requests' in str(e).lower()
+
+def fetch_group(teams: list[str], ua: str, fetch) -> list[dict]:
     params = {'query': build_query(teams), 'mode': 'artlist', 'format': 'json', 'maxrecords': '100', 'timespan': TIMESPAN, 'sort': 'datedesc'}
     url = GDELT_URL + '?' + urllib.parse.urlencode(params)
-    for attempt in range(2):
-        body, _ = fetch(url, ua, 'application/json', attempts=1, timeout=30)
-        text = body.decode('utf-8', 'replace').strip()
-        if text.startswith('{'):
-            data = json.loads(text, strict=False)
-            return data.get('articles') or []
-        if not text:
-            return []
-        if attempt == 0 and 'limit requests' in text.lower():
-            sleep(MIN_INTERVAL_S)
-            continue
-        raise ValueError('unexpected GDELT response: ' + text[:80])
-    return []
+    body, _ = fetch(url, ua, 'application/json', attempts=1, timeout=30)
+    text = body.decode('utf-8', 'replace').strip()
+    if text.startswith('{'):
+        return json.loads(text, strict=False).get('articles') or []
+    if not text:
+        return []
+    raise ValueError('unexpected GDELT response: ' + text[:80])
 
 def collect(games: list[dict], ua: str, fetch, now: datetime, deadline: float | None=None, sleep=time.sleep, clock=time.monotonic) -> dict:
     teams_by_game = {g['game_id']: [g['away'], g['home']] for g in games}
@@ -103,9 +101,9 @@ def collect(games: list[dict], ua: str, fetch, now: datetime, deadline: float | 
             cur = []
     if cur:
         groups.append(cur)
-    raw, failed, last = ([], 0, None)
+    raw, failed, limited, last, checked = ([], 0, 0, None, set())
     for grp in groups:
-        if deadline is not None and clock() > deadline:
+        if limited >= MAX_LIMITED or (deadline is not None and clock() > deadline):
             failed += 1
             continue
         if last is not None:
@@ -114,10 +112,12 @@ def collect(games: list[dict], ua: str, fetch, now: datetime, deadline: float | 
                 sleep(wait)
         last = clock()
         try:
-            for a in fetch_group(grp, ua, fetch, sleep):
-                raw.append((grp, a))
+            raw.extend((grp, a) for a in fetch_group(grp, ua, fetch))
+            checked.update(grp)
+            limited = 0
         except Exception as e:
             failed += 1
+            limited = limited + 1 if _rate_limited(e) else 0
             LOG.warning('news query failed for %s: %s', ','.join(grp), e)
     by_team: dict[str, list] = {}
     seen_urls, seen_titles = (set(), set())
@@ -144,6 +144,8 @@ def collect(games: list[dict], ua: str, fetch, now: datetime, deadline: float | 
     order = {c: i for i, (c, _, _) in enumerate(CATEGORIES)}
     by_game = {}
     for gid, teams in teams_by_game.items():
+        if not checked.issuperset(teams):
+            continue
         items, urls = ([], set())
         for t in teams:
             for it in by_team.get(t, []):
