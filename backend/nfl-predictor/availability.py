@@ -1,6 +1,7 @@
 """Player availability. Practice, game status and game-day inactives stay separate."""
 from __future__ import annotations
 from datetime import datetime, timedelta, timezone
+import athletics
 import context
 
 INACTIVES_BEFORE = timedelta(minutes=90)
@@ -27,7 +28,8 @@ def inactive(team: str, pid: str, g: dict, rosters: dict) -> dict:
     return {'state': 'unavailable', 'value': None, 'source': None, 'source_updated': None}
 
 
-def build(g: dict, side: str, injuries: dict, rosters: dict, qb: dict, key_reason) -> dict:
+def build(g: dict, side: str, injuries: dict, rosters: dict, qb: dict, key_reason,
+          profile: dict | None=None, born: dict | None=None) -> dict:
     team = g[side]
     report = (injuries.get('reports') or {}).get(team) or {}
     if not injuries.get('available'):
@@ -45,7 +47,9 @@ def build(g: dict, side: str, injuries: dict, rosters: dict, qb: dict, key_reaso
         impact = key_reason(pid) or ('may start at QB' if pid and pid in qb_ids else None)
         if not impact:
             continue
-        players.append({'id': pid, 'name': p['name'], 'position': p['position'], 'impact': impact,
+        years = athletics.age((born or {}).get(pid), g['kickoff'].date())
+        share = (profile or {}).get('share', {}).get(pid)
+        players.append({'age': int(years) if years else None, 'snap_share': round(min(1.0, share), 3) if share is not None else None, 'id': pid, 'name': p['name'], 'position': p['position'], 'impact': impact,
                         'injury': p['injury'], 'practice': p['practice'], 'game_status': p['status'],
                         'inactive': inactive(team, pid, g, rosters)})
     order = {s: i for i, s in enumerate(context.KEY_STATUSES)}

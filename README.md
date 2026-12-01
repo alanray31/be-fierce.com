@@ -30,6 +30,8 @@ It runs every hour and needs no API keys or new settings. All data calls happen 
 | `team_context.py` | Low-confidence context that never changes a forecast |
 | `evidence.py` | Prediction factors, saved pick details, and results |
 | `feeds.py` | ESPN and Yahoo Sports RSS feeds, combined with GDELT |
+| `playoffs.py` | Playoff places that are certain without tiebreakers |
+| `athletics.py` | Age, time played, and missing regulars, from snap counts |
 | `review.py` | Comparison of results and similar past games; never changes the model |
 
 - **Picks:** opening and final picks are written once and never changed. From `elo-1.4`, each new pick also
@@ -52,6 +54,12 @@ It runs every hour and needs no API keys or new settings. All data calls happen 
 - **Model changes:** do not tune to recent misses. Run `python3 tools/backtest_model.py DATA_DIR`. A change
   must improve log loss by at least 0.001 on 2013-2020 and improve it again on 2021-2025. It also must not
   make 2026 worse. The script checks later seasons only if a change passes the first test.
+- **elo-1.5 factors:** `python3 tools/backtest_factors.py DATA_DIR` tests them with the live code. The weights
+  are in `model.py`. Clinch weights are negative because clinched teams did worse than expected; in the
+  2021-2025 check, positive weights made predictions worse. QB form, age, and time played were added by
+  request and did not help in tests. Do not tune weights to later seasons that have already been checked.
+- **Player data:** use only public football data, with birth dates used only to work out age. Never add arrest
+  records. `__player_ids__` keeps player IDs and birth dates for players with snaps this season.
 - **Check the QB model:** run `python3 tools/backtest_qb.py DATA_DIR`. It downloads about 130 MB of public
   data and does not use AWS.
 

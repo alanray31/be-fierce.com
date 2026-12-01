@@ -3,8 +3,8 @@ import csv
 import io
 import math
 from datetime import datetime, timedelta, timezone
-MODEL_VERSION = 'elo-1.4'
-MODEL_HISTORY = [{'version': 'elo-1.0', 'summary': 'Team Elo from game results since 1999: home field, margin-of-victory updates, one-third regression to the mean between seasons.'}, {'version': 'elo-1.1', 'summary': 'Adds a starting-QB change adjustment from the depth chart and injury report.'}, {'version': 'elo-1.2', 'summary': "Adds a capped hot/cold team adjustment (recent margin vs. Elo's expectation)."}, {'version': 'elo-1.3', 'summary': 'Win probabilities unchanged from elo-1.2. Adds a projected score and expected margin, a confidence label that also reflects data quality, and uncertainty flags (QB status, key injuries, rest, travel, weather, roster moves).'}, {'version': 'elo-1.4', 'summary': 'Replaces the flat 70-Elo QB change with one based on each QB\'s passing results and share of recent starts. Corrects listed starters who had no dropbacks. Shows starter and backup scenarios, and weights them only when past start rates have at least 30 cases.'}]
+MODEL_VERSION = 'elo-1.5'
+MODEL_HISTORY = [{'version': 'elo-1.0', 'summary': 'Team Elo from game results since 1999: home field, margin-of-victory updates, one-third regression to the mean between seasons.'}, {'version': 'elo-1.1', 'summary': 'Adds a starting-QB change adjustment from the depth chart and injury report.'}, {'version': 'elo-1.2', 'summary': "Adds a capped hot/cold team adjustment (recent margin vs. Elo's expectation)."}, {'version': 'elo-1.3', 'summary': 'Win probabilities unchanged from elo-1.2. Adds a projected score and expected margin, a confidence label that also reflects data quality, and uncertainty flags (QB status, key injuries, rest, travel, weather, roster moves).'}, {'version': 'elo-1.4', 'summary': 'Replaces the flat 70-Elo QB change with one based on each QB\'s passing results and share of recent starts. Corrects listed starters who had no dropbacks. Shows starter and backup scenarios, and weights them only when past start rates have at least 30 cases.'}, {'version': 'elo-1.5', 'summary': 'Adds a heavy penalty for teams that have clinched a playoff place or the No. 1 seed. Also adds missing regulars, plus small weights for hot/cold QBs, average age and time played.'}]
 POINTS_PER_ELO = 25.0
 SCORE_PRIOR_GAMES = 4.0
 LEAGUE_PRIOR_TEAM_GAMES = 16.0
@@ -27,8 +27,16 @@ HOT_TEAM_ELO_PER_POINT = 1.0
 HOT_TEAM_CAP = 25.0
 HOT_TEAM_GAMES = 4
 HOT_TEAM_TAG_POINTS = 4.0
-HOT_QB_ELO_PER_ANYA = 0.0
+HOT_QB_ELO_PER_ANYA = 2.0
 HOT_QB_CAP = 25.0
+# Weights were set before the 2021-2025 and 2026 checks (tools/backtest_factors.py). Clinched teams
+# did worse than Elo expected, so both clinch weights are negative.
+CLINCHED_ELO = -60.0
+TOP_SEED_ELO = -100.0
+MISSING_ELO = -15.0
+# Added by request. Tests of these weights had mixed or slightly worse results.
+AGE_ELO_PER_YEAR = -5.0
+WORKLOAD_ELO_PER_SNAP = -1.0
 HOT_QB_STARTS = 3
 HOT_QB_TAG_ANYA = 1.0
 BETTING_COLUMNS = {'away_moneyline', 'home_moneyline', 'spread_line', 'away_spread_odds', 'home_spread_odds', 'total_line', 'under_odds', 'over_odds'}
@@ -273,7 +281,9 @@ def qb_change_elo(candidate: dict, recent: list[dict], league: float, share: flo
 def qb_adjustment(home_change: bool, away_change: bool, elo: float=QB_CHANGE_ELO) -> float:
     return (-elo if home_change else 0.0) + (elo if away_change else 0.0)
 
-def run_history(games: list[dict], qb_elo: float=QB_CHANGE_ELO, hot_per_point: float=HOT_TEAM_ELO_PER_POINT, **kw):
+def run_history(games: list[dict], schedule: list[dict] | None=None, qb_elo: float=QB_CHANGE_ELO, hot_per_point: float=HOT_TEAM_ELO_PER_POINT, **kw):
+    import playoffs
+    clinched = playoffs.Tracker(schedule or games)
     eng, qbs, rows = (EloEngine(**kw), QBTracker(), [])
     scores = ScoreModel()
     for g in games:
@@ -282,6 +292,7 @@ def run_history(games: list[dict], qb_elo: float=QB_CHANGE_ELO, hot_per_point: f
         adj = qb_adjustment(qbs.is_change(g['home'], g['home_qb_id']), qbs.is_change(g['away'], g['away_qb_id']), qb_elo)
         eng._roll_season(g['season'])
         adj += hot_team(eng, g['home'], g['season'], hot_per_point)['elo'] - hot_team(eng, g['away'], g['season'], hot_per_point)['elo']
+        adj += clinched.effect(g)
         p = eng.predict(g, adj)
         proj = scores.project(g, expected_margin(p['diff'] + adj))
         rows.append({'game': g, 'p_home': p.get('p_home_adj', p['p_home']), 'proj': proj})
@@ -337,7 +348,9 @@ def explain(g: dict, p: dict, qb_notes: list[str] | None=None) -> str:
     bits.append(f'Model favors {fav} at {pw * 100:.1f}%.')
     return ' '.join(bits)
 
-def make_prediction(eng: EloEngine, g: dict, created: datetime, data_cutoff: datetime, source_updated: str | None, qb: dict | None=None, hot: dict | None=None, quality_issues: list[str] | None=None, data_as_of: dict | None=None, forecast_type: str='standard', mix: list | None=None) -> dict:
+EXTRA_NAMES = {'clinch': 'Clinched playoff place', 'injuries': 'Missing regulars', 'age': 'Average age', 'workload': 'Time played'}
+
+def make_prediction(eng: EloEngine, g: dict, created: datetime, data_cutoff: datetime, source_updated: str | None, qb: dict | None=None, hot: dict | None=None, quality_issues: list[str] | None=None, data_as_of: dict | None=None, forecast_type: str='standard', mix: list | None=None, extra: dict | None=None) -> dict:
     qb = qb or {}
     hot = hot or {}
     qb_elo = {s: (qb.get(s) or {}).get('elo') or 0.0 for s in ('home', 'away')}
@@ -350,17 +363,22 @@ def make_prediction(eng: EloEngine, g: dict, created: datetime, data_cutoff: dat
     hot_elo = 0.0
     for s, sign in (('home', 1), ('away', -1)):
         ht = (hot.get(s) or {}).get('team') or {}
-        hq = (hot.get(s) or {}).get('qb') or {}
-        e = (ht.get('elo') or 0.0) + (hq.get('elo') or 0.0)
+        # QB form is part of each QB's own effect.
+        e = ht.get('elo') or 0.0
         hot_elo += sign * e
         if ht.get('points') is not None and abs(ht.get('elo') or 0) >= 1:
             notes.append(f"Form: {g[s]} {('+' if ht['points'] >= 0 else '')}{ht['points']} pts/game vs. expectation over last {ht['games']} ({('+' if ht['elo'] >= 0 else '')}{ht['elo']:.0f} Elo).")
-    adj += hot_elo
+    extra = extra or {}
+    extra_elo = sum(extra.values())
+    for name, v in extra.items():
+        if abs(v) >= 1:
+            notes.append(f"{EXTRA_NAMES[name]}: favors {g['home'] if v > 0 else g['away']} by {abs(v):.0f} Elo.")
+    adj += hot_elo + extra_elo
     if mix:
-        base = eng.predict(g)['diff'] + hot_elo
+        base = eng.predict(g)['diff'] + hot_elo + extra_elo
         mixed = sum(w * win_prob(base + x) for w, x in mix)
         # Use the single Elo gap that gives the weighted probability, so the score agrees with it.
-        adj = hot_elo + (-400.0 * math.log10(1.0 / mixed - 1.0) - base)
+        adj = hot_elo + extra_elo + (-400.0 * math.log10(1.0 / mixed - 1.0) - base)
     p = eng.predict(g, adj)
     p_home = round(p.get('p_home_adj', p['p_home']), 4)
     winner = g['home'] if p_home >= 0.5 else g['away']
@@ -375,7 +393,7 @@ def make_prediction(eng: EloEngine, g: dict, created: datetime, data_cutoff: dat
         expl += f" Projected score {g['away']} {proj['away']:.0f}, {g['home']} {proj['home']:.0f} ({lead} by {abs(margin):.1f})." if round(abs(margin), 1) >= 0.5 else f" Projected score {g['away']} {proj['away']:.0f}, {g['home']} {proj['home']:.0f} (even)."
     if conf['issues']:
         expl += ' Confidence lowered one step: ' + '; '.join(conf['issues']) + '.'
-    return {'game_id': g['game_id'], 'model_version': MODEL_VERSION, 'season': g['season'], 'week': g['week'], 'game_type': g['game_type'], 'home_team': g['home'], 'away_team': g['away'], 'kickoff': iso(g['kickoff']), 'predicted_winner': winner, 'win_probability': round(pw, 4), 'home_win_probability': p_home, 'away_win_probability': round(1 - p_home, 4), 'confidence': conf['label'], 'confidence_detail': conf, 'expected_margin_home': round(margin, 1), 'projected_score': proj, 'home_rating': round(p['home_rating'], 1), 'away_rating': round(p['away_rating'], 1), 'qb_adjustment': round(adj - hot_elo, 1), 'form_adjustment': round(hot_elo, 1), 'drivers': {'team_strength': round(p['home_rating'] - p['away_rating'], 1), 'home_field': p['home_field'], 'form': round(hot_elo, 1), 'qb': round(adj - hot_elo, 1)}, 'forecast_type': forecast_type, 'uncertain': bool(conf['issues']) or forecast_type != 'standard', 'explanation': expl, 'created_at': iso(created), 'data_cutoff': iso(data_cutoff), 'source_updated': source_updated, 'data_as_of': data_as_of or {}}
+    return {'game_id': g['game_id'], 'model_version': MODEL_VERSION, 'season': g['season'], 'week': g['week'], 'game_type': g['game_type'], 'home_team': g['home'], 'away_team': g['away'], 'kickoff': iso(g['kickoff']), 'predicted_winner': winner, 'win_probability': round(pw, 4), 'home_win_probability': p_home, 'away_win_probability': round(1 - p_home, 4), 'confidence': conf['label'], 'confidence_detail': conf, 'expected_margin_home': round(margin, 1), 'projected_score': proj, 'home_rating': round(p['home_rating'], 1), 'away_rating': round(p['away_rating'], 1), 'qb_adjustment': round(adj - hot_elo - extra_elo, 1), 'form_adjustment': round(hot_elo, 1), 'drivers': {'team_strength': round(p['home_rating'] - p['away_rating'], 1), 'home_field': p['home_field'], 'form': round(hot_elo, 1), 'qb': round(adj - hot_elo - extra_elo, 1), **extra}, 'forecast_type': forecast_type, 'uncertain': bool(conf['issues']) or forecast_type != 'standard', 'explanation': expl, 'created_at': iso(created), 'data_cutoff': iso(data_cutoff), 'source_updated': source_updated, 'data_as_of': data_as_of or {}}
 
 def score(records: list[dict]) -> dict:
     n = len(records)
