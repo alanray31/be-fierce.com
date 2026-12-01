@@ -121,5 +121,14 @@ terraform -chdir=infra plan -out=site.tfplan
 terraform -chdir=infra apply site.tfplan
 ```
 
+`site.tf` manages the certificate for `be-fierce.com` and `www`, the DNS records AWS needs to renew it, and
+the `www` redirect function. **Do not remove the renewal records.** CloudFront distribution `E6YH1B970LP8F`
+is not managed by Terraform. To finish setting up `www` and missing pages, update the distribution:
+
+- Add `www.be-fierce.com` as an alternate domain name.
+- Use the certificate from the `certificate_arn` output.
+- Attach the function from the `www_redirect_arn` output to viewer requests.
+- For 403 and 404 errors, return `/Error.html` with status 404.
+
 Do not rename the repository, `main`, or `deploy.yml`, or add an environment to the deploy job, without
 updating the role's trust rule first.

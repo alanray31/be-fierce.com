@@ -10,7 +10,8 @@
     {
       "key": "Error.html",
       "file": "Error.html",
-      "content_type": "text/html"
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=60"
     },
     {
       "key": "Polly/",
@@ -66,7 +67,7 @@
     {
       "key": "assets/zoom.js",
       "file": "assets/zoom.js",
-      "content_type": "text/rtf"
+      "content_type": "application/javascript"
     },
     {
       "key": "image/",
@@ -191,6 +192,10 @@
     {
       "url": "https://be-fierce.com/image/",
       "contains": "/assets/polly-character.svg"
+    },
+    {
+      "url": "https://be-fierce.com/Error.html",
+      "contains": "Page not found"
     }
   ]
 }
