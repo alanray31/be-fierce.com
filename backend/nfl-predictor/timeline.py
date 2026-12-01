@@ -74,6 +74,14 @@ def update_trail(trail: dict, g_out: dict, now: datetime) -> dict:
     new_day = not last or last[0][:10] != stamp[:10]
     if not last or abs(last[1] - p) >= TRAIL_MIN_MOVE or new_day:
         t['points'].append([stamp, round(p, 4)])
+    # Weather is a pregame update: drop anything recorded before the pregame window.
+    kickoff = _dt(g_out.get('kickoff'))
+    if kickoff:
+        opens = model.iso(kickoff - FINAL_WINDOW)
+        t['events'] = [e for e in t['events'] if not (e[2].startswith('Weather:') and e[0] < opens)]
+    if not (g_out.get('weather') or {}).get('available'):
+        t['facts'] = [f for f in t['facts'] if not f.startswith('Weather:')]
+    weather_posted = any(e[2].startswith('Weather:') for e in t['events'])
     now_facts = facts(g_out)
     c = g_out.get('context') or {}
     seen = {' hot:': True, ' cold:': True, 'QB:': any((((c.get('qb') or {}).get(s) or {}).get('available') for s in ('home', 'away'))), 'Out:': c.get('key_absences') is not None, 'Doubtful:': c.get('key_absences') is not None, 'Questionable:': c.get('key_absences') is not None, 'Weather:': bool((g_out.get('weather') or {}).get('available'))}
@@ -88,9 +96,11 @@ def update_trail(trail: dict, g_out: dict, now: datetime) -> dict:
     if t['facts'] or t['points'][:-1]:
         before = set(t['facts'])
         for f in now_facts:
-            if f not in before:
+            if f not in before and not (f.startswith('Weather:') and weather_posted):
                 t['events'].append([stamp, 'new', f])
         for f in before - set(now_facts):
+            if f.startswith('Weather:'):
+                continue
             t['events'].append([stamp, 'cleared', f])
     t['facts'] = now_facts
     cutoff = model.iso(now - timedelta(hours=FACTS_KEEP_HOURS))

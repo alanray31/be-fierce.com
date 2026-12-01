@@ -87,7 +87,7 @@
     },
     {
       "key": "nfl",
-      "file": "nfl-no-slash.html",
+      "file": "nfl/index.html",
       "content_type": "text/html; charset=utf-8",
       "cache_control": "public, max-age=60"
     },
@@ -108,6 +108,12 @@
       "file": "nfl/index.html",
       "content_type": "text/html; charset=utf-8",
       "cache_control": "public, max-age=60"
+    },
+    {
+      "key": "nfl/menu.js",
+      "file": "nfl/menu.js",
+      "content_type": "application/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
     },
     {
       "key": "nfl/method.html",
@@ -164,11 +170,11 @@
     },
     {
       "url": "https://be-fierce.com/nfl/",
-      "contains": "/nfl/app.js"
+      "contains": "id=\"team-guide\""
     },
     {
       "url": "https://be-fierce.com/nfl",
-      "contains": "/nfl/app.js"
+      "contains": "id=\"team-guide\""
     },
     {
       "url": "https://be-fierce.com/nfl/data.json",
