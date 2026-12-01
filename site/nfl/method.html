@@ -6,7 +6,7 @@
 <meta name="description" content="How the Be Fierce NFL Predictor works: model, data sources, update schedule, grading and limitations.">
 <meta name="theme-color" content="#0a0a0a">
 <title>Methodology &amp; sources | Be Fierce NFL Predictor</title>
-<link rel="stylesheet" href="/nfl/style.css?v=2">
+<link rel="stylesheet" href="/nfl/style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -22,7 +22,7 @@
       <a href="/nfl/#team-guide">Team guide</a><a href="/nfl/#standings">Power ratings</a>
     </div></details>
     <details class="menu"><summary>Model</summary><div class="menu-list">
-      <a href="/nfl/#record">Prediction record</a><a href="/nfl/#method">How it works</a><a href="/nfl/method.html">Sources &amp; limits</a>
+      <a href="/nfl/#record">Prediction record</a><a href="/nfl/#pick-history">Prediction history</a><a href="/nfl/#method">How it works</a><a href="/nfl/method.html">Sources &amp; limits</a>
     </div></details>
     <a href="/" class="home-link">Be Fierce home</a>
   </nav>
@@ -47,13 +47,19 @@
     <h3>Confidence labels</h3>
     <ul>
       <li><b>Toss-up</b>: favorite under 55%. <b>Lean</b>: 55–65%. <b>Solid</b>: 65–75%. <b>Strong</b>: 75% or more.</li>
-      <li>The label drops one step (never below Toss-up) when an input is missing or uncertain: a starting QB listed Questionable, an unknown starter, a missing or stale injury report or depth chart, or an earlier result not yet in the feed. The card says why.</li>
+      <li>The label drops one step (never below Toss-up) when an input is missing or uncertain: a starting QB who is not settled, missing QB evidence, a missing or stale injury report or depth chart, or an earlier result not yet in the feed. The card says why.</li>
       <li>Confidence describes the model's probability given its inputs. It is never a guarantee.</li>
     </ul>
     <h3>Uncertainty flags</h3>
     <ul>
       <li>Shown on each game when reliable data exists: QB status and changes, key players listed Out, Doubtful or Questionable, short rest, long travel or international games, roster moves involving key players, and severe weather in the pregame NWS forecast.</li>
-      <li>Each flag says whether it is a model input. If a starting QB is Questionable, the card shows what the win probability would be if his backup started, and whether the pick would change.</li>
+      <li>Each flag says whether it is a model input. When a starting QB is not settled or a backup may start, the card shows each QB scenario and whether it would change the pick.</li>
+      <li><b>QB scenarios:</b> only an official Out for this week, or a roster move, rules a QB out. Both scenarios stay open if he is Doubtful or Questionable, missed practice, or has only an older report. They also stay open if the depth chart does not match the last or usual starter.</li>
+      <li><b>Weighted forecasts:</b> scenarios are combined only when at least 30 past QBs had the same injury listing and had started the previous game (2016–2025). Questionable QBs started 31 of 34 times after full practice, 59 of 112 after limited practice, and 99 of 169 overall. The overall rate is used only when practice status is missing. These rates can change over time.</li>
+      <li><b>Conditional forecasts:</b> there are too few past cases for Doubtful QBs (0 of 27 started) and Questionable QBs who missed practice (9 of 23). These and other unsettled cases use a stated assumption, not an invented likelihood. If both teams have an unsettled QB, weighted forecasts treat the two decisions as independent.</li>
+      <li><b>Effect of a QB change:</b> this applies when other QBs started any of the team's last 4 games. It depends on the QB's share of those starts and how his EPA per dropback this season and last compares with the recent starters. The base penalty is halved for a usual starter, meaning no other QB has more starts for the team this season. Small samples move toward the league average, and fewer than 200 dropbacks is marked low confidence. In 821 games from 2021–2025 with a recent QB change, log loss was 0.6310 (0.6381 with the old flat penalty), the Brier score was 0.2205 (0.2234), and correct picks rose from 519 to 532. In the 237 of those games that included a QB with no recent starts, log loss was 0.6115 (0.6192), but correct picks fell from 161 to 158. This test was used while the method was being developed, so live results matter more.</li>
+      <li><b>Conflicting starter data:</b> if the schedule lists a starter who had no dropbacks, the model uses the QB who had the most. The card shows recent conflicts, and the data checks count them all. Those games are left out of the backup-QB accuracy groups and counted as not known.</li>
+      <li><b>Team context:</b> this low-confidence section has no effect on forecasts. It separates facts and attributed headlines from interpretation. Public data cannot measure unity or morale.</li>
       <li>A player is never assumed out because of a rumor or a missed practice. Only the official game designation counts.</li>
     </ul>
     <details id="history-wrap" hidden><summary>Model version history</summary><ul id="model-history"></ul></details>
@@ -81,7 +87,9 @@
     <ul>
       <li>Every pick is saved before kickoff with a timestamp, using a write that fails if that pick already exists. A pregame pick is never overwritten, and no pick is made after kickoff.</li>
       <li>The official record grades the final pick locked about 2 hours before kickoff (the opening pick if no final exists) against the final score. Games without a final score are not graded.</li>
-      <li>Metrics: winner accuracy on decided games, Brier score (probability accuracy; 0.250 equals a coin flip, lower is better), accuracy by confidence label, season and week, and projected-score error. Sample sizes are always shown.</li>
+      <li>Metrics: winner accuracy on decided games, Brier score (probability accuracy; 0.250 equals a coin flip, lower is better), accuracy by confidence label, season and week, and projected-score error. Log loss is also shown; lower is better. Sample sizes are always shown.</li>
+      <li>The season view also shows calibration, games where a backup or changed QB started, and picks marked uncertain. QB games use the actual starters: either team changed starters since its last game or did not start its most-used QB. Older picks that did not record uncertainty are listed separately.</li>
+      <li>From model elo-1.4, each new pick also saves its reasons, factors, QB assumptions, key player statuses, source times and earlier forecast updates. Results and later updates are saved separately. Older picks are unchanged, and their missing details are not recreated.</li>
       <li>The backtest is a separate walk-forward replay of past seasons using only data available before each game. It is labelled as a simulation and never mixed into the live record.</li>
     </ul>
     <div id="record-summary" class="stamp"></div>
@@ -90,11 +98,14 @@
   <section id="limits" aria-labelledby="limits-h">
     <h2 id="limits-h">Limitations</h2>
     <ul>
-      <li>Elo knows only results, home field, QB changes and recent form. It cannot see scheme changes, many injuries, motivation or coaching decisions.</li>
+      <li>Elo knows only results, home field, QB changes and recent form. It cannot see scheme changes, many injuries, motivation, coaching decisions, or how well a QB fits the offense or matchup.</li>
       <li>Non-QB injuries, weather, rest and travel are shown as flags but are not weighted. Rest showed no gain in backtests, and the others are not modeled.</li>
       <li>Projected scores started with model elo-1.3 and their error is tracked from then on. The projected total uses only season scoring rates, so it is rougher than the margin.</li>
       <li>Live in-game scores are not tracked. Games show as in progress until the final score is published, usually within a few hours.</li>
       <li>Depth charts are published unofficially by teams and can lag. They are used only when under 24 hours old.</li>
+      <li>The injury feed has one update time, not one for each player. No reliable pregame source for game-day inactives is connected, so that field shows as not available.</li>
+      <li>Performance after turnovers needs play-by-play data, which is not loaded.</li>
+      <li>The predictor checks for changes every hour. The final pick locks 2 to 3 hours before kickoff, usually before inactives are announced. Later changes are shown but never replace that pick.</li>
       <li>News headlines are context only and can be wrong. Open the link for the full story.</li>
     </ul>
     <p class="muted small">Independent analysis for entertainment and research. Not affiliated with or endorsed by the NFL or any team. Nothing here is betting advice. Sports betting is not legal in every state, including Idaho.</p>
@@ -105,7 +116,7 @@
   <a href="/">BE <b>FIERCE</b> Sports</a>
   <span><a href="/nfl/" style="font-family:inherit;letter-spacing:0">NFL Predictor</a> · <span id="model-version">model</span></span>
 </footer>
-<script src="/nfl/menu.js?v=2" defer></script>
-<script src="/nfl/method.js?v=2" defer></script>
+<script src="/nfl/menu.js?v=3" defer></script>
+<script src="/nfl/method.js?v=3" defer></script>
 </body>
 </html>

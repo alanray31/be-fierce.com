@@ -97,6 +97,8 @@ def run(payload: dict, games: list[dict], now: datetime, rosters: dict, injuries
                 if q.get('available') and stt and (stt not in ('ACT', 'INA')):
                     qb_bad.append(f"{q['projected']} {g[side + '_team']} ({stt})")
         add('Cross-check: projected starting QBs are on the active roster', not qb_bad, ', '.join(qb_bad) or 'ok')
+    clashes = [f"{c['team']} week {c['week']}" for c in payload.get('starter_conflicts', []) if c['season'] == season]
+    add('Cross-check: listed starting QBs had a dropback', not clashes, f"{len(clashes)} corrected from passing stats: {', '.join(clashes[-5:])}" if clashes else 'ok', warn_only=True)
     teams_up = {g[s] for g in up for s in ('home_team', 'away_team')}
     unknown = sorted((t for t in teams_up if t not in model.TEAM_NAMES))
     add('Cross-check: team codes recognised in every source', not unknown, ', '.join(unknown) or 'ok')
