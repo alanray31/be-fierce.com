@@ -475,11 +475,11 @@
     const carouselData = [
       {
         title: "Mahomes Elite Pull",
-        img: "https://s3.us-east-1.amazonaws.com/be-fierce.com/image/Mahommesrc"
+        img: "/image/Mahommesrc"
       },
       {
         title: "Jude Collection",
-        img: "https://s3.us-east-1.amazonaws.com/be-fierce.com/image/JudeA"
+        img: fallbackImage
       },
       {
         title: "Featured Book Drop",
@@ -580,7 +580,7 @@
     const designHeight = 340;
     const gravity = 0.72;
     const groundY = 270;
-    const siteCharacterImageUrl = "https://s3.us-east-1.amazonaws.com/be-fierce.com/image/JudeA";
+    const siteCharacterImageUrl = "/assets/polly-character.svg";
     const characterImage = new Image();
     characterImage.crossOrigin = "anonymous";
     characterImage.src = siteCharacterImageUrl;
