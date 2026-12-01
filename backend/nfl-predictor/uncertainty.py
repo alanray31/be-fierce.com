@@ -31,10 +31,13 @@ def build(g: dict, kickoff: datetime, now: datetime, qb: dict, injuries: dict, i
             issues.append(f'{team} starting QB unknown')
         elif q.get('available'):
             if q.get('change'):
-                add('qb_change', 'high', f"{team}: {q['projected']} projected to start; did not start any of the team's last 4 games" + (f" (last start: {q['last_start']})" if q.get('last_start') else '') + '.', team, model_input=True)
-            if q.get('designation') == 'Questionable':
-                add('qb_questionable', 'high', f"{team}: projected starter {q['projected']} is listed Questionable on the official injury report.", team)
-                issues.append(f'{team} QB listed Questionable')
+                add('qb_change', 'high', f"{team}: {q['projected']} projected to start; did not start any of the team's last 4 games ({q['elo']:+.0f} Elo)" + (f" (last start: {q['last_start']})" if q.get('last_start') else '') + '.', team, model_input=True)
+            if q.get('uncertain'):
+                add('qb_uncertain', 'high', f"{team}: {q['uncertain_reason']}. See the QB scenarios.", team, model_input=True)
+                issues.append(f'{team} starting QB not settled')
+            if q.get('evidence_missing'):
+                add('qb_evidence', 'medium', f"{team}: {q['evidence']['reason']}, so the older QB rule is used: -70 Elo for a QB with no recent starts, otherwise no change.", team, model_input=True)
+                issues.append(f'{team} QB evidence unavailable')
             if q.get('note'):
                 add('qb_depth', 'medium', f"{team}: {q['note']}; next QB on the depth chart used.", team, model_input=True)
         if injuries.get('available') is False:

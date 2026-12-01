@@ -19,6 +19,32 @@ site through CloudFront and S3, and runs the predictor on Lambda.
 - Older and unlinked files, including photos and a PDF, are not in Git. They are in the archive, and are
   still in the live bucket.
 
+## NFL predictor
+
+It runs every hour and needs no API keys or new settings. All data calls happen on the server.
+
+| Module | Purpose |
+|---|---|
+| `quarterbacks.py` | QB evidence, scenarios, and start rates |
+| `availability.py` | Practice, game status, and game-day inactives, kept separate |
+| `team_context.py` | Low-confidence context that never changes a forecast |
+| `evidence.py` | Prediction factors, saved pick details, and results |
+
+- **Picks:** opening and final picks are written once and never changed. From `elo-1.4`, each new pick also
+  has a `record` with its evidence. Older picks are unchanged and are still graded, but their missing
+  details are not recreated. An `elo-1.3` opening pick can have an `elo-1.4` final pick.
+- **New items:** these use the existing DynamoDB table, with `model_version` set to `meta`.
+  `__results_<season>__` has results, corrections, and updates made after a pick locked. Results for games
+  graded earlier in the season are added on the first run. `__qb_prior__` has last season's QB totals.
+  `__trail__` has forecast changes until each result is saved.
+- **Rollback:** older code ignores the new items and fields, and still grades `elo-1.4` picks. But it can
+  remove update logs from `__trail__` that have not been saved with a pick or result.
+- **Inactives:** confirmed pregame inactives need a licensed source with an update time for each game. Call
+  it from the Lambda, and keep any API key on the server, never in `site/`. Add it to
+  `availability.inactive()`. The final pick's lock time would also need to change before that pick could use it.
+- **Check the QB model:** run `python3 tools/backtest_qb.py DATA_DIR`. It downloads about 130 MB of public
+  data and does not use AWS.
+
 ## Archive
 
 `sites-archive-856551316572-us-east-1` is private, versioned, and encrypted. Nothing expires. Files larger

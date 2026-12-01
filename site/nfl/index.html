@@ -6,7 +6,7 @@
 <meta name="description" content="Be Fierce NFL Predictor: hourly-updated win probabilities with QB, injury and roster tracking, plus a pregame forecast. Final picks locked 2 hours before kickoff and graded in public.">
 <meta name="theme-color" content="#0a0a0a">
 <title>NFL Predictor | Be Fierce Sports</title>
-<link rel="stylesheet" href="/nfl/style.css?v=2">
+<link rel="stylesheet" href="/nfl/style.css?v=3">
 </head>
 <body data-app="bf-nfl-app">
 <a class="skip" href="#main">Skip to content</a>
@@ -22,7 +22,7 @@
       <a href="#team-guide">Team guide</a><a href="#standings">Power ratings</a>
     </div></details>
     <details class="menu"><summary>Model</summary><div class="menu-list">
-      <a href="#record">Prediction record</a><a href="#method">How it works</a><a href="/nfl/method.html">Sources &amp; limits</a>
+      <a href="#record">Prediction record</a><a href="#pick-history">Prediction history</a><a href="#method">How it works</a><a href="/nfl/method.html">Sources &amp; limits</a>
     </div></details>
     <a href="/" class="home-link">Be Fierce home</a>
   </nav>
@@ -102,13 +102,16 @@
       <div class="panel">
         <h3>Official <span class="tag live">Final picks, locked 2 h before kickoff</span></h3>
         <div id="live-stats" class="stats"></div>
+        <div id="season-acc" class="season-acc"></div>
         <p id="live-opening" class="stamp"></p>
         <p id="live-empty" class="muted" hidden>No locked predictions have been graded yet. The live record starts with the first games predicted after launch.</p>
         <div id="score-err" class="stamp"></div>
-        <details id="live-conf-wrap" hidden><summary>By confidence</summary><div id="live-conf"></div></details>
-        <details id="live-weeks-wrap" hidden><summary>By week</summary><div id="live-weeks"></div></details>
-        <details id="live-seasons-wrap" hidden><summary>By season</summary><div id="live-seasons"></div></details>
-        <details id="live-recent-wrap" hidden><summary>Recent graded picks</summary><div id="live-recent"></div></details>
+        <details id="live-groups-wrap" hidden><summary>QB changes and uncertain picks</summary><div id="live-groups" class="table-fit"></div></details>
+        <details id="live-cal-wrap" hidden><summary>Probability calibration</summary><div id="live-cal" class="table-fit"></div></details>
+        <details id="live-conf-wrap" hidden><summary>By confidence</summary><div id="live-conf" class="table-fit"></div></details>
+        <details id="live-weeks-wrap" hidden><summary>By week</summary><div id="live-weeks" class="table-fit"></div></details>
+        <details id="live-seasons-wrap" hidden><summary>By season</summary><div id="live-seasons" class="table-fit"></div></details>
+        <details id="live-recent-wrap" hidden><summary>Recent graded picks</summary><div id="live-recent" class="table-fit"></div></details>
       </div>
       <div class="panel">
         <h3>Backtest <span class="tag sim">Simulation</span></h3>
@@ -116,6 +119,13 @@
         <div id="bt-stats"></div>
       </div>
     </div>
+  </section>
+
+  <section id="pick-history" aria-labelledby="pick-history-h">
+    <div class="sec-head"><h2 id="pick-history-h">Prediction history</h2></div>
+    <p class="stamp">The 20 latest graded games. Each shows the original pregame pick, which never changes.</p>
+    <div id="history" class="history"></div>
+    <p id="history-empty" class="empty" hidden>No graded predictions to show yet.</p>
   </section>
 
   <section id="team-guide" aria-labelledby="team-guide-h">
@@ -140,9 +150,9 @@
     <h2 id="method-h">How predictions work</h2>
     <ol class="how">
       <li><b>Team strength.</b> Every team has an Elo rating built from every game result since 1999. Wins against strong teams by wide margins raise it most.</li>
-      <li><b>This game.</b> The home team gets a home-field edge (none at neutral sites). A new starting QB and a team's recent form against expectations adjust the rating gap.</li>
+      <li><b>This game.</b> The home team gets a home-field edge (none at neutral sites). A team's recent form and a new starting QB can change the rating gap. The QB change depends on his passing results, and small samples count less.</li>
       <li><b>Probability, margin and score.</b> The rating gap gives each team's win chance (the two add to 100%) and the expected margin. Each team's scoring this season sets the projected total.</li>
-      <li><b>Confidence and flags.</b> Confidence comes from the probability and is lowered one step when an input is missing or uncertain. Flags list what could change the outlook: QB status, key injuries, rest, travel, roster moves and, shortly before kickoff, severe weather.</li>
+      <li><b>Confidence and flags.</b> Confidence comes from the probability: Toss-up is under 55%, Lean is 55% to under 65%, Solid is 65% to under 75%, and Strong is 75% or more. It drops one step when an input is missing or uncertain. Conditional means a starting QB is not settled and the scenarios cannot be reliably weighed. Flags list what could change the outlook: QB status, key injuries, rest, travel, roster moves and, shortly before kickoff, severe weather.</li>
       <li><b>Locked and graded.</b> An opening pick is saved when a game enters the 8-day window, and a final pick 2 hours before kickoff. Both are stored unchanged; the final pick is graded against the final score.</li>
     </ol>
     <p><a href="/nfl/method.html">Full methodology, sources and limitations →</a></p>
@@ -160,7 +170,7 @@
   <a href="/">BE <b>FIERCE</b> Sports</a>
   <span>NFL Predictor · <span id="model-version">model</span></span>
 </footer>
-<script src="/nfl/menu.js?v=2" defer></script>
-<script src="/nfl/app.js?v=2" defer></script>
+<script src="/nfl/menu.js?v=3" defer></script>
+<script src="/nfl/app.js?v=3" defer></script>
 </body>
 </html>

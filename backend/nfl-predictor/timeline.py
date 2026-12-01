@@ -7,6 +7,7 @@ TRAIL_KEY = '__trail__'
 TRAIL_MIN_MOVE = 0.005
 TRAIL_KEEP_DAYS = 10
 FACTS_KEEP_HOURS = 72
+LOG_KEEP = 12
 STALE_HOURS = 24
 
 def _dt(v):
@@ -46,6 +47,11 @@ def facts(g_out: dict) -> list[str]:
         q = (c.get('qb') or {}).get(side) or {}
         if q.get('available'):
             out.append(f"{team} QB: {q['projected']}" + (' (new starter)' if q.get('change') else ''))
+            if q.get('uncertain'):
+                out.append(f"{team} QB status: {q['uncertain_reason']}")
+        for p in ((g_out.get('availability') or {}).get(side) or {}).get('players', []):
+            if p['inactive']['value'] == 'Inactive':
+                out.append(f"{team} inactive: {p['name']} ({p['position']})")
         for a in (c.get('key_absences') or {}).get(side) or []:
             out.append(f"{team} {a['status']}: {a['name']} ({a['position']})")
         for m in (c.get('roster_moves') or {}).get(side) or []:
@@ -81,10 +87,15 @@ def update_trail(trail: dict, g_out: dict, now: datetime) -> dict:
         t['events'] = [e for e in t['events'] if not (e[2].startswith('Weather:') and e[0] < opens)]
     if not (g_out.get('weather') or {}).get('available'):
         t['facts'] = [f for f in t['facts'] if not f.startswith('Weather:')]
+    c = g_out.get('context') or {}
+    # An older report says nothing about this week, so it is neither new nor cleared.
+    current = {g_out[f'{s}_team']: bool((c.get('injury_current') or {}).get(s)) for s in ('home', 'away')}
+    outdated = lambda f: any(f.startswith(f'{team} {st}:') for team, ok in current.items() if not ok for st in ('Out', 'Doubtful', 'Questionable'))
+    t['facts'] = [f for f in t['facts'] if not outdated(f)]
+    t['events'] = [e for e in t['events'] if not outdated(e[2])]
     weather_posted = any(e[2].startswith('Weather:') for e in t['events'])
     now_facts = facts(g_out)
-    c = g_out.get('context') or {}
-    seen = {' hot:': True, ' cold:': True, 'QB:': any((((c.get('qb') or {}).get(s) or {}).get('available') for s in ('home', 'away'))), 'Out:': c.get('key_absences') is not None, 'Doubtful:': c.get('key_absences') is not None, 'Questionable:': c.get('key_absences') is not None, 'Weather:': bool((g_out.get('weather') or {}).get('available'))}
+    seen = {' hot:': True, ' cold:': True, 'QB:': any((((c.get('qb') or {}).get(s) or {}).get('available') for s in ('home', 'away'))), 'QB status:': any((((c.get('qb') or {}).get(s) or {}).get('available') for s in ('home', 'away'))), 'Out:': c.get('key_absences') is not None, 'Doubtful:': c.get('key_absences') is not None, 'Questionable:': c.get('key_absences') is not None, 'Weather:': bool((g_out.get('weather') or {}).get('available'))}
 
     def observable(f):
         for k, ok in seen.items():
@@ -102,10 +113,49 @@ def update_trail(trail: dict, g_out: dict, now: datetime) -> dict:
             if f.startswith('Weather:'):
                 continue
             t['events'].append([stamp, 'cleared', f])
+    change = forecast_change(t, g_out, stamp)
+    if change:
+        t['log'] = (t.get('log', []) + [change])[-LOG_KEEP:]
+        t['events'].append([stamp, 'forecast', change['text']])
     t['facts'] = now_facts
     cutoff = model.iso(now - timedelta(hours=FACTS_KEEP_HOURS))
     t['events'] = [e for e in t['events'] if e[0] >= cutoff][-20:]
     return t
+
+def forecast_change(t: dict, g_out: dict, stamp: str) -> dict | None:
+    """Record a material forecast change and only the causes shown by its inputs."""
+    cur, qbs = g_out['current'], (g_out.get('context') or {}).get('qb') or {}
+    state = {'p': cur['home_win_probability'], 'pick': cur.get('predicted_winner'), 'engine': cur.get('engine'),
+             'results': (cur.get('data_as_of') or {}).get('results'),
+             'qb': {s: [q.get('projected'), q.get('uncertain_reason') or q.get('reason'), q.get('elo')] for s, q in qbs.items()}}
+    old = t.get('last')
+    moved = bool(old) and (abs(old['p'] - state['p']) >= TRAIL_MIN_MOVE or old['pick'] != state['pick'])
+    # Keep the old state until a change is recorded, so small moves add up.
+    if not old or moved:
+        t['last'] = state
+    if not moved:
+        return None
+    causes = []
+    for s in ('away', 'home'):
+        a, b = old['qb'].get(s) or [None] * 3, state['qb'].get(s) or [None] * 3
+        team = g_out[f'{s}_team']
+        if a[0] != b[0]:
+            causes.append(f"{team} QB assumption changed from {a[0] or 'unknown'} to {b[0] or 'unknown'}")
+        elif a[1] != b[1]:
+            causes.append(f"{team} QB status changed" + (f': {b[1]}' if b[1] else ''))
+        elif a[2] != b[2]:
+            causes.append(f'{team} QB evidence changed')
+    if old['results'] != state['results']:
+        causes.append('newer game results')
+    if old['engine'] != state['engine']:
+        causes.append(f"model updated from {old['engine']} to {state['engine']}")
+    home = g_out['home_team']
+    text = f"Forecast: {home} win chance {old['p']:.0%} to {state['p']:.0%}"
+    if old['pick'] != state['pick']:
+        text += f"; pick changed from {old['pick']} to {state['pick']}"
+    text += '. ' + ('Inputs that changed: ' + '; '.join(causes) if causes else 'The saved inputs do not show why') + '.'
+    return {'at': stamp, 'home_probability_before': old['p'], 'home_probability_after': state['p'],
+            'pick_before': old['pick'], 'pick_after': state['pick'], 'causes': causes, 'text': text}
 
 def prune_trail(trail: dict, keep_ids: set, now: datetime) -> dict:
     cutoff = model.iso(now - timedelta(days=TRAIL_KEEP_DAYS))
@@ -128,6 +178,10 @@ INJURY_REPORT_URL = 'https://www.nfl.com/injuries/'
 NEWS_PANEL_CATEGORIES = ('injury', 'suspension', 'roster', 'lineup', 'local', 'coaching')
 
 def classify_fact(text: str) -> dict:
+    if text.startswith('Forecast:'):
+        return {'source': 'Be Fierce model', 'verification': 'calculated', 'factor': 'Forecast', 'model_input': True, 'summary': 'Compares this forecast with the last one recorded.'}
+    if ' QB status: ' in text:
+        return {'source': 'Injury reports, depth charts and game starts via nflverse', 'verification': 'calculated', 'factor': 'Starting QB', 'model_input': True, 'summary': 'No starter is confirmed. The QB scenarios show each assumption.'}
     if ' QB: ' in text:
         return {'source': 'Team depth chart via nflverse', 'verification': 'reported', 'factor': 'Starting QB', 'model_input': '(new starter)' in text, 'summary': "Projected starter from the team's latest depth chart (teams publish these unofficially)."}
     for st in ('Out:', 'Doubtful:', 'Questionable:'):
