@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Be Fierce NFL Predictor: hourly-updated win probabilities with QB, injury, roster and weather tracking. Final picks locked 2 hours before kickoff and graded in public.">
+<meta name="theme-color" content="#0a0a0a">
+<title>NFL Predictor | Be Fierce Sports</title>
+<link rel="stylesheet" href="/nfl/style.css">
+</head>
+<body data-app="bf-nfl-app">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/" aria-label="Back to Be Fierce Sports home">
+    <span class="brand-mark">BE <b>FIERCE</b></span><span class="brand-sub">NFL Predictor</span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#changes">Latest</a>
+    <a href="#matchups">Matchups</a>
+    <a href="#record">Record</a>
+    <a href="#standings">Power</a>
+    <a href="#method">Method</a>
+    <a href="/" class="home-link">← Be Fierce home</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <p class="eyebrow">Independent · No sportsbook inputs</p>
+    <h1>Every matchup.<br><em>Called before kickoff.</em></h1>
+    <p class="lede">Win probabilities from an Elo model built on game results, updated every hour with the latest quarterback, injury, roster and weather information. Every game's final pick is locked 2 hours before kickoff and graded in public.</p>
+    <div id="freshness" class="freshness" role="status" aria-live="polite">
+      <span class="dot"></span><span id="freshness-text">Loading latest data…</span>
+    </div>
+    <div id="sources-strip" class="srcstrip" aria-label="Data freshness by source"></div>
+    <ul id="notices" class="notices" hidden></ul>
+  </section>
+
+  <section id="changes" aria-labelledby="changes-h">
+    <div class="sec-head"><h2 id="changes-h">Since yesterday</h2><span id="changes-count" class="pill"></span></div>
+    <ul id="changes-list" class="feed"></ul>
+  </section>
+
+  <section id="matchups" aria-labelledby="matchups-h">
+    <div class="sec-head">
+      <h2 id="matchups-h">This week's matchups</h2>
+      <span id="week-label" class="pill"></span>
+    </div>
+    <div class="toolbar">
+      <div id="day-tabs" class="tabs" role="tablist" aria-label="Game day"></div>
+      <div class="selects">
+        <label><span class="sr">Team</span><select id="team-filter"></select></label>
+        <label><span class="sr">Sort</span><select id="sort">
+          <option value="kick">Sort: kickoff</option><option value="close">Sort: closest games</option>
+          <option value="fav">Sort: biggest favorites</option><option value="move">Sort: most movement</option>
+        </select></label>
+      </div>
+    </div>
+    <p id="filter-empty" class="empty" hidden>No games match this filter.</p>
+    <div id="games" class="games" aria-busy="true">
+      <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+    </div>
+  </section>
+
+  <section id="record" aria-labelledby="record-h">
+    <div class="sec-head"><h2 id="record-h">Prediction record</h2></div>
+    <div class="record-grid">
+      <div class="panel">
+        <h3>Official <span class="tag live">Final picks, locked 2 h before kickoff</span></h3>
+        <div id="live-stats" class="stats"></div>
+        <p id="live-opening" class="stamp"></p>
+        <p id="live-empty" class="muted" hidden>No locked predictions have been graded yet. The live record starts with the first games predicted after launch.</p>
+        <details id="live-weeks-wrap" hidden><summary>By week</summary><div id="live-weeks"></div></details>
+        <details id="live-recent-wrap" hidden><summary>Recent graded picks</summary><div id="live-recent"></div></details>
+      </div>
+      <div class="panel">
+        <h3>Backtest <span class="tag sim">Simulation</span></h3>
+        <p class="muted small">Walk-forward replay: each game scored using only results available before it. Not live predictions.</p>
+        <div id="bt-stats"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="standings" aria-labelledby="standings-h">
+    <div class="sec-head"><h2 id="standings-h">Power ratings</h2><span class="pill" id="season-label"></span></div>
+    <div class="table-wrap"><table id="standings-table">
+      <caption class="sr">Teams ranked by Elo rating with season record</caption>
+      <thead><tr><th scope="col">#</th><th scope="col">Team</th><th scope="col">Elo</th><th scope="col">W-L-T</th><th scope="col">Diff</th><th scope="col">Last 5</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+
+  <section id="method" class="method" aria-labelledby="method-h">
+    <h2 id="method-h">How it works</h2>
+    <div class="method-grid">
+      <div><h3>Inputs</h3><ul id="features"></ul></div>
+      <div><h3>Not used</h3><ul id="not-used"></ul></div>
+      <div><h3>Sources</h3><ul id="sources"></ul></div>
+    </div>
+    <p class="muted small">Independent analysis for entertainment and research. Not affiliated with or endorsed by the NFL. "Fair odds" are the model's win probability restated as odds (American, with decimal in brackets) with no bookmaker margin. They are not sportsbook lines, no betting odds are used as model inputs, and nothing here is betting advice. Sports betting is not legal in every state, including Idaho.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <a href="/">BE <b>FIERCE</b> Sports</a>
+  <span>NFL Predictor · <span id="model-version">model</span></span>
+</footer>
+<script src="/nfl/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Be Fierce | Books, Family Media + Polly Game</title>
+
+  <meta
+    name="description"
+    content="Be Fierce – books, Fierce Family media, collectibles, and the mobile-friendly Polly Infinite World game."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root{
+      --bg:#000;
+      --panel:#101010;
+      --panel-2:#171717;
+      --text:#fff;
+      --muted:rgba(255,255,255,.78);
+      --gold:#ffd700;
+      --red:#d40000;
+      --shadow-red:0 0 25px rgba(255,0,0,.35);
+      --shadow-gold:0 10px 30px rgba(255,215,0,.20);
+      --radius:18px;
+      --max:1200px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family:Poppins, sans-serif;
+      line-height:1.5;
+    }
+
+    img{max-width:100%;display:block}
+    a{color:inherit}
+
+    .container{
+      width:min(var(--max), calc(100% - 32px));
+      margin:0 auto;
+    }
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:100;
+      backdrop-filter:blur(12px);
+      background:rgba(10,10,10,.92);
+      border-bottom:2px solid var(--gold);
+      box-shadow:var(--shadow-red);
+    }
+
+    .header-inner{
+      min-height:76px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      flex-wrap:wrap;
+      padding:14px 0;
+    }
+
+    h1{
+      margin:0;
+      color:var(--gold);
+      font-family:"Playfair Display", serif;
+      letter-spacing:.5px;
+      font-size:clamp(28px, 3vw, 38px);
+    }
+
+    nav{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px;
+    }
+
+    nav a{
+      text-decoration:none;
+      opacity:.88;
+      font-weight:600;
+      padding:8px 10px;
+      border-radius:10px;
+      transition:.25s ease;
+    }
+
+    nav a:hover{
+      color:var(--gold);
+      opacity:1;
+      background:rgba(255,215,0,.08);
+    }
+
+    .hero{
+      min-height:88vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:60px 0;
+      background:
+        radial-gradient(circle at center, rgba(80,0,0,.72), rgba(0,0,0,.96) 55%),
+        linear-gradient(180deg, rgba(255,215,0,.06), transparent 30%);
+    }
+
+    .hero-content{
+      width:min(900px, 100%);
+      padding:20px;
+    }
+
+    .hero h2{
+      margin:0;
+      color:var(--gold);
+      font-size:clamp(38px, 7vw, 72px);
+      line-height:1.02;
+      text-shadow:0 0 30px rgba(255,0,0,.72);
+    }
+
+    .hero p{
+      margin:16px auto 0;
+      max-width:700px;
+      opacity:.9;
+      font-size:clamp(16px, 2vw, 20px);
+    }
+
+    .hero-actions{
+      margin-top:28px;
+      display:flex;
+      justify-content:center;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      background:var(--red);
+      color:#fff;
+      padding:14px 26px;
+      border:none;
+      border-radius:12px;
+      cursor:pointer;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      box-shadow:0 0 20px rgba(255,0,0,.6);
+      transition:.25s ease;
+    }
+
+    .btn:hover{
+      transform:translateY(-2px) scale(1.02);
+    }
+
+    .btn.alt{
+      background:transparent;
+      border:1px solid var(--gold);
+      box-shadow:none;
+      color:var(--gold);
+    }
+
+    .section{
+      padding:72px 0;
+    }
+
+    .section h2{
+      margin:0 0 18px;
+      color:var(--gold);
+      font-size:clamp(28px, 4vw, 42px);
+    }
+
+    .section-intro{
+      color:var(--muted);
+      max-width:760px;
+      margin-bottom:26px;
+    }
+
+    .carousel-wrap{
+      overflow-x:auto;
+      padding-bottom:8px;
+    }
+
+    .carousel{
+      display:flex;
+      gap:22px;
+      min-width:max-content;
+    }
+
+    .card{
+      background:linear-gradient(180deg, var(--panel), var(--panel-2));
+      padding:20px;
+      border-radius:var(--radius);
+      border:1px solid rgba(255,215,0,.75);
+      box-shadow:var(--shadow-gold);
+      transition:.25s ease;
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+    }
+
+    .carousel .card{
+      width:320px;
+      flex:0 0 320px;
+    }
+
+    .card-image{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+      border-radius:14px;
+      border:1px solid rgba(255,215,0,.45);
+      background:#222;
+      margin-bottom:14px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+      gap:24px;
+    }
+
+    .badge{
+      display:inline-block;
+      background:var(--gold);
+      color:#000;
+      padding:5px 10px;
+      border-radius:8px;
+      font-size:12px;
+      font-weight:700;
+      margin-bottom:10px;
+    }
+
+    .price{
+      font-size:26px;
+      font-weight:700;
+      margin:6px 0 16px;
+      color:var(--gold);
+    }
+
+    .game-panel{
+      background:linear-gradient(180deg, #080808, #111);
+      border:1px solid rgba(255,215,0,.7);
+      border-radius:22px;
+      padding:22px;
+      box-shadow:var(--shadow-gold);
+    }
+
+    .game-help{
+      margin:0 0 16px;
+      color:var(--muted);
+    }
+
+    canvas{
+      width:100%;
+      max-width:100%;
+      display:block;
+      margin:0 auto;
+      background:#111;
+      border:2px solid var(--gold);
+      border-radius:14px;
+    }
+
+    .why-grid .card h3,
+    .grid .card h3{
+      margin:4px 0 8px;
+    }
+
+
+
+    .link-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));
+      gap:18px;
+      margin-top:24px;
+    }
+
+    .link-card{
+      text-decoration:none;
+      display:block;
+      min-height:100%;
+    }
+
+    .game-controls{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:14px;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .game-controls .hint{
+      color:var(--muted);
+      margin:0;
+      font-size:14px;
+    }
+
+    .jump-button{
+      min-width:140px;
+      touch-action:manipulation;
+      user-select:none;
+      -webkit-user-select:none;
+    }
+
+    .game-panel canvas{
+      touch-action:manipulation;
+      user-select:none;
+      -webkit-user-select:none;
+    }
+
+    footer{
+      margin-top:18px;
+      text-align:center;
+      padding:40px 16px 50px;
+      background:#0a0a0a;
+      border-top:2px solid var(--gold);
+      opacity:.95;
+    }
+
+    .contact-line{
+      margin:8px 0;
+      color:var(--muted);
+    }
+
+    @media (max-width: 720px){
+      .header-inner{
+        justify-content:center;
+      }
+
+      nav{
+        justify-content:center;
+      }
+
+      .carousel .card{
+        width:280px;
+        flex:0 0 280px;
+      }
+
+      .card-image{
+        height:190px;
+      }
+
+      .section{
+        padding:58px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <h1>Be Fierce</h1>
+      <nav>
+        <a href="#featured">Featured</a>
+        <a href="#market">Marketplace</a>
+        <a href="#books">Books</a>
+        <a href="#game-section">Game</a>
+        <a href="#youtube">YouTube</a>
+        <a href="#why">Why Be Fierce</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Be Fierce. Building a Fierce Legacy.</h2>
+      <p>Books, Fierce Family media, digital culture, collectibles, and a playable Polly game all in one Be Fierce platform.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#featured">Enter Platform</a>
+        <a class="btn alt" href="#game-section">Play Polly</a>
+        <a class="btn alt" href="https://www.youtube.com/@fiercefamily" target="_blank" rel="noopener noreferrer">@fiercefamily YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="featured" class="section">
+    <div class="container">
+      <h2>Featured Carousel</h2>
+      <p class="section-intro">Live image cards are now wired into the carousel using your S3-hosted assets.</p>
+      <div class="carousel-wrap">
+        <div class="carousel" id="carousel"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="market" class="section">
+    <div class="container">
+      <h2>Marketplace Direction with Discounts</h2>
+      <p class="section-intro">Sample listing cards are ready for you to expand into a real buy, sell, and featured inventory flow.</p>
+      <div class="grid" id="marketGrid"></div>
+    </div>
+  </section>
+
+  <section id="books" class="section">
+    <div class="container">
+      <h2>Published Books</h2>
+      <p class="section-intro">Direct links for the Be Fierce book shelf. Swap these URLs for direct ASIN links when each final Amazon listing is live.</p>
+      <div class="grid" id="booksGrid"></div>
+    </div>
+  </section>
+
+
+
+  <section id="youtube" class="section">
+    <div class="container">
+      <h2>@fiercefamily YouTube</h2>
+      <p class="section-intro">Connect the Be Fierce site to the Fierce Family channel for videos, book updates, family content, shorts, and brand storytelling.</p>
+      <div class="link-grid">
+        <a class="card link-card" href="https://www.youtube.com/@fiercefamily" target="_blank" rel="noopener noreferrer" aria-label="Open Fierce Family YouTube channel">
+          <span class="badge">YouTube</span>
+          <h3>@fiercefamily</h3>
+          <p>Visit the Fierce Family channel.</p>
+          <span class="btn">Open Channel</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="game-section" class="section">
+    <div class="container">
+      <h2>Be Fierce | Polly Infinite World</h2>
+      <div class="game-panel">
+        <p class="game-help">
+          Press <strong>Space</strong>, tap the canvas, or use the <strong>Jump</strong> button. If Polly hits an obstacle, the game pauses and shows your score.
+        </p>
+        <canvas id="gameCanvas" width="1000" height="340" aria-label="Polly Infinite World running game" role="img"></canvas>
+        <div class="game-controls">
+          <button class="btn jump-button" id="jumpButton" type="button" aria-label="Jump or restart Polly game">Jump</button>
+          <p class="hint">Mobile ready: tap anywhere on the game area to jump or restart.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why" class="section">
+    <div class="container">
+      <h2>Why Be Fierce</h2>
+      <div class="grid why-grid">
+        <div class="card">
+          <span class="badge">Brand</span>
+          <h3>Family Driven</h3>
+          <p>Built on legacy, discipline, and a long-term identity instead of chasing short-term trends.</p>
+        </div>
+        <div class="card">
+          <span class="badge">Business</span>
+          <h3>Real Marketplace</h3>
+          <p>Create a space for cards, collectibles, drops, premium inventory, and community-driven growth.</p>
+        </div>
+        <div class="card">
+          <span class="badge">Content</span>
+          <h3>Books + Media</h3>
+          <p>Blend children’s books, family storytelling, sports culture, and digital content in one brand home.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Be Fierce | Fleming Family</p>
+    <p class="contact-line">Email: <a href="mailto:befiercesports@gmail.com">befiercesports@gmail.com</a></p>
+    <p class="contact-line">Phone: <a href="tel:13212528414">321-252-8414</a></p>
+  </footer>
+
+  <script>
+    const fallbackImage = "https://via.placeholder.com/600x400?text=Be+Fierce";
+
+    const carouselData = [
+      {
+        title: "Mahomes Elite Pull",
+        img: "https://s3.us-east-1.amazonaws.com/be-fierce.com/image/Mahommesrc"
+      },
+      {
+        title: "Jude Collection",
+        img: "https://s3.us-east-1.amazonaws.com/be-fierce.com/image/JudeA"
+      },
+      {
+        title: "Featured Book Drop",
+        img: fallbackImage
+      },
+      {
+        title: "Rare Card Showcase",
+        img: fallbackImage
+      }
+    ];
+
+    const listings = [
+      {
+        title: "Jordan Rookie",
+        price: "$500",
+        tag: "For Sale",
+        text: "Premium example listing card ready for your real inventory integration."
+      },
+      {
+        title: "Mahomes Auto",
+        price: "$300",
+        tag: "Hot Drop",
+        text: "Use this as a featured product card for highlighted sales or timed drops."
+      },
+      {
+        title: "Collector Bundle",
+        price: "$150",
+        tag: "Bundle",
+        text: "Create grouped offers, family specials, or limited-run promotions."
+      }
+    ];
+
+    const books = [
+      {
+        title: "Number Ten",
+        tag: "Book Link",
+        text: "A.R. Fleming title link for the Be Fierce shelf.",
+        url: "https://www.amazon.com/s?k=Number+Ten+A.R.+Fleming"
+      },
+      {
+        title: "King's Route",
+        tag: "Book Link",
+        text: "A.R. Fleming title link for the Be Fierce shelf.",
+        url: "https://www.amazon.com/s?k=King%27s+Route+A.R.+Fleming"
+      }
+    ];
+
+    const carouselEl = document.getElementById("carousel");
+    const marketGridEl = document.getElementById("marketGrid");
+    const booksGridEl = document.getElementById("booksGrid");
+
+    carouselData.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <img
+          class="card-image"
+          src="${item.img}"
+          alt="${item.title}"
+          loading="lazy"
+          onerror="this.onerror=null;this.src='${fallbackImage}'"
+        />
+        <h3>${item.title}</h3>
+      `;
+      carouselEl.appendChild(card);
+    });
+
+    listings.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <span class="badge">${item.tag}</span>
+        <h3>${item.title}</h3>
+        <div class="price">${item.price}</div>
+        <p>${item.text}</p>
+        <a class="btn" href="#featured">Buy</a>
+      `;
+      marketGridEl.appendChild(card);
+    });
+
+    books.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <span class="badge">${item.tag}</span>
+        <h3>${item.title}</h3>
+        <p>${item.text}</p>
+        <a class="btn" href="${item.url}" target="_blank" rel="noopener noreferrer">View Book</a>
+      `;
+      booksGridEl.appendChild(card);
+    });
+
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+    const jumpButton = document.getElementById("jumpButton");
+
+    const designWidth = 1000;
+    const designHeight = 340;
+    const gravity = 0.72;
+    const groundY = 270;
+    const siteCharacterImageUrl = "https://s3.us-east-1.amazonaws.com/be-fierce.com/image/JudeA";
+    const characterImage = new Image();
+    characterImage.crossOrigin = "anonymous";
+    characterImage.src = siteCharacterImageUrl;
+
+    let player;
+    let coins;
+    let enemies;
+    let frame;
+    let isGameOver;
+
+    function resizeGameCanvas() {
+      const cssWidth = Math.min(canvas.parentElement.clientWidth - 4, designWidth);
+      const ratio = window.devicePixelRatio || 1;
+      canvas.style.width = cssWidth + "px";
+      canvas.style.height = Math.round(cssWidth * designHeight / designWidth) + "px";
+      canvas.width = Math.round(designWidth * ratio);
+      canvas.height = Math.round(designHeight * ratio);
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    }
+
+    function initGame() {
+      player = {
+        x: 110,
+        y: groundY - 58,
+        w: 58,
+        h: 58,
+        dy: 0,
+        jump: false,
+        score: 0
+      };
+
+      coins = [];
+      enemies = [];
+      frame = 0;
+      isGameOver = false;
+      if (jumpButton) jumpButton.textContent = "Jump";
+    }
+
+    function drawBackground() {
+      const sky = ctx.createLinearGradient(0, 0, 0, designHeight);
+      sky.addColorStop(0, "#1b0000");
+      sky.addColorStop(0.55, "#090909");
+      sky.addColorStop(1, "#050505");
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, designWidth, designHeight);
+
+      ctx.fillStyle = "rgba(255,215,0,.12)";
+      for (let i = 0; i < 8; i++) {
+        ctx.fillRect((frame * 0.6 + i * 160) % designWidth, 70 + (i % 3) * 34, 70, 3);
+      }
+
+      ctx.fillStyle = "#3b2a00";
+      ctx.fillRect(0, groundY, designWidth, designHeight - groundY);
+
+      ctx.fillStyle = "#186b2f";
+      ctx.fillRect(0, groundY - 10, designWidth, 10);
+    }
+
+    function drawFallbackCat(x, y) {
+      ctx.fillStyle = "#f5c6a5";
+      ctx.fillRect(x, y, player.w, player.h);
+      ctx.beginPath();
+      ctx.moveTo(x + 6, y);
+      ctx.lineTo(x + 17, y - 15);
+      ctx.lineTo(x + 23, y);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(x + 35, y);
+      ctx.lineTo(x + 47, y - 15);
+      ctx.lineTo(x + 53, y);
+      ctx.fill();
+      ctx.fillStyle = "#111";
+      ctx.fillRect(x + 15, y + 18, 6, 6);
+      ctx.fillRect(x + 38, y + 18, 6, 6);
+      ctx.fillRect(x + 27, y + 31, 5, 5);
+    }
+
+    function drawCharacter(x, y) {
+      ctx.save();
+      ctx.shadowColor = "rgba(255,215,0,.45)";
+      ctx.shadowBlur = 12;
+
+      if (characterImage.complete && characterImage.naturalWidth > 0) {
+        ctx.beginPath();
+        ctx.roundRect(x, y, player.w, player.h, 12);
+        ctx.clip();
+        ctx.drawImage(characterImage, x, y, player.w, player.h);
+      } else {
+        drawFallbackCat(x, y);
+      }
+
+      ctx.restore();
+    }
+
+    function drawCoin(coin) {
+      ctx.fillStyle = "gold";
+      ctx.beginPath();
+      ctx.arc(coin.x, coin.y, coin.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#fff1a8";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    function drawEnemy(enemy) {
+      ctx.fillStyle = "#d40000";
+      ctx.fillRect(enemy.x, enemy.y, enemy.w, enemy.h);
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(enemy.x + 7, enemy.y + 8, 4, 4);
+      ctx.fillRect(enemy.x + 21, enemy.y + 8, 4, 4);
+    }
+
+    function drawScore() {
+      ctx.fillStyle = "#fff";
+      ctx.font = "700 22px Poppins";
+      ctx.fillText("Score: " + player.score, 20, 34);
+    }
+
+    function drawGameOverOverlay() {
+      ctx.fillStyle = "rgba(0,0,0,0.68)";
+      ctx.fillRect(0, 0, designWidth, designHeight);
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#ffd700";
+      ctx.font = "700 42px Poppins";
+      ctx.fillText("Game Over", designWidth / 2, 120);
+
+      ctx.fillStyle = "#fff";
+      ctx.font = "700 26px Poppins";
+      ctx.fillText("Final Score: " + player.score, designWidth / 2, 165);
+
+      ctx.font = "400 20px Poppins";
+      ctx.fillText("Tap, press Jump, or press Space to restart", designWidth / 2, 205);
+      ctx.textAlign = "start";
+      if (jumpButton) jumpButton.textContent = "Restart";
+    }
+
+    function spawnObjects() {
+      if (frame % 115 === 0) {
+        coins.push({ x: designWidth + 20, y: 200 - Math.random() * 65, r: 9 });
+      }
+
+      if (frame % 185 === 0) {
+        enemies.push({ x: designWidth + 20, y: groundY - 34, w: 34, h: 34 });
+      }
+    }
+
+    function jumpOrRestart() {
+      if (isGameOver) {
+        initGame();
+        return;
+      }
+
+      if (!player.jump) {
+        player.dy = -14;
+        player.jump = true;
+      }
+    }
+
+    function updateGame() {
+      drawBackground();
+
+      if (!isGameOver) {
+        player.dy += gravity;
+        player.y += player.dy;
+
+        if (player.y >= groundY - player.h) {
+          player.y = groundY - player.h;
+          player.dy = 0;
+          player.jump = false;
+        }
+
+        spawnObjects();
+
+        for (let i = coins.length - 1; i >= 0; i--) {
+          const coin = coins[i];
+          coin.x -= 4.2;
+
+          if (Math.abs((player.x + player.w / 2) - coin.x) < 28 && Math.abs((player.y + player.h / 2) - coin.y) < 28) {
+            coins.splice(i, 1);
+            player.score += 10;
+            continue;
+          }
+
+          if (coin.x + coin.r < 0) coins.splice(i, 1);
+        }
+
+        for (let i = enemies.length - 1; i >= 0; i--) {
+          const enemy = enemies[i];
+          enemy.x -= 5.5;
+
+          const hit = player.x < enemy.x + enemy.w && player.x + player.w > enemy.x && player.y < enemy.y + enemy.h && player.y + player.h > enemy.y;
+
+          if (hit) isGameOver = true;
+          if (enemy.x + enemy.w < 0) enemies.splice(i, 1);
+        }
+
+        frame++;
+      }
+
+      drawCharacter(player.x, player.y);
+      coins.forEach(drawCoin);
+      enemies.forEach(drawEnemy);
+      drawScore();
+      if (isGameOver) drawGameOverOverlay();
+      requestAnimationFrame(updateGame);
+    }
+
+    window.addEventListener("keydown", (event) => {
+      if (event.code !== "Space") return;
+      event.preventDefault();
+      jumpOrRestart();
+    });
+
+    canvas.addEventListener("pointerdown", (event) => {
+      event.preventDefault();
+      jumpOrRestart();
+    });
+
+    jumpButton.addEventListener("pointerdown", (event) => {
+      event.preventDefault();
+      jumpOrRestart();
+    });
+
+    window.addEventListener("resize", resizeGameCanvas);
+
+    resizeGameCanvas();
+    initGame();
+    updateGame();
+  </script>
+</body>
+</html>
