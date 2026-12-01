@@ -32,6 +32,10 @@ It runs every hour and needs no API keys or new settings. All data calls happen 
 | `feeds.py` | ESPN and Yahoo Sports RSS feeds, combined with GDELT |
 | `playoffs.py` | Playoff places that are certain without tiebreakers |
 | `athletics.py` | Age, time played, and missing regulars, from snap counts |
+| `variants.py` | Every model, its factors, and the active model |
+| `runs.py` | Inputs and forecasts saved by each run before kickoff |
+| `evaluate.py` | Model comparisons, repeated misses, and replacement rules |
+| `benchmarks.py` | Comparison with other predictors; no source meets the rules yet |
 | `review.py` | Comparison of results and similar past games; never changes the model |
 
 - **Picks:** opening and final picks are written once and never changed. From `elo-1.4`, each new pick also
@@ -54,10 +58,15 @@ It runs every hour and needs no API keys or new settings. All data calls happen 
 - **Model changes:** do not tune to recent misses. Run `python3 tools/backtest_model.py DATA_DIR`. A change
   must improve log loss by at least 0.001 on 2013-2020 and improve it again on 2021-2025. It also must not
   make 2026 worse. The script checks later seasons only if a change passes the first test.
-- **elo-1.5 factors:** `python3 tools/backtest_factors.py DATA_DIR` tests them with the live code. The weights
-  are in `model.py`. Clinch weights are negative because clinched teams did worse than expected; in the
-  2021-2025 check, positive weights made predictions worse. QB form, age, and time played were added by
-  request and did not help in tests. Do not tune weights to later seasons that have already been checked.
+- **Change or roll back the model:** follow `MODEL_LOG.md`. `ACTIVE` in `variants.py` sets which model makes
+  picks. `python3 tools/backtest_factors.py DATA_DIR` tests every model with the live code and applies the
+  replacement rules. The weights are in `model.py`. Clinch weights are negative because clinched teams did worse than expected; in the
+  2021-2025 check, positive weights made predictions worse. QB form, age, and time played did not
+  help consistently, so only comparison models use them. Do not tune weights to later seasons that have already been checked.
+- **Saved runs:** `__runs__#<game_id>` adds one entry per run and is never written within 6 minutes of
+  kickoff. To read one, use `runs.unpack()`. If a run cannot be saved, the data checks show a warning. Pick
+  scans still read these items in DynamoDB but do not return them.
+- **Other predictors:** never use one in a pick. Follow the rules in `benchmarks.py` before adding a source.
 - **Player data:** use only public football data, with birth dates used only to work out age. Never add arrest
   records. `__player_ids__` keeps player IDs and birth dates for players with snaps this season.
 - **Check the QB model:** run `python3 tools/backtest_qb.py DATA_DIR`. It downloads about 130 MB of public

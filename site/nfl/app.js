@@ -85,7 +85,7 @@
         chips.push(`<span class="chip ${ht.tag}" title="Last ${ht.games} games: ${ht.points > 0 ? '+' : ''}${ht.points} points per game vs. what Elo expected. Adjustment capped at ±25 Elo.">${ht.tag === 'hot' ? '🔥' : '🧊'} ${esc(t)} ${ht.tag} · ${ht.elo > 0 ? '+' : ''}${Math.round(ht.elo)} Elo</span>`);
       }
       if (hq.tag) {
-        chips.push(`<span class="chip ${hq.tag}" title="ANY/A in the last 3 starts vs. his season average. Counts 2 Elo per ANY/A in that QB's effect, capped at ±25.">${hq.tag === 'hot' ? '🔥' : '🧊'} ${esc(t)} QB ${esc(hq.name)} ${hq.tag} · ANY/A ${hq.recent} vs ${hq.season}</span>`);
+        chips.push(`<span class="chip ${hq.tag}" title="ANY/A in the last 3 starts vs. his season average. ${activeFactors.includes('qb_form') ? 'Counts in this QB\'s effect.' : 'Context only. The current model does not use it.'}">${hq.tag === 'hot' ? '🔥' : '🧊'} ${esc(t)} QB ${esc(hq.name)} ${hq.tag} · ANY/A ${hq.recent} vs ${hq.season}</span>`);
       }
     }
     for (const s of ['away', 'home']) {
@@ -239,6 +239,8 @@
 
   const stamp = (iso) => (iso ? esc(when(iso, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })) : 'time not available');
   const sourceLine = (source, updated) => `<span class="stamp">${source ? `${esc(source)}, updated ${stamp(updated)}` : 'No source available'}</span>`;
+  // Set from the data file, so labels stay correct after a model change or rollback.
+  let activeFactors = [];
   const FORECAST = {
     weighted: ['Weighted forecast', 'Combines the QB scenarios using how often past quarterbacks with the same injury listing started.'],
     conditional: ['Conditional forecast', 'A starting QB is not settled, and there is no reliable way to weigh the scenarios. This forecast uses the projected QBs, where known.'],
@@ -270,7 +272,7 @@
       const rows = q.options.map((o) => {
         const p = o.home_win_probability == null ? null : s === 'home' ? o.home_win_probability : 1 - o.home_win_probability;
         const ev = o.evidence || {};
-        const effect = `Effect on ${esc(team)}: ${o.elo ? `${signed(o.elo, 0)} Elo${o.form_elo ? `, including ${signed(o.form_elo, 1)} for recent form` : ''}` : 'none'}. He started ${esc(ev.recent_starts)} of the team's last ${esc(ev.recent_games)} games.`;
+        const effect = `Effect on ${esc(team)}: ${o.elo ? `${signed(o.elo, 0)} Elo${o.form_elo && activeFactors.includes('qb_form') ? `, including ${signed(o.form_elo, 1)} for recent form` : ''}` : 'none'}. He started ${esc(ev.recent_starts)} of the team's last ${esc(ev.recent_games)} games.`;
         return `<li><div class="scn-top"><b>${o.role === 'starter' ? 'Starter plays' : 'Backup starts'}: ${esc(o.player)}</b><span class="vf">${esc(BASIS[o.basis] || o.basis)}</span>
             <span class="scn-p">${p == null ? 'Not projected' : `${esc(team)} ${pct(p)}`}</span></div>
           <p>${esc(o.assumption)}${o.changes_pick ? ` <b>The pick would be ${esc(o.predicted_winner)}.</b>` : ''}</p>
@@ -348,6 +350,42 @@
     if (!g.final || !g.current) return '';
     const a = g.final.home_win_probability, b = g.current.home_win_probability;
     return Math.abs(a - b) >= 0.005 ? `<p class="whatif"><b>Changed since the final pick locked:</b> ${esc(g.home_team)} win chance is now ${pct(b)} (was ${pct(a)}). The locked pick still counts.</p>` : '';
+  }
+
+  const range = (r) => (r ? `${pct(r[0])}–${pct(r[1])}` : '—');
+  const FACTOR = { clinch: 'clinched places', injuries: 'missing regulars', qb_form: 'hot/cold QB', age: 'average age', workload: 'time played' };
+  const LIVE = { collecting: 'Too few games', review: 'Worth a full test', keep_current: 'Keep current model' };
+  const PATTERN = { too_few: 'Too few games', normal: 'Normal range', investigate: 'Investigate' };
+  function evaluationPanel(d) {
+    const e = d.evaluation;
+    $('evaluation').hidden = !e;
+    if (!e) return;
+    const r = e.rolling, b = e.home_baseline, bm = e.benchmarks;
+    const names = (f) => f.map((x) => FACTOR[x] || x).join(', ') || 'no added factors';
+    const drop = (part, title, body) => `<details class="drop" data-part="${part}"><summary>${title}</summary><div class="drop-body">${body}</div></details>`;
+    const open = new Set([...$('evaluation-body').querySelectorAll('details[open]')].map((x) => x.dataset.part));
+    const models = mini(['Model', 'Games', 'Log loss gain (95% range)', 'Status'], e.live.map((m) => {
+      const c = m.comparison;
+      return `<tr><td><b>${esc(m.model)}</b><div class="stamp">${esc(names(e.models.find((x) => x.name === m.model).factors))}</div></td><td class="num">${esc(m.games)}</td>
+        <td class="num">${m.active ? '—' : c.log_loss_gain == null ? 'Not enough games' : `${signed(c.log_loss_gain, 4)} (${signed(c.range[0], 4)} to ${signed(c.range[1], 4)})`}</td><td>${m.active ? 'Makes the picks' : esc(LIVE[m.status])}</td></tr>`;
+    }));
+    const patterns = mini(['Type of pick', 'Games', 'Missed', 'Expected', 'Result'], e.patterns.map((p) =>
+      `<tr><td>${esc(p.group)}<div class="stamp">Possible cause: ${esc(p.possible_cause)}</div></td><td class="num">${esc(p.games)}</td><td class="num">${esc(p.misses)}<div class="stamp">${range(p.miss_rate_range)}</div></td><td class="num">${esc(p.expected_misses)}</td><td>${esc(PATTERN[p.status])}</td></tr>`));
+    const versions = Object.entries(d.live_record.by_model || {});
+    const others = bm.sources.length ? mini(['Source', 'Games', 'Source correct', 'Our correct', 'Probability comparison'], bm.sources.map((s) =>
+      `<tr><td>${esc(s.name)}</td><td class="num">${esc(s.games)}</td><td class="num">${esc(s.source_correct)}<div class="stamp">${range(s.source_accuracy_range)}</div></td><td class="num">${esc(s.our_correct)}</td><td class="num">${s.probabilities.log_loss_gain == null ? 'Not enough data' : `${signed(s.probabilities.log_loss_gain, 4)} (${signed(s.probabilities.range[0], 4)} to ${signed(s.probabilities.range[1], 4)})`}</td></tr>`))
+      + '<p class="stamp">A positive number favors the other source. Only forecasts saved before kickoff count.</p>'
+      : '<p><b>No comparison is available.</b> None of the sources checked clearly met all the rules: published terms that allow this use, no betting odds in the model, forecasts that can be saved before kickoff, and an active track record.</p>';
+    $('evaluation-body').innerHTML = `<p><b>${esc(e.active)}</b> makes the picks, using ${esc(names(e.active_factors))}.</p>
+      <div class="stats">${stat(`Last ${esc(r.games)} graded`, r.games ? `${r.correct}-${r.incorrect}` : '—')}${stat('Accuracy', pct(r.accuracy, 1))}${stat('95% range', range(r.accuracy_range))}${stat('Log loss', num(r.log_loss))}</div>
+      <p class="stamp">This rolling sample includes up to ${esc(r.window)} games. One week, good or bad, does not prove the model changed. No model can promise 100% accuracy.</p>
+      ${drop('models', 'Compare models on upcoming games', `<div class="table-fit">${models}</div><p class="stamp">Final picks from elo-1.6 onward also save every model's forecast before kickoff. A positive gain is better than the current model. At ${esc(e.min_games)} games, a model can be marked for a full test, but it never replaces the current model automatically.</p>`)}
+      ${drop('patterns', 'Repeated misses this season', `<div class="table-fit">${patterns}</div><p class="stamp">A group needs at least ${esc(e.min_pattern_games)} games and far more misses than expected to be flagged. Groups overlap. The causes are ideas to test, not proof. Details not saved with older picks are left out.</p>`)}
+      ${drop('versions', 'Record by model version', versions.length ? `<div class="table-fit">${mini(['Version', 'Graded', 'Record', 'Accuracy range', 'Brier', 'Log loss'], versions.map(([k, v]) => `<tr><td>${esc(k)}</td><td class="num">${v.games}</td><td class="num">${v.correct}-${v.incorrect}</td><td class="num">${range(v.accuracy_range)}</td><td class="num">${num(v.brier)}</td><td class="num">${num(v.log_loss)}</td></tr>`))}</div><p class="stamp">Each version made picks for different games, so this table cannot show which is better.</p>` : '<p>No graded picks yet.</p>')}
+      ${drop('others', 'Compare with other predictors', `${others}<p><b>Checked ${esc(bm.checked.date)}</b></p><ul class="rows">${bm.checked.results.map((x) => `<li><b>${esc(x.name)}:</b> ${esc(x.reason)}</li>`).join('')}</ul>
+        <p><b>Our own simple baseline:</b> always picking the home team would have been right in ${esc(b.correct)} of ${esc(b.games)} games (95% range ${range(b.range)}). Our picks were right in ${esc(b.our_correct)}. Neutral-site games are left out. This is not another predictor.</p>`)}
+      <p class="stamp">This update saved inputs for ${esc((d.run_records || {}).saved ?? 0)} upcoming games.${((d.run_records || {}).failed || []).length ? ` <b>It could not save: ${esc(d.run_records.failed.join(', '))}.</b>` : ''}</p>`;
+    $('evaluation-body').querySelectorAll('details').forEach((x) => { x.open = open.has(x.dataset.part); });
   }
 
   const VERDICT = {
@@ -699,7 +737,7 @@
     } else {
       $('live-stats').innerHTML = stat('Record', `${live.correct}-${live.incorrect}${live.ties ? `-${live.ties}` : ''}`) + stat('Accuracy', pct(live.accuracy, 1)) + stat('Brier', num(live.brier)) + stat('Graded', live.games);
       const weeks = d.live_record.by_week.slice().reverse();
-      $('live-weeks').innerHTML = `<table class="mini"><thead><tr><th>Week</th><th class="num">Record</th><th class="num">Acc.</th><th class="num">Brier</th></tr></thead><tbody>${weeks.map((w) => `<tr><td>${esc(w.season)} Wk ${esc(w.week)}</td><td class="num">${w.correct}-${w.incorrect}</td><td class="num">${pct(w.accuracy)}</td><td class="num">${num(w.brier)}</td></tr>`).join('')}</tbody></table>`;
+      $('live-weeks').innerHTML = `<table class="mini"><thead><tr><th>Week</th><th class="num">Record</th><th class="num">Acc. (95% range)</th><th class="num">Brier</th></tr></thead><tbody>${weeks.map((w) => `<tr><td>${esc(w.season)} Wk ${esc(w.week)}</td><td class="num">${w.correct}-${w.incorrect}</td><td class="num">${pct(w.accuracy)}${w.accuracy_range ? `<div class="stamp">${pct(w.accuracy_range[0])}–${pct(w.accuracy_range[1])}</div>` : ''}</td><td class="num">${num(w.brier)}</td></tr>`).join('')}</tbody></table>`;
       $('live-weeks-wrap').hidden = false;
       $('live-recent').innerHTML = `<table class="mini"><tbody>${d.live_record.recent.map((r) => `<tr><td>Wk ${esc(r.week)} ${esc(r.away_team)} @ ${esc(r.home_team)}</td><td>${esc(r.away_score)}-${esc(r.home_score)}</td><td>${esc(r.predicted_winner)} ${pct(r.win_probability)} <span class="stamp">${r.pick_type === 'final' ? 'final' : 'opening'}</span></td><td>${r.correct == null ? 'Tie' : r.correct ? '✓' : '✗'}</td></tr>`).join('')}</tbody></table>`;
       $('live-recent-wrap').hidden = false;
@@ -806,6 +844,7 @@
     if (quiet && d.generated_at === lastGenerated) return;   // nothing new
     lastGenerated = d.generated_at;
     const open = new Set([...document.querySelectorAll('.card details[open] > summary')].map((s) => `${s.closest('.card').id}|${s.textContent}`));
+    activeFactors = (d.evaluation || {}).active_factors || [];
     freshness(d);
     sourceStrip(d);
     changesFeed(d);
@@ -823,6 +862,7 @@
     const openHistory = new Set([...document.querySelectorAll('#history details[open]')].map((x) => x.dataset.game));
     record(d);
     reviewPanel(d);
+    evaluationPanel(d);
     historyPanel(d);
     document.querySelectorAll('#history details').forEach((x) => { x.open = openHistory.has(x.dataset.game); });
     standings(d);

@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Backtest the elo-1.5 factors with the live predictor's own code.
+"""Backtest every model in variants.py, then compare candidates with the replacement rules.
 
-  python3 tools/backtest_factors.py DATA_DIR
+  python3 tools/backtest_factors.py DATA_DIR [CURRENT CANDIDATE]
 
-The weights were set before checking 2021-2025 and 2026. Clinch weights also used 2002-2012.
-Do not tune weights to these results. Uses public nflverse files, with no keys or AWS access.
+Without model names, it compares each newer model with each older one. Each forecast uses only data
+from before that game. The rules use 2013-2020 for training, 2021-2025 for validation and 2026 as the
+recent check. The weights were set before checking 2021-2025 and 2026; clinch weights also used
+2002-2012. Once a period has been checked, it is no longer new data, so do not tune to it. Uses public
+nflverse files, with no keys or AWS access.
 """
 import collections
 import sys
@@ -13,10 +16,12 @@ from pathlib import Path
 import backtest_model as base
 import backtest_qb as qb
 import athletics
+import evaluate
 import context
 import handler_impl
 import model
 import playoffs
+import variants
 
 
 def reports(folder, season):
@@ -40,7 +45,8 @@ def snaps(folder, season):
     return data
 
 
-def main(folder):
+def forecasts(folder):
+    """Return pregame forecasts from every model for each game since 2013."""
     folder.mkdir(parents=True, exist_ok=True)
     games, effects, _ = base.load(folder)
     schedule = model.parse_games((folder / "games_all.csv").read_text(encoding="utf-8-sig"))
@@ -67,21 +73,41 @@ def main(folder):
             body = athletics.effects(g, data, weekly.get(g["week"], {}))["elo"]
             outcome = model.outcome_of(g)
             if outcome != 0.5:
-                out.append({"season": season, "outcome": outcome, "elo-1.4": pred["diff"] + form[0] - form[1] + effects[g["game_id"]],
-                            "clinch": clinched.effect(g), "QB form": qb_form[0] - qb_form[1], **body})
+                effects_now = {"clinch": clinched.effect(g), **body}
+                common = pred["diff"] + form[0] - form[1] + effects[g["game_id"]]
+                out.append({"season": season, "outcome": outcome, "models": {
+                    name: model.win_prob(common + sum(variants.extra(effects_now, name).values())
+                                         + (qb_form[0] - qb_form[1] if variants.uses("qb_form", name) else 0.0))
+                    for name in variants.MODELS}})
         engine.update(g, pred)
-    tests = {"elo-1.4": [], "+ clinch": ["clinch"], "+ clinch, injuries": ["clinch", "injuries"],
-             "+ clinch, injuries, QB form": ["clinch", "injuries", "QB form"],
-             "elo-1.5 (all)": ["clinch", "injuries", "QB form", "age", "workload"]}
-    for label, (first, last) in (("2013-2020", base.CHOOSE), ("2021-2025", base.CHECK), ("2026", base.FINAL)):
-        rows = [r for r in out if first <= r["season"] <= last]
-        print(f"{label}: {len(rows)} games")
-        for name, parts in tests.items():
-            s = model.score([{"p_home": model.win_prob(r["elo-1.4"] + sum(r[p] for p in parts)), "outcome": r["outcome"]} for r in rows])
-            print(f"  {name}: log loss {s['log_loss']}, Brier {s['brier']}, {s['correct']} correct")
+    return out
+
+
+PERIODS = (("2013-2020 training", base.CHOOSE), ("2021-2025 validation", base.CHECK), ("2026 recent", base.FINAL))
+
+
+def main(folder, current=None, candidate=None):
+    rows = forecasts(folder)
+    parts = [[r for r in rows if first <= r["season"] <= last] for _, (first, last) in PERIODS]
+    for (label, _), part in zip(PERIODS, parts):
+        print(f"{label}: {len(part)} games")
+        for name in variants.MODELS:
+            s = model.score([{"p_home": r["models"][name], "outcome": r["outcome"]} for r in part])
+            print(f"  {name}: log loss {s['log_loss']}, Brier {s['brier']}, {s['correct']} correct, accuracy range {s['accuracy_range']}")
+    names = list(variants.MODELS)
+    pairs = [(current, candidate)] if current else [(a, b) for i, b in enumerate(names) for a in names[:i]]
+    for old, new in pairs:
+        results = [evaluate.paired([(r["models"][old], r["models"][new], r["outcome"]) for r in part]) for part in parts]
+        decision = evaluate.gate(*results)
+        print(f"{new} in place of {old}: {'PASS' if decision['passed'] else 'DOES NOT PASS'}")
+        for (label, _), c in zip(PERIODS, results):
+            print(f"  {label}: log loss gain {c['log_loss_gain']:+.5f}, 95% range {c['range'][0]:+.5f} to {c['range'][1]:+.5f}, "
+                  f"Brier gain {c['brier_gain']:+.5f}, accuracy {c['accuracy_change']:+.2%}")
+        for check, ok in decision["checks"].items():
+            print(f"  [{'x' if ok else ' '}] {check}")
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
+    if len(sys.argv) not in (2, 4) or not set(sys.argv[2:]) <= set(variants.MODELS):
         sys.exit(__doc__)
-    main(Path(sys.argv[1]))
+    main(Path(sys.argv[1]), *sys.argv[2:])

@@ -109,8 +109,10 @@ class Model(unittest.TestCase):
         qb = {"available": True, "id": "A", "change": False, "options": [{"id": "A"}, {"id": "B"}]}
         starts = {"A": [4.0, 8.0, 8.0, 8.0]}
         out = qbs.add_numbers("NE", qb, tracker, {"available": False, "reason": "x"}, 2026, starts)
-        self.assertEqual((out["elo"], out["form_elo"]), (2.0, 2.0))
+        self.assertEqual((out["elo"], out["form_elo"]), (0.0, 2.0))
         self.assertEqual([o["form_elo"] for o in out["options"]], [2.0, 0.0])
+        older = qbs.for_model(out, "elo-1.5")
+        self.assertEqual((older["elo"], older["options"][0]["elo"], out["elo"]), (2.0, 2.0, 0.0))
         self.assertEqual(out["options"][1]["elo"], -model.QB_CHANGE_ELO)
 
     def test_extra_effects_apply_once_and_match_the_probability(self):
