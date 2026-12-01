@@ -63,7 +63,7 @@ def pick_record(g_out: dict, sources: dict, trail: dict) -> dict:
     qb = {}
     for s in ('away', 'home'):
         q = g_out['context']['qb'][s]
-        qb[s] = {'team': g_out[f'{s}_team'], 'assumed': q.get('projected'), 'uncertain': bool(q.get('uncertain')),
+        qb[s] = {'team': g_out[f'{s}_team'], 'assumed': q.get('projected'), 'assumed_id': q.get('id'), 'uncertain': bool(q.get('uncertain')),
                  'reason': q.get('uncertain_reason') or q.get('reason'), 'start_rate': q.get('start_rate'),
                  'options': [{k: o.get(k) for k in qb_keys} for o in q.get('options', [])]}
     players = {}
@@ -74,7 +74,7 @@ def pick_record(g_out: dict, sources: dict, trail: dict) -> dict:
                       'players': [{k: p[k] for k in ('name', 'position', 'impact', 'practice', 'game_status')}
                                   | {'inactive': p['inactive']['value']}
                                   for p in av['players'] if p['game_status'] or p['practice'] or p['inactive']['value']]}
-    return {'reasons': g_out['reasons'], 'factors': g_out['factors'], 'qb': qb, 'availability': players,
+    return {'qb_news': g_out['qb_news'], 'reasons': g_out['reasons'], 'factors': g_out['factors'], 'qb': qb, 'availability': players,
             'sources': sources, 'updates': list(trail.get('log', []))}
 
 

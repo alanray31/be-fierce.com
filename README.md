@@ -29,6 +29,8 @@ It runs every hour and needs no API keys or new settings. All data calls happen 
 | `availability.py` | Practice, game status, and game-day inactives, kept separate |
 | `team_context.py` | Low-confidence context that never changes a forecast |
 | `evidence.py` | Prediction factors, saved pick details, and results |
+| `feeds.py` | ESPN and Yahoo Sports RSS feeds, combined with GDELT |
+| `review.py` | Comparison of results and similar past games; never changes the model |
 
 - **Picks:** opening and final picks are written once and never changed. From `elo-1.4`, each new pick also
   has a `record` with its evidence. Older picks are unchanged and are still graded, but their missing
@@ -42,6 +44,14 @@ It runs every hour and needs no API keys or new settings. All data calls happen 
 - **Inactives:** confirmed pregame inactives need a licensed source with an update time for each game. Call
   it from the Lambda, and keep any API key on the server, never in `site/`. Add it to
   `availability.inactive()`. The final pick's lock time would also need to change before that pick could use it.
+- **News feeds:** read the publisher's current RSS terms before adding a feed. A working feed is not
+  permission to use it. Keep headlines unchanged, name the outlet, link to the story, and keep ads out of
+  feed content. Check the terms again before adding ads or charging for the site. CBS, NBC, NFL.com, and
+  team sites are not used because their terms restrict this use or do not clearly allow it. BBC, Guardian,
+  Vox, and Washington Post terms could not be checked. `__feeds__` keeps headlines for up to 72 hours.
+- **Model changes:** do not tune to recent misses. Run `python3 tools/backtest_model.py DATA_DIR`. A change
+  must improve log loss by at least 0.001 on 2013-2020 and improve it again on 2021-2025. It also must not
+  make 2026 worse. The script checks later seasons only if a change passes the first test.
 - **Check the QB model:** run `python3 tools/backtest_qb.py DATA_DIR`. It downloads about 130 MB of public
   data and does not use AWS.
 

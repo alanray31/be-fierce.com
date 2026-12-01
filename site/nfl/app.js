@@ -158,9 +158,10 @@
     const safeUrl = (u) => (/^https?:\/\//i.test(u) ? u : '#');
     const rows = n.items.map((it) => `<li><span class="ncat ${esc(it.category)}">${esc(it.label)}</span>
       <a href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener noreferrer nofollow">${esc(it.title)}</a>
-      <span class="stamp">${esc(it.outlet)}${it.local_outlet ? ' · local' : ''} · ${esc(ago(it.seen_at))}</span></li>`).join('');
+      <span class="stamp">${it.verification === 'unconfirmed' ? '<b>Unconfirmed</b> · ' : ''}${esc(it.outlet)}${it.local_outlet ? ' · local' : ''} · ${esc(ago(it.seen_at))}</span></li>`).join('');
+    const via = (src.outlets || [{ name: 'The GDELT Project', url: 'https://www.gdeltproject.org/' }]).map((o) => `<a href="${esc(safeUrl(o.url))}" target="_blank" rel="noopener">${esc(o.name)}</a>`).join(', ');
     return `<details><summary>Team news (${n.items.length})</summary><ul class="news">${rows}</ul>
-      <p class="stamp">Headlines via <a href="${esc(src.attribution ? src.attribution.url : 'https://www.gdeltproject.org/')}" target="_blank" rel="noopener">The GDELT Project</a>, last 72 h, linked to each outlet; checked ${esc(ago(n.fetched_at))}. Football-relevant only; context, not a model input.</p></details>`;
+      <p class="stamp">Headlines from ${via}, last 72 h, exactly as published, linked to each outlet; checked ${esc(ago(n.fetched_at))}. Football-relevant only; context, not a model input.</p></details>`;
   }
 
   // ---- pick lifecycle: opening (locked early) -> current view (hourly) -> final (locked 2 h before kickoff)
@@ -290,6 +291,14 @@
     return g.reasons.length ? `<div class="why"><b>Main reasons${g.final ? ' (current view)' : ''}</b><ul>${g.reasons.map((r) => `<li>${esc(r)}</li>`).join('')}</ul></div>` : '';
   }
 
+  function similarPanel(g) {
+    const s = g.similar_games;
+    if (!s) return '';
+    const range = `${pct(s.range[0], 1)}–${pct(s.range[1], 1)}`;
+    return `<p class="stamp"><b>Similar past games:</b> ${s.rate == null ? `only ${esc(s.games)} games had a favorite at ${range}, too few to compare.`
+      : `favorites at ${range} won ${esc(s.won)} of ${esc(s.games)} (${pct(s.rate)}) in ${esc(s.seasons.join('–'))}.`} This compares win chances, not teams, and uses the older QB penalty.</p>`;
+  }
+
   function factorsPanel(g) {
     if (!Array.isArray(g.factors)) return '';
     const row = (f) => `<li><div><b>${esc(f.name)}</b> <span class="fx${f.model_input ? ' in' : ''}">${f.model_input ? `Model input${f.effect_elo ? `: ${Math.abs(f.effect_elo).toFixed(0)} Elo to ${esc(f.favors)}` : ': no effect'}` : 'Context only'}</span>${f.available ? '' : ' <span class="vf">Unavailable</span>'}</div>
@@ -341,6 +350,23 @@
     return Math.abs(a - b) >= 0.005 ? `<p class="whatif"><b>Changed since the final pick locked:</b> ${esc(g.home_team)} win chance is now ${pct(b)} (was ${pct(a)}). The locked pick still counts.</p>` : '';
   }
 
+  const VERDICT = {
+    too_few: 'There are too few graded games to compare with the expected number.', expected: 'That is within the normal range.',
+    more: 'That is more than the normal range, so the model needs a closer look.', fewer: 'That is fewer than the normal range.',
+  };
+  function reviewPanel(d) {
+    const r = d.review;
+    $('review').hidden = !r || !r.games;
+    if (!r || !r.games) return;
+    const share = (v) => (v.known ? `${v.count}/${v.known}` : 'No data');
+    const row = (label, f) => `<tr><td>${label}</td><td class="num">${f(r.misses)}</td><td class="num">${f(r.correct)}</td></tr>`;
+    $('review-body').innerHTML = `<p><b>${esc(r.misses.games)} misses in ${esc(r.games)} graded games.</b> The forecasts expected about ${esc(r.expected_misses)}; the normal range is ${esc(r.typical_range.join('–'))}. ${esc(VERDICT[r.verdict])}</p>
+      <div class="table-fit">${mini(['What happened', 'Missed picks', 'Correct picks'], [row('Decided by 8 points or fewer', (x) => `${x.close}/${x.games}`),
+        row('Picked team had more giveaways', (x) => share(x.lost_turnovers)), row('A backup or changed QB started', (x) => share(x.backup_qb)),
+        row('The pick assumed the wrong QB', (x) => share(x.wrong_qb))])}</div>
+      <p class="stamp">These patterns do not prove why a pick missed. Giveaways are interceptions and lost fumbles on offense. The QB check needs a saved player ID, so picks from before this update are not checked. This review never changes the model. Changes are tested on many past games first; the latest test of 77 settings found none good enough to use.</p>`;
+  }
+
   function historyPanel(d) {
     const games = d.history || [];
     $('history-empty').hidden = games.length > 0;
@@ -349,18 +375,20 @@
       const result = h.correct == null ? 'Tie' : h.correct ? '✓ Correct' : '✗ Missed';
       const updates = [...((r || {}).updates || []), ...h.late_updates];
       const part = (title, rows) => `<p><b>${title}</b></p>${rows.length ? `<ul class="rows">${rows.map((x) => `<li>${x}</li>`).join('')}</ul>` : '<p class="stamp">None recorded.</p>'}`;
+      const facts = h.close == null ? '' : `<p class="stamp">${h.close ? 'Decided by 8 points or fewer' : 'Decided by more than 8 points'}${h.turnover_margin == null ? '' : ` · picked team's turnover margin ${signed(h.turnover_margin, 0)}`}${(h.wrong_qb || []).length ? ` · ${esc(h.wrong_qb.join('; '))}` : ''}</p>`;
       let body = '<p>This pick was saved before detailed records began. Its missing details were not recreated.</p>';
       if (r) {
         const qb = Object.values(r.qb).flatMap((q) => [`${esc(q.team)}: assumed ${esc(q.assumed || 'unknown')}${q.reason ? ` (${esc(q.reason)})` : ''}`,
           ...q.options.map((o) => `${esc(q.team)}, ${o.role === 'starter' ? 'starter plays' : 'backup starts'}: ${esc(o.assumption)}`)]);
         const players = Object.entries(r.availability).flatMap(([s, a]) => a.players.map((p) => `${esc(h[`${s}_team`])}: ${esc(p.name)} (${esc(p.position)}). Practice: ${esc(p.practice || 'not listed')}; game status: ${esc(p.game_status || 'not listed')}; inactive: ${esc(p.inactive || 'not available')}. ${a.report_week ? `Week ${esc(a.report_week)} report${a.state === 'not_recent' ? ', not verified for that game' : a.state === 'stale' ? ', saved copy' : ''}` : 'No report'}`));
-        body = part('Main reasons', r.reasons.map(esc)) + part('QB assumptions', qb) + part('Player status', players)
+        const qbNews = Object.entries(r.qb_news || {}).flatMap(([team, a]) => a.reports.map((x) => { const u = safeUrl(x.url); return `${esc(team)}: ${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer nofollow">${esc(x.outlet)} report</a>` : esc(x.outlet)}, ${stamp(x.seen_at)}`; }));
+        body = part('Main reasons', r.reasons.map(esc)) + part('QB news newer than the depth chart', qbNews) + part('QB assumptions', qb) + part('Player status', players)
           + part('Factors', r.factors.map((f) => `${esc(f.name)}: ${esc(f.text)}`))
           + part('Source times', Object.entries(r.sources).map(([k, v]) => `${esc(k.replace(/_/g, ' '))}: ${v ? stamp(v) : 'not available'}`));
       }
       return `<details class="drop" data-game="${esc(h.game_id)}"><summary><span>Week ${esc(h.week)}: ${esc(h.away_team)} ${esc(h.away_score)}, ${esc(h.home_team)} ${esc(h.home_score)}</span><span>${result}</span></summary><div class="drop-body">
         <p>Pick: <b>${esc(h.predicted_winner)} ${pct(h.win_probability)}</b> · ${esc(h.pick_type)} pick saved ${stamp(h.created_at)} · model ${esc(h.engine)}</p>
-        ${body}${r || updates.length ? part('Forecast updates', updates.map((u) => `${stamp(u.at)}${u.at > h.created_at ? ' (after the pick locked)' : ''}: ${esc(u.text)}`)) : ''}</div></details>`;
+        ${facts}${body}${r || updates.length ? part('Forecast updates', updates.map((u) => `${stamp(u.at)}${u.at > h.created_at ? ' (after the pick locked)' : ''}: ${esc(u.text)}`)) : ''}</div></details>`;
     }).join('');
   }
 
@@ -421,6 +449,7 @@
         ${forecastNote(g, p)}${sinceLock(g)}
         ${scenarioPanel(g, d)}
         ${reasonsPanel(g)}
+        ${similarPanel(g)}
         ${flagsPanel(g)}
         ${pickStatus(g, h)}`;
       more = `
@@ -598,7 +627,7 @@
     $('sources-strip').innerHTML = Object.entries(f).map(([k, v]) => {
       const age = v.age_hours == null ? (v.state === 'unavailable' ? 'down' : '—') : v.age_hours < 1 ? '<1 h' : v.age_hours < 48 ? `${Math.round(v.age_hours)} h` : `${Math.round(v.age_hours / 24)} d`;
       return `<span class="src ${v.stale ? 'stale' : 'fresh'}" title="Limit ${v.limit_hours} h"><i></i>${esc(SRC_LABEL[k] || k)} <b>${esc(age)}${k === 'news' && nw.games_total ? ` · ${esc(nw.games_checked)}/${esc(nw.games_total)} games` : ''}</b></span>`;
-    }).join('');
+    }).join('') + (nw.outlets || []).map((o) => `<span class="src ${o.failed ? 'stale' : 'fresh'}"><i></i>${esc(o.name)} <b>${o.available ? esc(ago(o.checked_at)) : 'unavailable'}${o.games_total != null ? ` · ${esc(o.games_checked)}/${esc(o.games_total)} games` : o.failed && o.available ? ' · latest check failed' : ''}</b></span>`).join('');
   }
 
   // ---- whole-season schedule with week, team and status filters
@@ -793,6 +822,7 @@
     scheduleInit(d);
     const openHistory = new Set([...document.querySelectorAll('#history details[open]')].map((x) => x.dataset.game));
     record(d);
+    reviewPanel(d);
     historyPanel(d);
     document.querySelectorAll('#history details').forEach((x) => { x.open = openHistory.has(x.dataset.game); });
     standings(d);
