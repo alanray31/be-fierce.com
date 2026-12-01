@@ -12,7 +12,7 @@ site through CloudFront and S3, and runs the predictor on Lambda.
 
 - **`nfl/data.json` is live data.** The Lambda updates it every hour. Both the deployment script and the
   role block changes to it.
-- `/nfl` and `/nfl/` are separate S3 objects. `/nfl` is an older page, kept in `nfl-no-slash.html`.
+- `/nfl` and `/nfl/` are separate S3 objects that serve the same page, `nfl/index.html`. When `nfl/*.js` or `nfl/style.css` changes, raise its `?v=` number in the NFL pages.
 - The `nfl-predictor-prod` CloudFormation stack still manages the Lambda's settings, schedule, table, and
   alarms. This repository deploys only its code. A stack update that changes the code location can replace
   that code, so run the Deploy workflow afterward.

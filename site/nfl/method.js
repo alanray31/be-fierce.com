@@ -7,7 +7,7 @@
   const USE = {
     schedule: 'Schedule, final scores, rest days (the model is built on results)',
     injuries: 'Official game designations and practice participation; QB availability',
-    weather: 'Kickoff forecast (shown, not weighted)',
+    weather: 'Pregame forecast, checked once per game (shown, not weighted)',
     news: 'Headlines for the "What changed" panel (context only)',
     player_stats: 'Season stats and key-player usage (context)',
     team_stats: 'EPA per play and turnovers (context)',

@@ -153,14 +153,14 @@
     if (!n) return '';
     const src = d.sources.news || {};
     if (!n.items.length) {
-      return src.available ? '' : `<span class="badge na">News unavailable this refresh</span>`;
+      return `<span class="badge na">${n.fetched_at ? `No team news found (checked ${esc(ago(n.fetched_at))})` : 'News not checked in the last 24 h'}</span>`;
     }
     const safeUrl = (u) => (/^https?:\/\//i.test(u) ? u : '#');
     const rows = n.items.map((it) => `<li><span class="ncat ${esc(it.category)}">${esc(it.label)}</span>
       <a href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener noreferrer nofollow">${esc(it.title)}</a>
       <span class="stamp">${esc(it.outlet)}${it.local_outlet ? ' · local' : ''} · ${esc(ago(it.seen_at))}</span></li>`).join('');
     return `<details><summary>Team news (${n.items.length})</summary><ul class="news">${rows}</ul>
-      <p class="stamp">Headlines via <a href="${esc(src.attribution ? src.attribution.url : 'https://www.gdeltproject.org/')}" target="_blank" rel="noopener">The GDELT Project</a>, last 72 h, linked to each outlet${n.from_cache ? `; from the ${esc(when(n.fetched_at))} refresh (news source busy)` : ''}. Football-relevant only; context, not a model input.</p></details>`;
+      <p class="stamp">Headlines via <a href="${esc(src.attribution ? src.attribution.url : 'https://www.gdeltproject.org/')}" target="_blank" rel="noopener">The GDELT Project</a>, last 72 h, linked to each outlet; checked ${esc(ago(n.fetched_at))}. Football-relevant only; context, not a model input.</p></details>`;
   }
 
   // ---- pick lifecycle: opening (locked early) -> current view (hourly) -> final (locked 2 h before kickoff)
@@ -277,7 +277,7 @@
     const h = headline(g);
     const kick = when(g.kickoff, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
     const venue = `${esc(g.venue || 'Venue TBA')}${g.neutral ? ' · neutral site' : ''}`;
-    let body;
+    let body, more = '';
     if (h) {
       const p = h.p;
       const ph = p.home_win_probability;
@@ -291,7 +291,8 @@
         <div class="badges">${confidenceBadge(p)}<span class="badge">Pick: ${esc(p.predicted_winner)}</span></div>
         ${projectedLine(g, p)}
         ${flagsPanel(g)}
-        ${pickStatus(g, h)}
+        ${pickStatus(g, h)}`;
+      more = `
         <div class="odds"><span class="odds-label">Fair odds</span> ${esc(fairOdds(g.away_team, 1 - ph))} · ${esc(fairOdds(g.home_team, ph))}
           <span class="stamp">Model probability converted to American (decimal) odds. No bookmaker margin; not sportsbook lines; not betting advice.</span></div>
         ${sparkline(g)}
@@ -316,50 +317,135 @@
     const ph = h ? h.p.home_win_probability : 0.5;
     const first = (g.trail || [])[0];
     const move = first ? Math.abs(ph - first[1]) : 0;
-    const day = new Date(g.kickoff).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+    const day = dayOf(g);
     return `<article class="card" id="game-${esc(g.game_id)}" data-day="${esc(day)}" data-teams="${esc(g.away_team)} ${esc(g.home_team)}"
-        data-kick="${esc(g.kickoff)}" data-close="${Math.abs(ph - 0.5).toFixed(4)}" data-move="${move.toFixed(4)}" aria-label="${esc(g.away_name)} at ${esc(g.home_name)}">
+        data-conf="${esc(h ? h.p.confidence : '')}" data-kick="${esc(g.kickoff)}" data-close="${Math.abs(ph - 0.5).toFixed(4)}" data-move="${move.toFixed(4)}" aria-label="${esc(g.away_name)} at ${esc(g.home_name)}">
       <div class="card-meta"><span>${esc(kick)}</span><span>${venue}</span></div>
-      ${body}<div class="ctx">${weatherHtml(g.weather)}</div>${newsPanel(g, d)}${matchupDetails(g, d)}${inj}</article>`;
+      ${body}<div class="ctx">${weatherHtml(g.weather)}</div>
+      <details class="more"><summary>Full breakdown</summary><div class="more-body">${more}${newsPanel(g, d)}${matchupDetails(g, d)}${inj}</div></details></article>`;
   }
 
   // ---- toolbar: day tabs, team filter, sort (remembered per viewer)
   const prefs = (() => { try { return JSON.parse(localStorage.getItem('bf-nfl-prefs') || '{}'); } catch (e) { return {}; } })();
   const savePrefs = () => { try { localStorage.setItem('bf-nfl-prefs', JSON.stringify(prefs)); } catch (e) { /* private mode */ } };
 
+  const dayOf = (g) => new Date(g.kickoff).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+  const option = (v, label, selected) => `<option value="${esc(v)}"${selected ? ' selected' : ''}>${esc(label)}</option>`;
+  const FILTERS = { 'day-filter': 'day', 'team-filter': 'team', 'conf-filter': 'conf', sort: 'sort' };
+
   function toolbar(d) {
-    const days = [...new Set(d.upcoming.slice().sort((a, b) => (a.kickoff < b.kickoff ? -1 : 1))
-      .map((g) => new Date(g.kickoff).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })))];
-    if (prefs.day && !days.includes(prefs.day)) prefs.day = 'All';
-    const cur = prefs.day || 'All';
-    $('day-tabs').innerHTML = ['All', ...days].map((dname) => {
-      const n = dname === 'All' ? d.upcoming.length : d.upcoming.filter((g) => new Date(g.kickoff).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }) === dname).length;
-      return `<button role="tab" type="button" aria-selected="${dname === cur}" data-day="${esc(dname)}">${esc(dname)} <span>${n}</span></button>`;
-    }).join('');
+    const days = [...new Set(d.upcoming.slice().sort((a, b) => (a.kickoff < b.kickoff ? -1 : 1)).map(dayOf))];
     const teams = [...new Set(d.upcoming.flatMap((g) => [g.away_team, g.home_team]))].sort();
-    $('team-filter').innerHTML = `<option value="">All teams</option>${teams.map((t) => `<option value="${esc(t)}"${prefs.team === t ? ' selected' : ''}>${esc(t)}</option>`).join('')}`;
+    if (!days.includes(prefs.day)) prefs.day = '';
+    if (!teams.includes(prefs.team)) prefs.team = '';
+    $('day-filter').innerHTML = option('', `All days (${d.upcoming.length})`) + days.map((x) =>
+      option(x, `${x} (${d.upcoming.filter((g) => dayOf(g) === x).length})`, x === prefs.day)).join('');
+    $('team-filter').innerHTML = option('', 'All teams') + teams.map((x) => option(x, x, x === prefs.team)).join('');
+    $('conf-filter').value = prefs.conf || '';
     $('sort').value = prefs.sort || 'kick';
   }
 
   function applyView() {
-    const day = prefs.day || 'All', team = prefs.team || '', sort = prefs.sort || 'kick';
+    const { day, team, conf } = prefs;
     const box = $('games');
     const cards = [...box.querySelectorAll('.card')];
-    const key = { kick: (c) => c.dataset.kick, close: (c) => Number(c.dataset.close), fav: (c) => -Number(c.dataset.close), move: (c) => -Number(c.dataset.move) }[sort];
+    const key = { kick: (c) => c.dataset.kick, close: (c) => Number(c.dataset.close), fav: (c) => -Number(c.dataset.close), move: (c) => -Number(c.dataset.move) }[prefs.sort || 'kick'];
     cards.sort((a, b) => (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0)).forEach((c) => box.appendChild(c));
     let shown = 0;
     for (const c of cards) {
-      const ok = (day === 'All' || c.dataset.day === day) && (!team || c.dataset.teams.split(' ').includes(team));
+      const ok = (!day || c.dataset.day === day) && (!team || c.dataset.teams.split(' ').includes(team)) && (!conf || c.dataset.conf === conf);
       c.hidden = !ok; if (ok) shown++;
     }
-    $('day-tabs').querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.day === day)));
-    $('filter-empty').hidden = shown > 0;
+    $('shown').textContent = cards.length ? `${shown} of ${cards.length} games` : '';
+    $('filter-empty').hidden = shown > 0 || !cards.length;
+    expandLabel();
+  }
+
+  const breakdowns = () => [...document.querySelectorAll('.card:not([hidden]) > details.more')];
+  function expandLabel() {
+    const all = breakdowns();
+    const open = all.length > 0 && all.every((x) => x.open);
+    $('expand').textContent = open ? 'Collapse all' : 'Expand all';
+    $('expand').setAttribute('aria-pressed', String(open));
+  }
+
+  function resetFilters() {
+    for (const [id, name] of Object.entries(FILTERS)) { prefs[name] = ''; $(id).value = id === 'sort' ? 'kick' : ''; }
+    savePrefs(); applyView();
   }
 
   function bindToolbar() {
-    $('day-tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; prefs.day = b.dataset.day; savePrefs(); applyView(); });
-    $('team-filter').addEventListener('change', (e) => { prefs.team = e.target.value; savePrefs(); applyView(); });
-    $('sort').addEventListener('change', (e) => { prefs.sort = e.target.value; savePrefs(); applyView(); });
+    for (const [id, name] of Object.entries(FILTERS)) {
+      $(id).addEventListener('change', (e) => { prefs[name] = e.target.value; savePrefs(); applyView(); });
+    }
+    $('reset').addEventListener('click', resetFilters);
+    $('expand').addEventListener('click', () => {
+      const all = breakdowns();
+      const open = !all.every((x) => x.open);
+      all.forEach((x) => { x.open = open; });
+      expandLabel();
+    });
+    $('games').addEventListener('toggle', (e) => { if (e.target.matches('details.more')) expandLabel(); }, true);
+    // A link to a game always works, even when a filter hides that game.
+    const reveal = () => {
+      const card = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (!card || !card.classList.contains('card')) return;
+      if (card.hidden) resetFilters();
+      card.querySelector('details.more').open = true;
+      card.scrollIntoView();
+    };
+    window.addEventListener('hashchange', reveal);
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href^="#game-"]');
+      if (a && a.hash === location.hash) reveal();
+    });
+    return reveal;
+  }
+
+  // ---- headline numbers, and one team's season chosen from a drop-down
+  function glance(d) {
+    const live = d.live_record.overall;
+    const next = d.upcoming.slice().sort((a, b) => (a.kickoff < b.kickoff ? -1 : 1))[0];
+    $('glance').innerHTML = stat('Upcoming games', d.upcoming.length)
+      + stat('Next game', next ? `${esc(next.away_team)} @ ${esc(next.home_team)}` : '—')
+      + stat('Pick record', live.games ? `${live.correct}-${live.incorrect}${live.ties ? `-${live.ties}` : ''}` : '—')
+      + stat('Accuracy', live.games ? pct(live.accuracy, 1) : '—');
+  }
+
+  let teamData = null;
+  function teamInit(d) {
+    const codes = Object.keys(d.teams || {}).sort((a, b) => d.teams[a].name.localeCompare(d.teams[b].name));
+    $('team-guide').hidden = !codes.length;
+    if (!codes.length) return;
+    teamData = d;
+    const cur = codes.includes(prefs.guide) ? prefs.guide : d.standings[0].team;
+    $('team-pick').innerHTML = codes.map((c) => option(c, d.teams[c].name, c === cur)).join('');
+    teamRender();
+  }
+
+  function teamRender() {
+    const d = teamData, code = $('team-pick').value, t = d.teams[code];
+    const s = d.standings.find((x) => x.team === code);
+    const f = t.form, n = t.next_game, L = t.leaders || {};
+    const people = [L.passer, ...(L.rushers || []), ...(L.receivers || []), ...(L.pass_rusher || [])].filter(Boolean);
+    const moves = t.roster_moves || [];
+    const open = new Set([...$('team-panel').querySelectorAll('details[open]')].map((x) => x.dataset.part));
+    const drop = (part, title, body) => `<details class="drop" data-part="${part}"${open.has(part) ? ' open' : ''}><summary>${title}</summary>${body}</details>`;
+    const list = (rows) => `<ul class="leaders">${rows.join('')}</ul>`;
+    const nextLink = n ? `<a href="#game-${esc(n.game_id)}">${n.home ? 'vs' : '@'} ${esc(n.opponent)}</a>, ${esc(when(n.kickoff, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }))}` : 'No game in the next 8 days';
+    $('team-panel').innerHTML = `<h3>${esc(t.name)}</h3>
+      <div class="stats">${stat('Power rank', s ? d.standings.indexOf(s) + 1 : '—')}${stat('Record', s ? `${s.w}-${s.l}${s.t ? `-${s.t}` : ''}` : '—')}${stat('Elo', Math.round(t.elo))}${stat('Point diff', s ? signed(s.diff, 0) : '—')}</div>
+      <p><b>Next:</b> ${nextLink}</p>
+      ${f ? `<p class="stamp">Last ${f.games}: ${esc(f.results)} · ${f.points_for_avg}–${f.points_against_avg} average score · EPA/play: offense ${signed(f.off_epa_per_play)}, defense ${signed(f.def_epa_per_play)} allowed</p>` : ''}
+      ${people.length ? drop('leaders', 'Season leaders', list(people.map((p) => `<li><b>${esc(p.name)}</b>: ${esc(p.line)}</li>`))) : ''}
+      ${t.results.length ? drop('results', `Results (${t.results.length})`, list(t.results.slice().reverse().map((r) => `<li>${r.game_type === 'REG' ? `Week ${esc(r.week)}` : esc(POST[r.game_type] || r.game_type)}: <b>${esc(r.result)}</b> ${esc(r.points_for)}–${esc(r.points_against)} ${r.neutral ? 'vs' : r.home ? 'vs' : '@'} ${esc(r.opponent)}${r.neutral ? ' (neutral)' : ''}</li>`))) : ''}
+      ${moves.length ? drop('moves', `Roster moves, week ${esc(t.roster_week)} (${moves.length})`, list(moves.map((m) => `<li><b>${esc(m.name)}</b> (${esc(m.position)}): ${esc(m.label)}</li>`))) : ''}`;
+  }
+
+  function powerSort() {
+    const by = $('power-sort').value, body = $('standings-table').querySelector('tbody');
+    const val = (r) => (by === 'name' ? r.dataset.name : by === 'rank' ? Number(r.dataset.rank) : -Number(r.dataset[by]));
+    [...body.rows].sort((a, b) => (val(a) < val(b) ? -1 : val(a) > val(b) ? 1 : a.dataset.rank - b.dataset.rank)).forEach((r) => body.appendChild(r));
   }
 
   // ---- league-wide "since yesterday" feed and per-source freshness
@@ -374,9 +460,13 @@
   const SRC_LABEL = { schedule: 'Schedule & scores', injuries: 'Injury reports', depth_chart: 'Depth charts', news: 'News', rosters: 'Rosters (weekly)', player_stats: 'Player stats (weekly)' };
   function sourceStrip(d) {
     const f = d.freshness || {};
+    const stale = Object.values(f).filter((v) => v.stale).length;
+    const nw = (d.sources || {}).news || {};
+    const gap = (nw.games_total || 0) - (nw.games_checked ?? (nw.games_total || 0));
+    $('sources-count').textContent = [stale ? `${stale} out of date` : 'All sources within limits', gap ? `news missing for ${gap} game${gap === 1 ? '' : 's'}` : ''].filter(Boolean).join(' · ');
     $('sources-strip').innerHTML = Object.entries(f).map(([k, v]) => {
       const age = v.age_hours == null ? (v.state === 'unavailable' ? 'down' : '—') : v.age_hours < 1 ? '<1 h' : v.age_hours < 48 ? `${Math.round(v.age_hours)} h` : `${Math.round(v.age_hours / 24)} d`;
-      return `<span class="src ${v.stale ? 'stale' : 'fresh'}" title="Limit ${v.limit_hours} h"><i></i>${esc(SRC_LABEL[k] || k)} <b>${esc(age)}</b></span>`;
+      return `<span class="src ${v.stale ? 'stale' : 'fresh'}" title="Limit ${v.limit_hours} h"><i></i>${esc(SRC_LABEL[k] || k)} <b>${esc(age)}${k === 'news' && nw.games_total ? ` · ${esc(nw.games_checked)}/${esc(nw.games_total)} games` : ''}</b></span>`;
     }).join('');
   }
 
@@ -487,7 +577,7 @@
 
   function standings(d) {
     $('season-label').textContent = `${d.season} season`;
-    $('standings-table').querySelector('tbody').innerHTML = d.standings.map((t, i) => `<tr><td>${i + 1}</td><td data-team="${esc(t.team)}">${esc(t.name)}</td><td class="num">${Math.round(t.elo)}</td><td class="num">${t.w}-${t.l}${t.t ? `-${t.t}` : ''}</td><td class="num">${t.diff > 0 ? '+' : ''}${t.diff}</td><td class="form">${[...t.last5].map((c) => `<span class="${esc(c)}">${esc(c)}</span>`).join('')}</td></tr>`).join('');
+    $('standings-table').querySelector('tbody').innerHTML = d.standings.map((t, i) => `<tr data-rank="${i + 1}" data-name="${esc(t.name)}" data-pct="${t.pct}" data-diff="${t.diff}"><td>${i + 1}</td><td data-team="${esc(t.team)}">${esc(t.name)}</td><td class="num">${Math.round(t.elo)}</td><td class="num">${t.w}-${t.l}${t.t ? `-${t.t}` : ''}</td><td class="num">${t.diff > 0 ? '+' : ''}${t.diff}</td><td class="form">${[...t.last5].map((c) => `<span class="${esc(c)}">${esc(c)}</span>`).join('')}</td></tr>`).join('');
   }
 
   function method(d) {
@@ -549,31 +639,28 @@
     $('week-label').textContent = d.current_week ? `${d.season} · Week ${d.current_week}` : `${d.season}`;
     games.innerHTML = d.upcoming.length ? d.upcoming.map((g) => gameCard(g, d)).join('') : '<div class="empty">No games in the next 8 days.</div>';
     games.querySelectorAll('.card details > summary').forEach((s) => { if (open.has(`${s.closest('.card').id}|${s.textContent}`)) s.parentElement.open = true; });
+    glance(d);
     toolbar(d);
     applyView();
+    if (!quiet) reveal();
+    teamInit(d);
     scheduleInit(d);
     record(d);
     standings(d);
+    powerSort();
     if (!quiet) method(d);
   }
   function tick() {
     document.querySelectorAll('.countdown').forEach((el) => { el.textContent = until(el.dataset.at); });
   }
-  bindToolbar();
+  const reveal = bindToolbar();
   bindSchedule();
+  $('team-pick').addEventListener('change', (e) => { prefs.guide = e.target.value; savePrefs(); teamRender(); });
+  $('power-sort').addEventListener('change', powerSort);
   try {
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
     if (tz) $('tz-note').textContent = `All times are shown in your time zone (${tz}).`;
   } catch (e) { /* older browsers: times still use the device's zone */ }
-  // Arrow keys move between day tabs (WAI-ARIA tabs pattern).
-  $('day-tabs').addEventListener('keydown', (e) => {
-    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
-    const tabs = [...$('day-tabs').querySelectorAll('button')];
-    const i = tabs.indexOf(document.activeElement);
-    if (i < 0) return;
-    const j = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
-    tabs[j].focus(); tabs[j].click(); e.preventDefault();
-  });
   setInterval(tick, 30000);
   setInterval(() => { if (!document.hidden) load(true); }, 10 * 60000);   // pick up the hourly refresh without a reload
 

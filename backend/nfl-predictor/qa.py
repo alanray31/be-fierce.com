@@ -68,6 +68,9 @@ def run(payload: dict, games: list[dict], now: datetime, rosters: dict, injuries
             first_game = min((_ts(g['kickoff']) for g in up if g['week'] == week), default=None)
             due = first_game and now >= _report_due(first_game)
             add(f'Fresh: week {week} injury reports in', not due or len(set(on_report) & playing) >= len(playing) * 0.75, f'{len(set(on_report) & playing)} of {len(playing)} teams' + ('' if due else ' (not due yet)'), warn_only=True)
+        nw = src.get('news') or {}
+        checked, total = (nw.get('games_checked', 0), nw.get('games_total', 0))
+        add('Fresh: news checked for every upcoming game in the last 24 h', checked == total, f'{checked} of {total} games', warn_only=True)
         ps = src.get('player_stats') or {}
         tw = ps.get('through_week')
         add('Fresh: player stats include last completed week', not ps.get('available') or not week or (tw or 0) >= week - 2, f'through week {tw}, current week {week}', warn_only=True)
