@@ -494,21 +494,18 @@
     const listings = [
       {
         title: "Jordan Rookie",
-        price: "$500",
-        tag: "For Sale",
-        text: "Premium example listing card ready for your real inventory integration."
+        tag: "Example",
+        text: "A sample of how a single card will look here."
       },
       {
         title: "Mahomes Auto",
-        price: "$300",
-        tag: "Hot Drop",
-        text: "Use this as a featured product card for highlighted sales or timed drops."
+        tag: "Example",
+        text: "A sample of how a featured card will look here."
       },
       {
         title: "Collector Bundle",
-        price: "$150",
-        tag: "Bundle",
-        text: "Create grouped offers, family specials, or limited-run promotions."
+        tag: "Example",
+        text: "A sample of how a group of cards will look here."
       }
     ];
 
@@ -553,9 +550,8 @@
       card.innerHTML = `
         <span class="badge">${item.tag}</span>
         <h3>${item.title}</h3>
-        <div class="price">${item.price}</div>
         <p>${item.text}</p>
-        <a class="btn" href="#featured">Buy</a>
+        <p><strong>Example only. Not for sale.</strong></p>
       `;
       marketGridEl.appendChild(card);
     });
