@@ -206,13 +206,13 @@
   function whatChangedPanel(g) {
     const items = g.what_changed;
     if (!Array.isArray(items)) return changesPanel(g);
-    if (!items.length) return '';
+    if (!items.length) return '<p class="stamp">What changed this week? No supported changes recorded.</p>';
     const recent = items.some((c) => Date.now() - new Date(c.at).getTime() < 864e5);
     const rows = items.slice(0, 8).map((c) => {
       const url = safeUrl(c.url);
       const head = url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer nofollow">${esc(c.text)}</a>` : esc(c.text);
       const who = [c.team, c.player].filter(Boolean).map(esc).join(' · ');
-      const sym = c.kind === 'cleared' ? '<span class="sym" aria-label="cleared">−</span>' : c.kind === 'new' ? '<span class="sym" aria-label="new">+</span>' : '';
+      const sym = c.kind === 'cleared' ? '<span class="sym" aria-label="cleared">−</span>' : c.kind === 'new' ? '<span class="sym" aria-label="new">+</span>' : c.kind === 'forecast' ? '<span class="sym" aria-label="forecast changed">↔</span>' : '';
       return `<li class="wc ${esc(c.kind)}">
         <div class="wc-top"><span class="vf ${esc(c.verification)}">${esc(VERIFY[c.verification] || c.verification)}</span>
           <span class="fx${c.model_input ? ' in' : ''}">${esc(c.factor)}${c.model_input ? ' · model input' : ' · context'}</span>
@@ -221,8 +221,8 @@
         <div class="stamp">${who ? `${who} · ` : ''}${esc(c.source)} · <time datetime="${esc(c.at)}">${esc(when(c.at, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }))}</time> (${esc(ago(c.at))})</div>
         ${c.summary ? `<div class="stamp">${esc(c.summary)}</div>` : ''}</li>`;
     }).join('');
-    return `<details class="changes"${recent ? ' open' : ''}><summary>What changed (${items.length})</summary><ul class="wc-list">${rows}</ul>
-      <p class="stamp">Official = league injury report, team rosters, team sites or NWS. Reported = news outlet. Unconfirmed = the headline itself hedges. A news item never changes a pick by itself; a QB change counts once the depth chart or injury report shows it.</p></details>`;
+    return `<details class="changes"${recent ? ' open' : ''}><summary>What changed this week? (${items.length})</summary><ul class="wc-list">${rows}</ul>
+      <p class="stamp">Official = league injury report, team rosters, team sites or NWS. Reported = news outlet. Unconfirmed = the headline itself hedges. A news item never changes a pick by itself; a QB change counts once the depth chart, injury report or roster shows it.</p></details>`;
   }
 
   function flagsPanel(g) {
@@ -234,6 +234,134 @@
       ${wi.map((w) => `<p class="whatif${w.pick_flips ? ' flips' : ''}"><b>${w.pick_flips ? 'Pick may change:' : 'QB status uncertain:'}</b> ${esc(w.text)}</p>`).join('')}
       <ul>${fl.slice(0, 6).map((f) => `<li class="sev-${esc(f.severity)}"><span class="sev">${esc(sev[f.severity] || f.severity)}</span> ${esc(f.text)}${f.model_input ? ' <span class="stamp">(model input)</span>' : ''}</li>`).join('')}</ul>
       ${fl.length > 6 ? `<p class="stamp">+${fl.length - 6} more in the details below.</p>` : ''}</div>`;
+  }
+
+  const stamp = (iso) => (iso ? esc(when(iso, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })) : 'time not available');
+  const sourceLine = (source, updated) => `<span class="stamp">${source ? `${esc(source)}, updated ${stamp(updated)}` : 'No source available'}</span>`;
+  const FORECAST = {
+    weighted: ['Weighted forecast', 'Combines the QB scenarios using how often past quarterbacks with the same injury listing started.'],
+    conditional: ['Conditional forecast', 'A starting QB is not settled, and there is no reliable way to weigh the scenarios. This forecast uses the projected QBs, where known.'],
+  };
+  const BASIS = { ruled_out: 'Ruled out', projected: 'Projected', assumption: 'Assumption' };
+
+  function forecastNote(g, p) {
+    const f = FORECAST[p.forecast_type];
+    return f ? `<p class="whatif"><b>${f[0]}.</b> ${f[1]}</p>` : '';
+  }
+
+  function qbEvidence(o) {
+    const e = o.evidence || {};
+    if (!e.available) return `Performance data unavailable: ${esc(e.reason || 'no data')}.`;
+    const bits = [`${esc(e.dropbacks)} dropbacks in ${esc(e.seasons.join('–'))}`];
+    if (e.epa_per_dropback != null) bits.push(`${signed(e.epa_per_dropback)} EPA per dropback`);
+    bits.push(`${esc(e.starts_for_team)} starts and ${esc(e.team_dropbacks)} of these dropbacks with this team`);
+    if (e.last_played) bits.push(`last played ${esc(e.last_played.season)} week ${esc(e.last_played.week)}`);
+    return `${bits.join(' · ')}.${e.small_sample ? ' <b>Small sample: low confidence.</b>' : ''}`;
+  }
+
+  function scenarioPanel(g, d) {
+    const qb = (g.context || {}).qb || {};
+    const teams = ['away', 'home'].filter((s) => ((qb[s] || {}).options || []).length);
+    if (!teams.length) return '';
+    const body = teams.map((s) => {
+      const q = qb[s], team = g[`${s}_team`];
+      const rate = q.start_rate;
+      const rows = q.options.map((o) => {
+        const p = o.home_win_probability == null ? null : s === 'home' ? o.home_win_probability : 1 - o.home_win_probability;
+        const ev = o.evidence || {};
+        const effect = `Effect on ${esc(team)}: ${o.elo ? `${signed(o.elo, 0)} Elo` : 'none'}. He started ${esc(ev.recent_starts)} of the team's last ${esc(ev.recent_games)} games.`;
+        return `<li><div class="scn-top"><b>${o.role === 'starter' ? 'Starter plays' : 'Backup starts'}: ${esc(o.player)}</b><span class="vf">${esc(BASIS[o.basis] || o.basis)}</span>
+            <span class="scn-p">${p == null ? 'Not projected' : `${esc(team)} ${pct(p)}`}</span></div>
+          <p>${esc(o.assumption)}${o.changes_pick ? ` <b>The pick would be ${esc(o.predicted_winner)}.</b>` : ''}</p>
+          <p class="stamp">${qbEvidence(o)}${o.basis === 'ruled_out' ? '' : ` ${effect}`}</p>
+          <p class="stamp">Game status: ${esc(o.game_status || 'none listed for this week')} · Practice: ${esc(o.practice || 'none listed for this week')}</p>
+          ${sourceLine(o.source, o.source_updated)} <span class="stamp">· checked ${stamp(d.generated_at)}</span></li>`;
+      }).join('');
+      const odds = !rate ? (q.uncertain ? 'No reliable likelihood is available for these scenarios.' : '')
+        : `${esc(rate.started)} of ${esc(rate.listed)} QBs with this listing started (2016–2025; they had also started the previous game). ${rate.usable ? 'Used to weigh the scenarios.' : 'Too few cases to weigh the scenarios.'}`;
+      return `<h4>${esc(team)}</h4><ul>${rows}</ul>${odds ? `<p class="stamp">${odds}</p>` : ''}`;
+    }).join('');
+    return `<section class="scn" aria-label="Quarterback scenarios"><h3>QB scenarios</h3>${body}
+      <p class="stamp">Each row changes only that team's QB. Fit with the opponent's defense is not estimated.</p></section>`;
+  }
+
+  function reasonsPanel(g) {
+    if (!Array.isArray(g.reasons)) return '';
+    return g.reasons.length ? `<div class="why"><b>Main reasons${g.final ? ' (current view)' : ''}</b><ul>${g.reasons.map((r) => `<li>${esc(r)}</li>`).join('')}</ul></div>` : '';
+  }
+
+  function factorsPanel(g) {
+    if (!Array.isArray(g.factors)) return '';
+    const row = (f) => `<li><div><b>${esc(f.name)}</b> <span class="fx${f.model_input ? ' in' : ''}">${f.model_input ? `Model input${f.effect_elo ? `: ${Math.abs(f.effect_elo).toFixed(0)} Elo to ${esc(f.favors)}` : ': no effect'}` : 'Context only'}</span>${f.available ? '' : ' <span class="vf">Unavailable</span>'}</div>
+      <div>${esc(f.text)}</div>${sourceLine(f.source, f.source_updated)}</li>`;
+    return `<details><summary>Prediction factors (${g.factors.length})</summary><ul class="rows">${g.factors.map(row).join('')}</ul></details>`;
+  }
+
+  const REPORT = {
+    current: (a) => `Week ${a.report_week} report.`,
+    stale: (a) => `Saved copy of the week ${a.report_week} report. The latest check failed.`,
+    not_recent: (a) => `Not verified this week. This is the week ${a.report_week} report, so it does not give this week's status.`,
+    unknown: () => 'Status unknown: no report found.',
+    unavailable: () => 'Injury report unavailable.',
+  };
+  function availabilityPanel(g) {
+    if (!g.availability) return '';
+    const team = (s) => {
+      const a = g.availability[s];
+      const old = a.state === 'not_recent' ? `Week ${a.report_week} ` : '';
+      const rows = a.players.map((p) => `<li><b>${esc(p.name)}</b> (${esc(p.position)}, ${esc(p.impact)})${p.injury ? `: ${esc(p.injury)}` : ''}
+        <dl><div><dt>${esc(old)}practice</dt><dd>${esc(p.practice || 'Not listed')}</dd></div>
+        <div><dt>${esc(old)}game status</dt><dd>${esc(p.game_status || 'Not listed')}</dd></div>
+        <div><dt>Game-day inactive</dt><dd>${p.inactive.value ? `${esc(p.inactive.value)} (confirmed)<br>${sourceLine(p.inactive.source, p.inactive.source_updated)}` : 'Not available'}</dd></div></dl></li>`).join('');
+      return `<h4>${esc(g[`${s}_team`])}</h4><p class="stamp">${esc((REPORT[a.state] || REPORT.unknown)(a))}</p>
+        ${rows ? `<ul class="rows">${rows}</ul>` : '<p class="stamp">No key players found in this data. This does not mean everyone is healthy.</p>'}
+        ${sourceLine(a.source, a.source_updated)} <span class="stamp">· feed retrieved ${stamp(a.checked_at)}</span>`;
+    };
+    return `<details><summary>Player availability</summary>${team('away')}${team('home')}
+      <p class="stamp">Times are for the whole feed, not each player. There is no reliable pregame source for inactives.</p></details>`;
+  }
+
+  function teamContextPanel(g) {
+    if (!g.team_context) return '';
+    const team = (s) => {
+      const c = g.team_context[s];
+      const facts = c.facts.map((f) => `<li>${esc(f.text)}${f.sample_games ? ` <span class="stamp">(${esc(f.sample_games)} games)</span>` : ''}<br>${sourceLine(f.source, f.source_updated)}</li>`).join('');
+      const news = c.reports.map((r) => { const url = safeUrl(r.url); return `<li>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer nofollow">${esc(r.text)}</a>` : esc(r.text)}<br><span class="stamp">${esc(r.source)}, found ${stamp(r.date)} · headline only</span></li>`; }).join('');
+      return `<h4>${esc(g[`${s}_team`])}</h4>${c.available ? '' : '<p>Team context is unavailable. No adjustment was made.</p>'}
+        ${facts ? `<p><b>Facts</b></p><ul class="rows">${facts}</ul>` : ''}${news ? `<p><b>Reported coaching news</b></p><ul class="rows">${news}</ul>` : ''}
+        ${c.interpretation.length ? `<p><b>Interpretation (low confidence)</b></p><ul class="rows">${c.interpretation.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`;
+    };
+    return `<details><summary>Team context (low confidence)</summary><p class="stamp">Effect on this forecast: none. These measures have not been tested as predictors.</p>${team('away')}${team('home')}
+      <p><b>Not available</b></p><ul class="rows">${g.team_context.home.not_available.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details>`;
+  }
+
+  function sinceLock(g) {
+    if (!g.final || !g.current) return '';
+    const a = g.final.home_win_probability, b = g.current.home_win_probability;
+    return Math.abs(a - b) >= 0.005 ? `<p class="whatif"><b>Changed since the final pick locked:</b> ${esc(g.home_team)} win chance is now ${pct(b)} (was ${pct(a)}). The locked pick still counts.</p>` : '';
+  }
+
+  function historyPanel(d) {
+    const games = d.history || [];
+    $('history-empty').hidden = games.length > 0;
+    $('history').innerHTML = games.map((h) => {
+      const r = h.record;
+      const result = h.correct == null ? 'Tie' : h.correct ? '✓ Correct' : '✗ Missed';
+      const updates = [...((r || {}).updates || []), ...h.late_updates];
+      const part = (title, rows) => `<p><b>${title}</b></p>${rows.length ? `<ul class="rows">${rows.map((x) => `<li>${x}</li>`).join('')}</ul>` : '<p class="stamp">None recorded.</p>'}`;
+      let body = '<p>This pick was saved before detailed records began. Its missing details were not recreated.</p>';
+      if (r) {
+        const qb = Object.values(r.qb).flatMap((q) => [`${esc(q.team)}: assumed ${esc(q.assumed || 'unknown')}${q.reason ? ` (${esc(q.reason)})` : ''}`,
+          ...q.options.map((o) => `${esc(q.team)}, ${o.role === 'starter' ? 'starter plays' : 'backup starts'}: ${esc(o.assumption)}`)]);
+        const players = Object.entries(r.availability).flatMap(([s, a]) => a.players.map((p) => `${esc(h[`${s}_team`])}: ${esc(p.name)} (${esc(p.position)}). Practice: ${esc(p.practice || 'not listed')}; game status: ${esc(p.game_status || 'not listed')}; inactive: ${esc(p.inactive || 'not available')}. ${a.report_week ? `Week ${esc(a.report_week)} report${a.state === 'not_recent' ? ', not verified for that game' : a.state === 'stale' ? ', saved copy' : ''}` : 'No report'}`));
+        body = part('Main reasons', r.reasons.map(esc)) + part('QB assumptions', qb) + part('Player status', players)
+          + part('Factors', r.factors.map((f) => `${esc(f.name)}: ${esc(f.text)}`))
+          + part('Source times', Object.entries(r.sources).map(([k, v]) => `${esc(k.replace(/_/g, ' '))}: ${v ? stamp(v) : 'not available'}`));
+      }
+      return `<details class="drop" data-game="${esc(h.game_id)}"><summary><span>Week ${esc(h.week)}: ${esc(h.away_team)} ${esc(h.away_score)}, ${esc(h.home_team)} ${esc(h.home_score)}</span><span>${result}</span></summary><div class="drop-body">
+        <p>Pick: <b>${esc(h.predicted_winner)} ${pct(h.win_probability)}</b> · ${esc(h.pick_type)} pick saved ${stamp(h.created_at)} · model ${esc(h.engine)}</p>
+        ${body}${r || updates.length ? part('Forecast updates', updates.map((u) => `${stamp(u.at)}${u.at > h.created_at ? ' (after the pick locked)' : ''}: ${esc(u.text)}`)) : ''}</div></details>`;
+    }).join('');
   }
 
   function projectedLine(g, p) {
@@ -290,6 +418,9 @@
         <div class="bar" role="img" aria-label="${esc(g.away_team)} ${pct(1 - ph)}, ${esc(g.home_team)} ${pct(ph)}"><span class="a" style="width:${(1 - ph) * 100}%"></span><span class="h" style="width:${ph * 100}%"></span></div>
         <div class="badges">${confidenceBadge(p)}<span class="badge">Pick: ${esc(p.predicted_winner)}</span></div>
         ${projectedLine(g, p)}
+        ${forecastNote(g, p)}${sinceLock(g)}
+        ${scenarioPanel(g, d)}
+        ${reasonsPanel(g)}
         ${flagsPanel(g)}
         ${pickStatus(g, h)}`;
       more = `
@@ -322,7 +453,7 @@
         data-conf="${esc(h ? h.p.confidence : '')}" data-kick="${esc(g.kickoff)}" data-close="${Math.abs(ph - 0.5).toFixed(4)}" data-move="${move.toFixed(4)}" aria-label="${esc(g.away_name)} at ${esc(g.home_name)}">
       <div class="card-meta"><span>${esc(kick)}</span><span>${venue}</span></div>
       ${body}<div class="ctx">${weatherHtml(g.weather)}</div>
-      <details class="more"><summary>Full breakdown</summary><div class="more-body">${more}${newsPanel(g, d)}${matchupDetails(g, d)}${inj}</div></details></article>`;
+      <details class="more"><summary>Full breakdown</summary><div class="more-body">${more}${factorsPanel(g)}${availabilityPanel(g)}${teamContextPanel(g)}${newsPanel(g, d)}${matchupDetails(g, d)}${inj}</div></details></article>`;
   }
 
   // ---- toolbar: day tabs, team filter, sort (remembered per viewer)
@@ -453,7 +584,7 @@
     const cs = d.changes_24h || [];
     $('changes-count').textContent = `${cs.length} update${cs.length === 1 ? '' : 's'} in 24 h`;
     $('changes-list').innerHTML = cs.length ? cs.slice(0, 12).map((c) => `<li class="${esc(c.kind)}"><a href="#game-${esc(c.game_id)}">
-        <span class="sym">${c.kind === 'new' ? '+' : '−'}</span><span class="m">${esc(c.matchup)}</span> ${esc(c.text)}<span class="stamp">${esc(ago(c.at))}</span></a></li>`).join('')
+        <span class="sym">${c.kind === 'new' ? '+' : c.kind === 'forecast' ? '↔' : '−'}</span><span class="m">${esc(c.matchup)}</span> ${esc(c.text)}<span class="stamp">${esc(ago(c.at))}</span></a></li>`).join('')
       : '<li class="quiet">No team news changes in the last 24 hours. Checked every hour.</li>';
   }
 
@@ -545,6 +676,20 @@
       $('live-recent-wrap').hidden = false;
     }
     const lr = d.live_record;
+    const season = (d.accuracy || {}).overall;
+    if (season) {
+      const a = d.accuracy, decided = season.correct + season.incorrect;
+      $('season-acc').innerHTML = `<h4>${esc(a.season)} season</h4><div class="stats">${stat('Correct', season.games ? `${season.correct}/${season.games}` : '—')}${stat('Win-pick accuracy', pct(season.accuracy, 1))}${stat('Brier', num(season.brier))}${stat('Log loss', num(season.log_loss))}</div>
+        <p class="stamp">${season.games} of ${a.completed_games} completed games had a saved pregame pick and were graded. The other ${a.completed_games - season.games} were not graded. Accuracy covers ${decided} game${decided === 1 ? '' : 's'} with a winner${season.ties ? ` and leaves out ${season.ties} tie${season.ties === 1 ? '' : 's'}` : ''}. Postponed and unplayed games are not counted.</p>`;
+      const group = (label, v) => `<tr><td>${label}</td><td class="num">${v.games}</td><td class="num">${v.games ? `${v.correct}-${v.incorrect}${v.ties ? `-${v.ties}` : ''}` : '—'}</td><td class="num">${pct(v.accuracy)}</td><td class="num">${num(v.brier)}</td></tr>`;
+      const b = lr.backup_qb, u = lr.uncertain;
+      $('live-groups').innerHTML = mini(['Picks', 'Graded', 'Record', 'Acc.', 'Brier'], [group('Backup or changed QB started', b.yes), group('Usual QBs started', b.no), ...(b.unknown.games ? [group('Starter not known', b.unknown)] : []),
+        group('Marked uncertain', u.yes), group('Not marked uncertain', u.no), ...(u.not_recorded.games ? [group('Uncertainty not recorded', u.not_recorded)] : [])])
+        + '<p class="stamp">The QB rows use the actual starters. They count games where either team changed starters since its last game or did not start its most-used QB. Games where the listed starter had no dropbacks are counted as not known. Small groups can swing widely.</p>';
+      $('live-cal').innerHTML = season.calibration.length ? mini(['Win chance', 'Games', 'Average forecast', 'Actual'], season.calibration.map((c) => `<tr><td>${esc(c.bin)}</td><td class="num">${c.games}</td><td class="num">${pct(c.avg_predicted)}</td><td class="num">${pct(c.actual_win_rate)}</td></tr>`))
+        + '<p class="stamp">Close forecast and actual values mean good calibration. Small groups are not conclusive.</p>' : '<p class="stamp">No graded picks this season.</p>';
+      $('live-groups-wrap').hidden = $('live-cal-wrap').hidden = false;
+    }
     const order = ['Strong', 'Solid', 'Lean', 'Toss-up'];
     if (lr.by_confidence && Object.keys(lr.by_confidence).length) {
       const ks = Object.keys(lr.by_confidence).sort((a, b) => (order.indexOf(a) + 9 * (order.indexOf(a) < 0)) - (order.indexOf(b) + 9 * (order.indexOf(b) < 0)));
@@ -572,6 +717,7 @@
     const be = bt.prior_six_seasons_score_error;
     $('bt-stats').innerHTML = row(`${d.season} season to date`, bt.current_season) + row('Prior six seasons', bt.prior_six_seasons)
       + (be && be.games ? `<div class="bt-row"><span>Projected score, prior six seasons</span><span>margin ±${be.margin_mae} · total ±${be.total_mae} (${be.games} games)</span></div>` : '')
+      + (bt.note ? `<p class="stamp">${esc(bt.note)}</p>` : '')
       + '<p class="stamp">Brier: lower is better; 0.250 is a coin flip. Accuracy counts decided games; sample sizes are shown.</p>';
   }
 
@@ -645,7 +791,10 @@
     if (!quiet) reveal();
     teamInit(d);
     scheduleInit(d);
+    const openHistory = new Set([...document.querySelectorAll('#history details[open]')].map((x) => x.dataset.game));
     record(d);
+    historyPanel(d);
+    document.querySelectorAll('#history details').forEach((x) => { x.open = openHistory.has(x.dataset.game); });
     standings(d);
     powerSort();
     if (!quiet) method(d);

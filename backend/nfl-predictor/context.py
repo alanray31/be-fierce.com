@@ -219,37 +219,6 @@ def projected_qbs(depth_rows: list[dict] | None) -> dict:
     return {t: [{'name': n, 'id': i} for _, n, i in sorted(set(v))] for t, v in out.items()}
 UNAVAILABLE_ROSTER = {'RES': 'on the reserve list', 'CUT': 'released', 'EXE': 'on the exempt list', 'RET': 'retired', 'TRD': 'traded', 'TRT': 'traded', 'TRC': 'traded'}
 
-def qb_status(team: str, depth: dict, injuries_by_team: dict, injury_current: bool, tracker, name_by_id: dict, roster_status=None) -> dict:
-    qbs = depth.get(team) or []
-    if not qbs:
-        return {'available': False, 'reason': 'No depth chart'}
-    inj = {p.get('gsis_id'): p['status'] for p in (injuries_by_team.get(team) or {}).get('players', [])}
-    starter, note = (qbs[0], None)
-    for cand in qbs:
-        why = None
-        rs = roster_status(cand['id']) if roster_status else None
-        if rs in UNAVAILABLE_ROSTER:
-            why = f"{cand['name']} {UNAVAILABLE_ROSTER[rs]}"
-        elif injury_current and inj.get(cand['id']) in ('Out', 'Doubtful'):
-            why = f"{cand['name']} listed {inj[cand['id']]}"
-        if why is None:
-            starter = cand
-            break
-        note = note or why
-    else:
-        return {'available': False, 'reason': 'No available QB on the depth chart', 'note': note}
-    last_id = tracker.last(team)
-    change = tracker.is_change(team, starter['id'])
-    designation = inj.get(starter['id']) if injury_current else None
-    backup = None
-    for cand in qbs[qbs.index(starter) + 1:]:
-        rs = roster_status(cand['id']) if roster_status else None
-        if rs in UNAVAILABLE_ROSTER or (injury_current and inj.get(cand['id']) in ('Out', 'Doubtful')):
-            continue
-        backup = {'name': cand['name'], 'id': cand['id'], 'change': tracker.is_change(team, cand['id'])}
-        break
-    return {'available': True, 'projected': starter['name'], 'id': starter['id'], 'last_start': name_by_id.get(last_id, None) if last_id else None, 'change': change, 'note': note, 'designation': designation, 'backup': backup}
-
 def schedule_factors(g: dict, games: list[dict], home_venue: dict) -> list[dict]:
     f = []
     hr, ar = (g['home_rest'], g['away_rest'])

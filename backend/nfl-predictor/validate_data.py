@@ -59,6 +59,17 @@ def validate(d: dict) -> list[str]:
                 lead = g['home_team'] if ps['home'] > ps['away'] else g['away_team']
                 if abs(ps['home'] - ps['away']) >= 1 and lead != q['predicted_winner']:
                     errs.append(f"{g['game_id']}: {pk} projected score disagrees with the pick")
+        if g.get('forecast_type', 'standard') not in ('standard', 'weighted', 'conditional'):
+            errs.append(f"{g['game_id']}: unknown forecast type")
+        for side in ('home', 'away'):
+            for o in (((g.get('context') or {}).get('qb') or {}).get(side) or {}).get('options', []):
+                if o.get('basis') not in ('assumption', 'projected', 'ruled_out') or not o.get('assumption'):
+                    errs.append(f"{g['game_id']}: QB scenario without a stated assumption")
+                sp = o.get('home_win_probability')
+                if (o.get('basis') == 'ruled_out') != (sp is None) or (sp is not None and not 0 <= sp <= 1):
+                    errs.append(f"{g['game_id']}: QB scenario probability is wrong")
+            if ((g.get('team_context') or {}).get(side) or {}).get('elo', 0):
+                errs.append(f"{g['game_id']}: team context must not change the forecast")
         if not isinstance(g.get('flags', []), list):
             errs.append(f"{g['game_id']}: flags malformed")
         for it in g.get('what_changed') or []:
