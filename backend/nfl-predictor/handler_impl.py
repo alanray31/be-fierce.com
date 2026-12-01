@@ -46,7 +46,8 @@ def http_get(url: str, user_agent: str, accept: str='*/*', attempts: int=3, time
         except Exception as e:
             last = e
         time.sleep(min(2 ** i, 8))
-    raise RuntimeError(f"GET failed for {url.split('?')[0]}: {type(last).__name__}")
+    reason = f'HTTP {last.code}' if isinstance(last, urllib.error.HTTPError) else type(last).__name__
+    raise RuntimeError(f"GET failed for {url.split('?')[0]}: {reason}") from last
 
 def last_modified_iso(headers: dict) -> str | None:
     v = headers.get('Last-Modified') or headers.get('last-modified')
@@ -176,8 +177,8 @@ def game_weather(g: dict, now: datetime, ua: str, cache: dict, fetch=http_get) -
     st = STADIUMS.get(g['stadium_id'])
     if not st:
         return {'available': False, 'applicable': True, 'reason': 'No supported forecast for this venue'}
-    if g['kickoff'] - now > timedelta(days=6, hours=12):
-        return {'available': False, 'applicable': True, 'reason': 'Forecast not yet available (more than ~6 days out)'}
+    if not timeline.final_due(g['kickoff'], now):
+        return {'available': False, 'applicable': True, 'pending': True, 'reason': 'Forecast posts within 3 hours of kickoff'}
     lat, lon, retractable = st
     try:
         if g['stadium_id'] not in cache:
@@ -190,11 +191,40 @@ def game_weather(g: dict, now: datetime, ua: str, cache: dict, fetch=http_get) -
             end = datetime.fromisoformat(p['endTime']).astimezone(timezone.utc)
             if start <= g['kickoff'] < end:
                 pop = (p.get('probabilityOfPrecipitation') or {}).get('value')
-                return {'available': True, 'applicable': True, 'temperature_f': p.get('temperature'), 'wind': p.get('windSpeed'), 'wind_direction': p.get('windDirection'), 'summary': p.get('shortForecast'), 'precip_chance': pop, 'forecast_for': model.iso(start), 'source_updated': props.get('updateTime') or props.get('generatedAt'), 'note': 'Retractable roof: may be closed' if retractable and roof != 'open' else None}
+                return {'available': True, 'applicable': True, 'temperature_f': p.get('temperature'), 'wind': p.get('windSpeed'), 'wind_direction': p.get('windDirection'), 'summary': p.get('shortForecast'), 'precip_chance': pop, 'forecast_for': model.iso(start), 'source_updated': props.get('updateTime') or props.get('generatedAt'), 'checked_at': model.iso(now), 'note': 'Retractable roof: may be closed' if retractable and roof != 'open' else None}
         return {'available': False, 'applicable': True, 'reason': 'Kickoff outside forecast window'}
     except Exception as e:
         LOG.warning('weather unavailable for %s: %s', g['game_id'], e)
         return {'available': False, 'applicable': True, 'reason': 'Weather service unavailable this run'}
+
+WEATHER_CACHE_KEY = '__weather__'
+
+def pregame_weather(upcoming: list[dict], now: datetime, ua: str, store, fetch=http_get) -> dict:
+    """Fetch each game's forecast once, shortly before kickoff, then reuse it."""
+    get_meta, put_meta = (getattr(store, 'get_meta', None), getattr(store, 'put_meta', None))
+    saved = {}
+    if get_meta:
+        try:
+            saved = get_meta(WEATHER_CACHE_KEY) or {}
+        except Exception as e:
+            LOG.warning('weather cache read failed: %s', e)
+    out, keep, points = ({}, {}, {})
+    for g in upcoming:
+        gid, kickoff = (g['game_id'], model.iso(g['kickoff']))
+        entry = saved.get(gid)
+        # A rescheduled game needs a new forecast.
+        if entry and entry.get('kickoff') == kickoff:
+            out[gid] = entry['weather']
+        else:
+            out[gid] = game_weather(g, now, ua, points, fetch)
+        if out[gid]['available']:
+            keep[gid] = {'kickoff': kickoff, 'weather': out[gid]}
+    if put_meta and keep != saved:
+        try:
+            put_meta(WEATHER_CACHE_KEY, keep)
+        except Exception as e:
+            LOG.warning('weather cache write failed: %s', e)
+    return out
 
 def team_pages(games, season, out_games, players, team_tot, ctx, eng, rost=None, key_reason=None) -> dict:
     out = {}
@@ -212,47 +242,41 @@ def team_pages(games, season, out_games, players, team_tot, ctx, eng, rost=None,
             results.append({'week': g['week'], 'game_type': g['game_type'], 'opponent': g['away'] if home else g['home'], 'home': home, 'neutral': g['neutral'], 'points_for': pf, 'points_against': pa, 'result': 'W' if pf > pa else 'L' if pf < pa else 'T'})
         out[team] = {'name': name, 'elo': round(eng.ratings.get(team, model.BASE_RATING), 1), 'results': results, 'form': context.team_form(ctx['team_week'], games, season, team) if ctx['team_week'] else None, 'leaders': context.team_leaders(players, team_tot, team) if players else None, 'next_game': next_by_team.get(team), 'roster_moves': rosters.moves(rost, team, key_reason(team)) if rost and rost.get('available') else None, 'roster_week': (rost or {}).get('week')}
     return out
-NEWS_CACHE_KEY = '__news__'
+NEWS_CACHE_KEY = '__news_v2__'
 NEWS_CACHE_HOURS = 24
 NEWS_REFETCH_HOURS = 3
+NEWS_GAMES_PER_RUN = 8
 
 def load_news(upcoming: list[dict], ua: str, fetch, now: datetime, store, opts: dict) -> dict:
-    empty = {'available': False, 'by_game': {}, 'fetched_at': None}
-    if not upcoming:
-        return {**empty, 'available': True}
+    """Refresh the games checked longest ago and keep every other recent check."""
     get_meta, put_meta = (getattr(store, 'get_meta', None), getattr(store, 'put_meta', None))
-    if get_meta and (not opts.get('force')):
-        try:
-            recent = get_meta(NEWS_CACHE_KEY)
-        except Exception:
-            recent = None
-        if recent and recent.get('fetched_at', '') >= model.iso(now - timedelta(hours=NEWS_REFETCH_HOURS)) and all((g['game_id'] in recent.get('by_game', {}) for g in upcoming)):
-            return {'available': True, 'by_game': recent['by_game'], 'fetched_at': recent['fetched_at']}
-    try:
-        res = news.collect(upcoming, ua, fetch, now, opts.get('deadline'), opts.get('sleep', time.sleep), opts.get('clock', time.monotonic))
-    except Exception as e:
-        LOG.warning('news unavailable: %s', e)
-        res = {**empty, 'failed': 1}
-    if res.get('available') and (not res.get('failed')) and put_meta:
-        try:
-            put_meta(NEWS_CACHE_KEY, res)
-        except Exception as e:
-            LOG.warning('news cache write failed: %s', e)
-        return res
-    cached = None
+    saved = {}
     if get_meta:
         try:
-            cached = get_meta(NEWS_CACHE_KEY)
+            saved = get_meta(NEWS_CACHE_KEY) or {}
         except Exception as e:
             LOG.warning('news cache read failed: %s', e)
-    fresh_enough = cached and cached.get('fetched_at') and (cached['fetched_at'] >= model.iso(now - timedelta(hours=NEWS_CACHE_HOURS)))
-    if not fresh_enough:
-        return res
-    by_game, used_cache = (dict(res.get('by_game') or {}), False)
-    for g in upcoming:
-        if not by_game.get(g['game_id']) and cached['by_game'].get(g['game_id']):
-            by_game[g['game_id']], used_cache = (cached['by_game'][g['game_id']], True)
-    return {'available': True, 'by_game': by_game, 'from_cache': used_cache, 'fetched_at': cached['fetched_at'] if used_cache and (not res.get('available')) else res.get('fetched_at')}
+    ids = {g['game_id'] for g in upcoming}
+    expired = model.iso(now - timedelta(hours=NEWS_CACHE_HOURS))
+    checks = {k: v for k, v in saved.items() if k in ids and v['at'] >= expired}
+    refetch = model.iso(now - timedelta(hours=NEWS_REFETCH_HOURS))
+    last = lambda g: checks[g['game_id']]['at'] if g['game_id'] in checks else ''
+    due = sorted((g for g in upcoming if opts.get('force') or last(g) < refetch), key=lambda g: (last(g), g['kickoff']))
+    if due:
+        try:
+            res = news.collect(due[:NEWS_GAMES_PER_RUN], ua, fetch, now, opts.get('deadline'), opts.get('sleep', time.sleep), opts.get('clock', time.monotonic))
+            checks.update({gid: {'at': model.iso(now), 'items': items} for gid, items in res['by_game'].items()})
+        except Exception as e:
+            LOG.warning('news unavailable: %s', e)
+    if put_meta and checks != saved:
+        try:
+            put_meta(NEWS_CACHE_KEY, checks)
+        except Exception as e:
+            LOG.warning('news cache write failed: %s', e)
+    oldest = model.iso(now - timedelta(hours=72))
+    by_game = {gid: [it for it in c['items'] if it['seen_at'] >= oldest] for gid, c in checks.items()}
+    checked_at = {gid: c['at'] for gid, c in checks.items()}
+    return {'available': bool(checks) or not upcoming, 'by_game': by_game, 'checked_at': checked_at, 'fetched_at': min(checked_at.values(), default=None)}
 
 def earliest_by_game(preds: list[dict]) -> dict:
     out: dict[str, dict] = {}
@@ -312,7 +336,7 @@ def build_payload(games: list[dict], schedule_updated: str | None, store, now: d
             p = players.get(pid)
             return context.is_key_player(p, team_tot.get(team)) if p else None
         return why
-    wcache: dict = {}
+    forecasts = pregame_weather(upcoming, now, ua, store, fetch)
     out_games = []
     for g in upcoming:
         inj_week = {s: (injuries['by_team'].get(g[s]) or {}).get('week') for s in ('home', 'away')}
@@ -327,7 +351,7 @@ def build_payload(games: list[dict], schedule_updated: str | None, store, now: d
         absences = {s: context.key_absences(g[s], injuries, players, team_tot) for s in ('home', 'away')} if players else None
         sched = context.schedule_factors(g, games, venues)
         moves_ctx = {s: rosters.moves(rost, g[s], key_reason(g[s])) for s in ('home', 'away')} if rost['available'] else None
-        weather = game_weather(g, now, ua, wcache, fetch)
+        weather = forecasts[g['game_id']]
         flags, quality = uncertainty.build(g, g['kickoff'], now, qb, injuries, inj_current, absences, sched, moves_ctx, weather, depth_usable, blocked)
         data_as_of = {'results': model.iso(data_cutoff), 'schedule_feed': schedule_updated, 'injury_report': injuries.get('source_updated'), 'depth_chart': ctx['updated'].get('depth'), 'rosters': rost.get('source_updated')}
         qb_in = {s: {'change': q.get('change'), 'name': q.get('projected')} for s, q in qb.items()}
@@ -360,7 +384,7 @@ def build_payload(games: list[dict], schedule_updated: str | None, store, now: d
             pred = timeline.split_picks(store.all_predictions())[0].get(g['game_id'])
         inj = {'available': injuries['available'], 'reason': injuries.get('reason'), 'source_updated': injuries.get('source_updated'), 'home': injuries['by_team'].get(g['home']), 'away': injuries['by_team'].get(g['away']), 'current_week': inj_current['home'] and inj_current['away'], 'stale': bool(injuries.get('stale')), 'fetched_at': injuries.get('fetched_at'), 'official_url': 'https://www.nfl.com/injuries/'}
         game_ctx = {'qb': qb, 'key_absences': absences, 'leaders': {s: context.team_leaders(players, team_tot, g[s]) for s in ('home', 'away')} if players else None, 'form': {s: context.team_form(ctx['team_week'], games, season, g[s]) for s in ('home', 'away')} if ctx['team_week'] else None, 'factors': sched, 'hot': hot, 'roster_moves': moves_ctx, 'roster_week': rost.get('week')}
-        out_games.append({'game_id': g['game_id'], 'season': g['season'], 'week': g['week'], 'game_type': g['game_type'], 'kickoff': model.iso(g['kickoff']), 'home_team': g['home'], 'away_team': g['away'], 'home_name': model.TEAM_NAMES.get(g['home'], g['home']), 'away_name': model.TEAM_NAMES.get(g['away'], g['away']), 'venue': g['stadium'], 'roof': g['roof'] or 'unknown', 'neutral': g['neutral'], 'prediction': pred, 'prediction_status': status if pred else status, 'weather': weather, 'injuries': inj, 'flags': flags, 'data_quality': {'issues': quality, 'level': 'limited' if quality else 'good'}, 'qb_what_if': what_if, 'current': current, 'final': final, 'final_lock_at': model.iso(g['kickoff'] - timeline.FINAL_LOCK_BEFORE), 'context': game_ctx, 'news': {'items': team_news['by_game'].get(g['game_id'], []), 'fetched_at': team_news.get('fetched_at'), 'from_cache': team_news.get('from_cache', False)}})
+        out_games.append({'game_id': g['game_id'], 'season': g['season'], 'week': g['week'], 'game_type': g['game_type'], 'kickoff': model.iso(g['kickoff']), 'home_team': g['home'], 'away_team': g['away'], 'home_name': model.TEAM_NAMES.get(g['home'], g['home']), 'away_name': model.TEAM_NAMES.get(g['away'], g['away']), 'venue': g['stadium'], 'roof': g['roof'] or 'unknown', 'neutral': g['neutral'], 'prediction': pred, 'prediction_status': status if pred else status, 'weather': weather, 'injuries': inj, 'flags': flags, 'data_quality': {'issues': quality, 'level': 'limited' if quality else 'good'}, 'qb_what_if': what_if, 'current': current, 'final': final, 'final_lock_at': model.iso(g['kickoff'] - timeline.FINAL_LOCK_BEFORE), 'context': game_ctx, 'news': {'items': team_news['by_game'].get(g['game_id'], []), 'fetched_at': team_news['checked_at'].get(g['game_id']), 'from_cache': team_news['checked_at'].get(g['game_id'], '') < model.iso(now - timedelta(hours=NEWS_REFETCH_HOURS))}})
     for g_out in out_games:
         t = timeline.update_trail(trail, g_out, now)
         g_out['trail'] = t['points']
@@ -432,7 +456,7 @@ def build_payload(games: list[dict], schedule_updated: str | None, store, now: d
     bt_season = [{'p_home': r['p_home'], 'outcome': model.outcome_of(r['game'])} for r in backtest_rows if r['game']['season'] == season]
     bt_recent = [{'p_home': r['p_home'], 'outcome': model.outcome_of(r['game'])} for r in backtest_rows if season - 6 <= r['game']['season'] < season]
     bt_err = model.score_error([r for r in backtest_rows if season - 6 <= r['game']['season'] < season])
-    payload = {'schema_version': 2, 'generated_at': model.iso(now), 'model_version': model.MODEL_VERSION, 'status': 'degraded' if notices or (in_season and (not injuries['available'] or ctx['errors'] or (not team_news['available']))) else 'ok', 'notices': notices, 'season': season, 'current_week': min((g['week'] for g in out_games), default=None), 'sources': {'schedule': {'name': 'nflverse schedules (games.csv)', 'url': SCHEDULE_URL, 'license': LICENSE_NOTE, 'source_updated': schedule_updated, 'ingested_at': model.iso(now), 'data_cutoff': model.iso(data_cutoff)}, 'injuries': {'name': 'nflverse injury reports', 'available': injuries['available'], 'source_updated': injuries.get('source_updated'), 'note': 'Official NFL injury report as compiled by nflverse; can lag team announcements.'}, 'weather': {'name': 'U.S. National Weather Service (api.weather.gov)', 'license': 'US government, public domain', 'note': 'Display only; not a model input in ' + model.MODEL_VERSION}, 'news': {'name': 'GDELT news index (headlines and links)', 'available': team_news['available'], 'fetched_at': team_news.get('fetched_at'), 'from_cache': team_news.get('from_cache', False), 'attribution': news.GDELT_ATTRIBUTION, 'note': 'Football-relevant headlines from the last 72 hours, linked to the original outlet. Betting, fantasy, gossip, personal-life and unproven legal stories are excluded. Context only; news never changes a pick.'}, 'player_stats': {'name': 'nflverse weekly player stats', 'available': bool(players), 'through_week': stats_through or None, 'season': stats_season, 'prior_season': bool(stats_season and stats_season != season), 'source_updated': ctx['updated'].get('player_week'), 'note': 'Regular-season totals; shown for context.'}, 'team_stats': {'name': 'nflverse weekly team stats (EPA)', 'available': bool(ctx['team_week']), 'source_updated': ctx['updated'].get('team_week')}, 'rosters': {'name': 'nflverse weekly rosters', 'available': rost['available'], 'week': rost.get('week'), 'compared_with_week': rost.get('prev_week'), 'source_updated': rost.get('source_updated'), 'note': 'Every roster move between the two latest weekly rosters; game-day inactives excluded.'}, 'depth_chart': {'name': 'nflverse depth charts', 'available': bool(ctx['depth']), 'source_updated': ctx['updated'].get('depth'), 'used_for_model': depth_usable, 'note': f"Projected QB1 (used only if under 24 h old); a projected starter who did not start any of the team's last {model.QB_LOOKBACK} games triggers the QB adjustment."}}, 'upcoming': out_games, 'standings': model.standings(games, season, eng.ratings), 'teams': team_pages(games, season, out_games, players, team_tot, ctx, eng, rost, key_reason), 'live_record': {'label': 'Live: official picks locked before kickoff', 'overall': model.score(all_live), 'by_week': [{'season': s, 'week': w, **model.score(r)} for (s, w), r in sorted(by_week.items())], 'by_model': {v: model.score(r) for v, r in by_model.items()}, 'recent': list(reversed(graded))[:40], 'opening': model.score(opening_recs), 'by_confidence': {k: model.score(v) for k, v in by_conf.items()}, 'by_season': {str(k): model.score(v) for k, v in sorted(by_season.items())}, 'score_error': {**model.score_error(err_rows), 'note': 'Only picks stored with a projected score (elo-1.3 onward) are counted.'}, 'excluded': 'Games without a final score, and any pick not stored before kickoff, are not graded.', 'policy': 'Official record grades the final pick locked 2 hours before kickoff (opening pick where no final exists).'}, 'changes_24h': changes_24h, 'backtest': {'label': 'Backtest: walk-forward simulation, not live predictions', 'current_season': model.score(bt_season), 'prior_six_seasons': model.score(bt_recent), 'prior_six_seasons_score_error': bt_err}, 'season_games': season_games, 'model_history': model_history, 'methodology': {'model': model.MODEL_VERSION, 'features': ['Team Elo rating (all games since 1999, walk-forward)', f'Home-field advantage {model.HOME_FIELD_ELO:.0f} Elo (none at neutral sites)', f'Margin-of-victory weighted updates, K={model.K_FACTOR:.0f}', f'Between-season regression {model.SEASON_REVERSION:.0%} toward average', f"Starting-QB change: -{model.QB_CHANGE_ELO:.0f} Elo when the projected starter has not started any of the team's last {model.QB_LOOKBACK} games (depth chart + injury report)", f"Hot/cold team: {model.HOT_TEAM_ELO_PER_POINT:g} Elo per point of recent margin above or below Elo's expectation (last {model.HOT_TEAM_GAMES} games, recent weighted most, capped at ±{model.HOT_TEAM_CAP:.0f} Elo)", f'Expected margin = adjusted Elo difference ÷ {model.POINTS_PER_ELO:.0f}, so it always agrees with the win probability', f"Projected total from each team's points scored and allowed this season, shrunk toward the league average ({model.SCORE_PRIOR_GAMES:.0f} games of prior weight); affects the projected score only, never the pick", 'Confidence label from the win probability (Toss-up <55%, Lean <65%, Solid <75%, Strong 75%+), lowered one step when an input is missing or uncertain (QB status, injury report, depth chart, missing results)'], 'not_used': ['Betting odds, point spreads or betting totals of any kind', 'Non-QB injuries (key absences shown for context)', 'Offense/defense EPA and turnovers: shown for context only, because Elo already reflects the results they produced (adding them would double-count)', 'Weather (shown for context only)', 'Player stats, rest and travel (context only)', 'Hot/cold QB (last 3 starts vs. season ANY/A): shown as a tag, zero weight; no backtest gain'], 'pick_policy': "One pick per game, locked when first made. If the model's view later moves 3+ points (for example after a QB change), the page shows the current view beside the locked pick; only the locked pick is graded.", 'fair_odds': "Fair odds on the page are the locked pick's probability converted to odds (American = -100p/(1-p) for favorites, +100(1-p)/p for underdogs; decimal = 1/p). No bookmaker margin; not bookmaker lines; never a model input."}}
+    payload = {'schema_version': 2, 'generated_at': model.iso(now), 'model_version': model.MODEL_VERSION, 'status': 'degraded' if notices or (in_season and (not injuries['available'] or ctx['errors'] or (not team_news['available']))) else 'ok', 'notices': notices, 'season': season, 'current_week': min((g['week'] for g in out_games), default=None), 'sources': {'schedule': {'name': 'nflverse schedules (games.csv)', 'url': SCHEDULE_URL, 'license': LICENSE_NOTE, 'source_updated': schedule_updated, 'ingested_at': model.iso(now), 'data_cutoff': model.iso(data_cutoff)}, 'injuries': {'name': 'nflverse injury reports', 'available': injuries['available'], 'source_updated': injuries.get('source_updated'), 'note': 'Official NFL injury report as compiled by nflverse; can lag team announcements.'}, 'weather': {'name': 'U.S. National Weather Service (api.weather.gov)', 'license': 'US government, public domain', 'note': 'Checked once per game, within 3 hours of kickoff. Display only; not a model input in ' + model.MODEL_VERSION}, 'news': {'name': 'GDELT news index (headlines and links)', 'available': team_news['available'], 'fetched_at': team_news.get('fetched_at'), 'games_checked': len(team_news['checked_at']), 'games_total': len(upcoming), 'attribution': news.GDELT_ATTRIBUTION, 'note': 'Football-relevant headlines from the last 72 hours, linked to the original outlet. Betting, fantasy, gossip, personal-life and unproven legal stories are excluded. Context only; news never changes a pick.'}, 'player_stats': {'name': 'nflverse weekly player stats', 'available': bool(players), 'through_week': stats_through or None, 'season': stats_season, 'prior_season': bool(stats_season and stats_season != season), 'source_updated': ctx['updated'].get('player_week'), 'note': 'Regular-season totals; shown for context.'}, 'team_stats': {'name': 'nflverse weekly team stats (EPA)', 'available': bool(ctx['team_week']), 'source_updated': ctx['updated'].get('team_week')}, 'rosters': {'name': 'nflverse weekly rosters', 'available': rost['available'], 'week': rost.get('week'), 'compared_with_week': rost.get('prev_week'), 'source_updated': rost.get('source_updated'), 'note': 'Every roster move between the two latest weekly rosters; game-day inactives excluded.'}, 'depth_chart': {'name': 'nflverse depth charts', 'available': bool(ctx['depth']), 'source_updated': ctx['updated'].get('depth'), 'used_for_model': depth_usable, 'note': f"Projected QB1 (used only if under 24 h old); a projected starter who did not start any of the team's last {model.QB_LOOKBACK} games triggers the QB adjustment."}}, 'upcoming': out_games, 'standings': model.standings(games, season, eng.ratings), 'teams': team_pages(games, season, out_games, players, team_tot, ctx, eng, rost, key_reason), 'live_record': {'label': 'Live: official picks locked before kickoff', 'overall': model.score(all_live), 'by_week': [{'season': s, 'week': w, **model.score(r)} for (s, w), r in sorted(by_week.items())], 'by_model': {v: model.score(r) for v, r in by_model.items()}, 'recent': list(reversed(graded))[:40], 'opening': model.score(opening_recs), 'by_confidence': {k: model.score(v) for k, v in by_conf.items()}, 'by_season': {str(k): model.score(v) for k, v in sorted(by_season.items())}, 'score_error': {**model.score_error(err_rows), 'note': 'Only picks stored with a projected score (elo-1.3 onward) are counted.'}, 'excluded': 'Games without a final score, and any pick not stored before kickoff, are not graded.', 'policy': 'Official record grades the final pick locked 2 hours before kickoff (opening pick where no final exists).'}, 'changes_24h': changes_24h, 'backtest': {'label': 'Backtest: walk-forward simulation, not live predictions', 'current_season': model.score(bt_season), 'prior_six_seasons': model.score(bt_recent), 'prior_six_seasons_score_error': bt_err}, 'season_games': season_games, 'model_history': model_history, 'methodology': {'model': model.MODEL_VERSION, 'features': ['Team Elo rating (all games since 1999, walk-forward)', f'Home-field advantage {model.HOME_FIELD_ELO:.0f} Elo (none at neutral sites)', f'Margin-of-victory weighted updates, K={model.K_FACTOR:.0f}', f'Between-season regression {model.SEASON_REVERSION:.0%} toward average', f"Starting-QB change: -{model.QB_CHANGE_ELO:.0f} Elo when the projected starter has not started any of the team's last {model.QB_LOOKBACK} games (depth chart + injury report)", f"Hot/cold team: {model.HOT_TEAM_ELO_PER_POINT:g} Elo per point of recent margin above or below Elo's expectation (last {model.HOT_TEAM_GAMES} games, recent weighted most, capped at ±{model.HOT_TEAM_CAP:.0f} Elo)", f'Expected margin = adjusted Elo difference ÷ {model.POINTS_PER_ELO:.0f}, so it always agrees with the win probability', f"Projected total from each team's points scored and allowed this season, shrunk toward the league average ({model.SCORE_PRIOR_GAMES:.0f} games of prior weight); affects the projected score only, never the pick", 'Confidence label from the win probability (Toss-up <55%, Lean <65%, Solid <75%, Strong 75%+), lowered one step when an input is missing or uncertain (QB status, injury report, depth chart, missing results)'], 'not_used': ['Betting odds, point spreads or betting totals of any kind', 'Non-QB injuries (key absences shown for context)', 'Offense/defense EPA and turnovers: shown for context only, because Elo already reflects the results they produced (adding them would double-count)', 'Weather (shown for context only)', 'Player stats, rest and travel (context only)', 'Hot/cold QB (last 3 starts vs. season ANY/A): shown as a tag, zero weight; no backtest gain'], 'pick_policy': "One pick per game, locked when first made. If the model's view later moves 3+ points (for example after a QB change), the page shows the current view beside the locked pick; only the locked pick is graded.", 'fair_odds': "Fair odds on the page are the locked pick's probability converted to odds (American = -100p/(1-p) for favorites, +100(1-p)/p for underdogs; decimal = 1/p). No bookmaker margin; not bookmaker lines; never a model input."}}
     problems = validate(payload)
     if problems:
         raise model.SchemaError('payload failed validation: ' + '; '.join(problems[:5]))
