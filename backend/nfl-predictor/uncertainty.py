@@ -1,5 +1,6 @@
 from __future__ import annotations
 from datetime import datetime, timedelta
+import variants
 SEVERITY = {'high': 0, 'medium': 1, 'low': 2, 'info': 3}
 
 def report_due(kickoff: datetime) -> datetime:
@@ -58,7 +59,7 @@ def build(g: dict, kickoff: datetime, now: datetime, qb: dict, injuries: dict, i
             if a['name'] == qb_name and a['status'] == 'Questionable':
                 continue
             if a['status'] in ('Out', 'Doubtful'):
-                add('key_injury', 'medium', f"{g[side]}: {a['name']} ({a['position']}, {a['impact']}) listed {a['status']}.", g[side], model_input=True)
+                add('key_injury', 'medium', f"{g[side]}: {a['name']} ({a['position']}, {a['impact']}) listed {a['status']}.", g[side], model_input=variants.uses('injuries'))
             elif a['status'] == 'Questionable':
                 add('key_injury', 'low', f"{g[side]}: {a['name']} ({a['position']}, {a['impact']}) listed Questionable.", g[side])
     for f in factors or []:

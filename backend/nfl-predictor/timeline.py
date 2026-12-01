@@ -2,6 +2,7 @@ from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 import model
 import playoffs
+import variants
 FINAL_LOCK_BEFORE = timedelta(hours=2)
 FINAL_WINDOW = timedelta(hours=3)
 TRAIL_KEY = '__trail__'
@@ -188,7 +189,7 @@ NEWS_PANEL_CATEGORIES = ('injury', 'suspension', 'roster', 'lineup', 'local', 'c
 
 def classify_fact(text: str) -> dict:
     if ' has clinched ' in text or text.endswith(' is out of the playoffs'):
-        return {'source': 'Be Fierce calculation from final scores', 'verification': 'calculated', 'factor': 'Playoff status', 'model_input': ' has clinched ' in text, 'summary': 'Mathematically certain even if every tiebreaker goes against the team.' if ' has clinched ' in text else 'Mathematically certain from current records.'}
+        return {'source': 'Be Fierce calculation from final scores', 'verification': 'calculated', 'factor': 'Playoff status', 'model_input': ' has clinched ' in text and variants.uses('clinch'), 'summary': 'Mathematically certain even if every tiebreaker goes against the team.' if ' has clinched ' in text else 'Mathematically certain from current records.'}
     if text.startswith('Forecast:'):
         return {'source': 'Be Fierce model', 'verification': 'calculated', 'factor': 'Forecast', 'model_input': True, 'summary': 'Compares this forecast with the last one recorded.'}
     if ' QB status: ' in text:
@@ -197,9 +198,9 @@ def classify_fact(text: str) -> dict:
         return {'source': 'Team depth chart via nflverse', 'verification': 'reported', 'factor': 'Starting QB', 'model_input': '(new starter)' in text, 'summary': "Projected starter from the team's latest depth chart (teams publish these unofficially)."}
     for st in ('Out:', 'Doubtful:', 'Questionable:'):
         if f' {st} ' in text:
-            return {'source': 'Official NFL injury report via nflverse', 'verification': 'official', 'factor': 'Injuries', 'model_input': st != 'Questionable:', 'url': INJURY_REPORT_URL, 'summary': f'Official game designation: {st[:-1]}.'}
+            return {'source': 'Official NFL injury report via nflverse', 'verification': 'official', 'factor': 'Injuries', 'model_input': st != 'Questionable:' and variants.uses('injuries'), 'url': INJURY_REPORT_URL, 'summary': f'Official game designation: {st[:-1]}.'}
     if ' hot:' in text or ' cold:' in text:
-        return {'source': 'Be Fierce model, from final scores', 'verification': 'calculated', 'factor': 'Recent form' if ' QB ' not in text else 'QB form', 'model_input': True, 'summary': 'Recent results compared with what Elo expected.'}
+        return {'source': 'Be Fierce model, from final scores', 'verification': 'calculated', 'factor': 'Recent form' if ' QB ' not in text else 'QB form', 'model_input': ' QB ' not in text or variants.uses('qb_form'), 'summary': 'Recent results compared with what Elo expected.'}
     if text.startswith('Weather:'):
         return {'source': 'National Weather Service forecast', 'verification': 'official', 'factor': 'Weather', 'model_input': False, 'summary': 'Forecast for kickoff; shown for context, not a model input.'}
     return {'source': 'Weekly team rosters via nflverse', 'verification': 'official', 'factor': 'Roster', 'model_input': False, 'summary': 'Roster status change between the two latest weekly rosters.'}
