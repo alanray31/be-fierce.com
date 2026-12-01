@@ -12,6 +12,7 @@ import itertools
 import logging
 import context
 import model
+import variants
 
 LOG = logging.getLogger()
 CACHE_KEY = '__qb_prior__'
@@ -250,11 +251,24 @@ def situation(team: str, week: int, depth: dict, report: dict | None, tracker, s
             'primary_id': primary['id'], 'options': options}
 
 
+def total_elo(change: float, form: float, name: str | None = None) -> float:
+    return round(change + (form if variants.uses('qb_form', name) else 0.0), 1)
+
+
+def for_model(qb: dict, name: str) -> dict:
+    """Copy a team's QB situation with the numbers another model would use."""
+    if not qb.get('available'):
+        return qb
+    use = lambda q: {**q, 'elo': total_elo(q['change_elo'], q['form_elo'], name)}
+    return {**use(qb), 'options': [use(o) for o in qb['options']]}
+
+
 def add_numbers(team: str, qb: dict, tracker, evidence: dict, season: int, starts: dict | None=None) -> dict:
     # Each QB uses his own recent form, so a backup never gets the starter's.
     def numbers(pid):
         form = model.hot_qb((starts or {}).get(pid, []))['elo']
-        return {'elo': round(change_elo(team, pid, tracker, evidence, season) + form, 1), 'form_elo': form}
+        change = change_elo(team, pid, tracker, evidence, season)
+        return {'change_elo': change, 'form_elo': form, 'elo': total_elo(change, form)}
 
     if qb.get('available'):
         qb.update(numbers(qb['id']))
