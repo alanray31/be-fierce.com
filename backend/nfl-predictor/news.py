@@ -20,12 +20,15 @@ CATEGORIES = (('suspension', 'Suspension', '\\bsuspen|\\breinstat|commissioner e
 EXCLUDE = re.compile('\\bodds\\b|\\bbet(s|ting|tor)?\\b|sportsbook|\\bparlay|\\bprops?\\b|\\bspread\\b|moneyline|against the spread|\\b(expert|staff|our|best|final|week \\d+) picks\\b|\\bpredictions?\\b|\\bfantasy\\b|\\bDFS\\b|\\bwaiver wire\\b|\\bstart[- ]?sit\\b|\\bsleepers?\\b|girlfriend|boyfriend|\\bwife\\b|\\bhusband\\b|\\bdating\\b|\\bdivorce|\\bwedding|\\bengaged\\b|\\bpregnan|\\bbaby\\b|\\bnet worth\\b|\\bmansion\\b|\\bcelebrit|\\binstagram\\b|\\btiktok\\b|\\bgossip\\b|\\bshirtless\\b|\\barrest|\\bcharged\\b|\\blawsuit\\b|\\bsued\\b|\\bpolice\\b|\\balleg|\\bmugshot\\b|\\bjail\\b', re.IGNORECASE)
 COMPILED = [(c, label, re.compile(p, re.IGNORECASE)) for c, label, p in CATEGORIES]
 OFFICIAL_DOMAINS = ('nfl.com', 'azcardinals.com', 'atlantafalcons.com', 'baltimoreravens.com', 'buffalobills.com', 'panthers.com', 'chicagobears.com', 'bengals.com', 'clevelandbrowns.com', 'dallascowboys.com', 'denverbroncos.com', 'detroitlions.com', 'packers.com', 'houstontexans.com', 'colts.com', 'jaguars.com', 'chiefs.com', 'therams.com', 'chargers.com', 'raiders.com', 'miamidolphins.com', 'vikings.com', 'patriots.com', 'neworleanssaints.com', 'giants.com', 'newyorkjets.com', 'philadelphiaeagles.com', 'steelers.com', 'seahawks.com', '49ers.com', 'buccaneers.com', 'tennesseetitans.com', 'commanders.com')
-UNCONFIRMED = re.compile('\\brumou?r|\\bspeculat|\\bcould\\b|\\bmight\\b|\\bmay\\b|\\bpossibl|\\bpotential|\\bconsidering\\b|\\bweighing\\b|\\bexpected to\\b|\\blikely\\b|\\bhopeful\\b|\\bopen to\\b|\\bmulling\\b|\\?', re.IGNORECASE)
+UNCONFIRMED = re.compile('^\\s*(sources?|report|reports)\\s*:|\\bper (a )?sources?\\b|\\breportedly\\b|\\brumou?r|\\bspeculat|\\bcould\\b|\\bmight\\b|\\bmay\\b|\\bpossibl|\\bpotential|\\bconsidering\\b|\\bweighing\\b|\\bexpected to\\b|\\blikely\\b|\\bhopeful\\b|\\bopen to\\b|\\bmulling\\b|\\?', re.IGNORECASE)
 FACTOR = {'injury': ('Injuries', False), 'suspension': ('Player availability', False), 'roster': ('Roster', False), 'lineup': ('Lineup', False), 'coaching': ('Coaching', False), 'local': ('Weather / travel', False)}
-QB_WORDS = re.compile('\\bQB\\b|quarterback', re.IGNORECASE)
+QB_WORDS = re.compile('\\bQB[1-3]?s?\\b|quarterback', re.IGNORECASE)
 
 def _norm_title(t: str) -> str:
     return re.sub('[^a-z0-9 ]', '', t.lower())[:80]
+
+def has_word(title: str, word: str) -> bool:
+    return re.search(rf'\b{re.escape(word)}\b', title) is not None
 
 def classify(title: str) -> tuple[str, str] | None:
     if EXCLUDE.search(title):
@@ -69,7 +72,8 @@ def verification(domain: str, title: str) -> str:
 
 def factor_for(category: str, title: str) -> tuple[str, bool]:
     if category in ('injury', 'suspension', 'lineup', 'roster') and QB_WORDS.search(title):
-        return ('Starting QB', True)
+        # News never changes a forecast, so it is never a model input.
+        return ('Starting QB', False)
     return FACTOR.get(category, ('Context', False))
 
 def build_query(teams: list[str]) -> str:
