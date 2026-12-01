@@ -1,0 +1,4 @@
+# The archive uses S3-managed encryption (AES256), so it does not depend on a
+# separate KMS key that would cost money and could be disabled.
+AWS-0132
+AVD-AWS-0132

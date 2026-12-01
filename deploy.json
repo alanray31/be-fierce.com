@@ -1,0 +1,148 @@
+{
+  "account": "856551316572",
+  "region": "us-east-1",
+  "bucket": "be-fierce.com",
+  "distribution": "E6YH1B970LP8F",
+  "protected_keys": [
+    "nfl/data.json"
+  ],
+  "objects": [
+    {
+      "key": "Error.html",
+      "file": "Error.html",
+      "content_type": "text/html"
+    },
+    {
+      "key": "Polly/index.html",
+      "file": "Polly/index.html",
+      "content_type": "text/html"
+    },
+    {
+      "key": "assets/alan-hero.jpeg",
+      "file": "assets/alan-hero.jpeg",
+      "content_type": "image/jpeg"
+    },
+    {
+      "key": "assets/alan-profile.jpeg",
+      "file": "assets/alan-profile.jpeg",
+      "content_type": "image/jpeg"
+    },
+    {
+      "key": "assets/alan-young.jpeg",
+      "file": "assets/alan-young.jpeg",
+      "content_type": "image/jpeg"
+    },
+    {
+      "key": "assets/carousel.js",
+      "file": "assets/carousel.js",
+      "content_type": "application/javascript"
+    },
+    {
+      "key": "assets/index.html",
+      "file": "assets/index.html",
+      "content_type": "text/html"
+    },
+    {
+      "key": "assets/maggie.jpeg",
+      "file": "assets/maggie.jpeg",
+      "content_type": "image/jpeg"
+    },
+    {
+      "key": "assets/polly-character.svg",
+      "file": "assets/polly-character.svg",
+      "content_type": "image/svg+xml"
+    },
+    {
+      "key": "assets/styles.css",
+      "file": "assets/styles.css",
+      "content_type": "text/css"
+    },
+    {
+      "key": "assets/zoom.js",
+      "file": "assets/zoom.js",
+      "content_type": "text/rtf"
+    },
+    {
+      "key": "image/index.html",
+      "file": "image/index.html",
+      "content_type": "text/html"
+    },
+    {
+      "key": "index.html",
+      "file": "index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public,max-age=60"
+    },
+    {
+      "key": "nfl",
+      "file": "nfl-no-slash.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=60"
+    },
+    {
+      "key": "nfl/",
+      "file": "nfl/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=60"
+    },
+    {
+      "key": "nfl/app.js",
+      "file": "nfl/app.js",
+      "content_type": "application/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "key": "nfl/index.html",
+      "file": "nfl/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=60"
+    },
+    {
+      "key": "nfl/method.html",
+      "file": "nfl/method.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=60"
+    },
+    {
+      "key": "nfl/method.js",
+      "file": "nfl/method.js",
+      "content_type": "application/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "key": "nfl/style.css",
+      "file": "nfl/style.css",
+      "content_type": "text/css; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "key": "zoom.js",
+      "file": "zoom.js",
+      "content_type": "application/javascript"
+    }
+  ],
+  "functions": [
+    {
+      "name": "nfl-predictor-refresh",
+      "source": "backend/nfl-predictor"
+    }
+  ],
+  "smoke_tests": [
+    {
+      "url": "https://be-fierce.com/",
+      "contains": "/nfl/"
+    },
+    {
+      "url": "https://be-fierce.com/nfl/",
+      "contains": "/nfl/app.js"
+    },
+    {
+      "url": "https://be-fierce.com/nfl",
+      "contains": "/nfl/app.js"
+    },
+    {
+      "url": "https://be-fierce.com/nfl/data.json",
+      "contains": "{"
+    }
+  ]
+}

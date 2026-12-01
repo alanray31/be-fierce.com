@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How the Be Fierce NFL Predictor works: model, data sources, update schedule, grading and limitations.">
+<meta name="theme-color" content="#0a0a0a">
+<title>Methodology &amp; sources | Be Fierce NFL Predictor</title>
+<link rel="stylesheet" href="/nfl/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/" aria-label="Back to Be Fierce Sports home">
+    <span class="brand-mark">BE <b>FIERCE</b></span><span class="brand-sub">NFL Predictor</span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="/nfl/" class="home-link">← Predictions</a>
+    <a href="#model">Model</a>
+    <a href="#sources">Sources</a>
+    <a href="#grading">Grading</a>
+    <a href="#limits">Limitations</a>
+    <a href="/">Be Fierce home</a>
+  </nav>
+</header>
+
+<main id="main" class="method">
+  <section class="hero">
+    <p class="eyebrow">Methodology · Sources</p>
+    <h1>How the picks<br><em>are made.</em></h1>
+    <p class="lede">Independent football analysis for fans, not betting advice. No betting lines, odds or sportsbook data are used anywhere in the model. Model settings, source times and the record below are read live from the same data file the predictions page uses.</p>
+    <div id="freshness" class="freshness" role="status" aria-live="polite"><span class="dot"></span><span id="freshness-text">Loading…</span></div>
+  </section>
+
+  <section id="model" aria-labelledby="model-h">
+    <h2 id="model-h">The model</h2>
+    <p class="muted">Current version: <b id="mv">—</b>. Every prediction records the model version, when it was made, and the timestamps of the data it used.</p>
+    <div class="method-grid">
+      <div><h3>Inputs</h3><ul id="features"></ul></div>
+      <div><h3>Not used</h3><ul id="not-used"></ul></div>
+      <div><h3>Pick policy</h3><ul id="policy"></ul></div>
+    </div>
+    <h3>Confidence labels</h3>
+    <ul>
+      <li><b>Toss-up</b>: favorite under 55%. <b>Lean</b>: 55–65%. <b>Solid</b>: 65–75%. <b>Strong</b>: 75% or more.</li>
+      <li>The label drops one step (never below Toss-up) when an input is missing or uncertain: a starting QB listed Questionable, an unknown starter, a missing or stale injury report or depth chart, or an earlier result not yet in the feed. The card says why.</li>
+      <li>Confidence describes the model's probability given its inputs. It is never a guarantee.</li>
+    </ul>
+    <h3>Uncertainty flags</h3>
+    <ul>
+      <li>Shown on each game when reliable data exists: QB status and changes, key players listed Out, Doubtful or Questionable, short rest, long travel or international games, roster moves involving key players, and severe weather in the NWS forecast.</li>
+      <li>Each flag says whether it is a model input. If a starting QB is Questionable, the card shows what the win probability would be if his backup started, and whether the pick would change.</li>
+      <li>A player is never assumed out because of a rumor or a missed practice. Only the official game designation counts.</li>
+    </ul>
+    <details id="history-wrap" hidden><summary>Model version history</summary><ul id="model-history"></ul></details>
+  </section>
+
+  <section id="sources" aria-labelledby="sources-h">
+    <h2 id="sources-h">Data sources</h2>
+    <p class="muted">Each source shows when it was last updated. If a source fails, the page shows the last successful data with its time and a warning, or "unavailable". It never fills the gap with guesses.</p>
+    <div class="table-wrap"><table>
+      <caption class="sr">Data sources, what they are used for, and their last update</caption>
+      <thead><tr><th scope="col">Source</th><th scope="col">Used for</th><th scope="col">Last updated</th></tr></thead>
+      <tbody id="src-table"></tbody>
+    </table></div>
+    <h3 style="margin-top:20px">References</h3>
+    <ul>
+      <li><a href="https://github.com/nflverse/nflverse-data" target="_blank" rel="noopener">nflverse data releases</a> and <a href="https://nflreadr.nflverse.com/" target="_blank" rel="noopener">data dictionaries</a>: schedules and scores, official injury reports, depth charts, weekly rosters and player/team stats. Open data compiled from public league sources. Check the nflverse license terms before any commercial use.</li>
+      <li><a href="https://www.nfl.com/injuries/" target="_blank" rel="noopener">NFL.com injury reports</a>: the official reports the injury data comes from. Linked for checking, not scraped.</li>
+      <li><a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener">National Weather Service API</a>: hourly forecasts for outdoor and retractable-roof US stadiums. Public domain.</li>
+      <li><a href="https://www.gdeltproject.org/" target="_blank" rel="noopener">The GDELT Project</a>: an index of news headlines. Only the headline, outlet and link are used, and article text is never copied. Items from the league or team sites are labelled <i>official</i>, other outlets <i>reported</i>, and hedged headlines ("could", "may", "rumor") <i>unconfirmed</i>.</li>
+    </ul>
+  </section>
+
+  <section id="grading" aria-labelledby="grading-h">
+    <h2 id="grading-h">How the record is kept</h2>
+    <ul>
+      <li>Every pick is saved before kickoff with a timestamp, using a write that fails if that pick already exists. A pregame pick is never overwritten, and no pick is made after kickoff.</li>
+      <li>The official record grades the final pick locked about 2 hours before kickoff (the opening pick if no final exists) against the final score. Games without a final score are not graded.</li>
+      <li>Metrics: winner accuracy on decided games, Brier score (probability accuracy; 0.250 equals a coin flip, lower is better), accuracy by confidence label, season and week, and projected-score error. Sample sizes are always shown.</li>
+      <li>The backtest is a separate walk-forward replay of past seasons using only data available before each game. It is labelled as a simulation and never mixed into the live record.</li>
+    </ul>
+    <div id="record-summary" class="stamp"></div>
+  </section>
+
+  <section id="limits" aria-labelledby="limits-h">
+    <h2 id="limits-h">Limitations</h2>
+    <ul>
+      <li>Elo knows only results, home field, QB changes and recent form. It cannot see scheme changes, many injuries, motivation or coaching decisions.</li>
+      <li>Non-QB injuries, weather, rest and travel are shown as flags but are not weighted. Rest showed no gain in backtests, and the others are not modeled.</li>
+      <li>Projected scores started with model elo-1.3 and their error is tracked from then on. The projected total uses only season scoring rates, so it is rougher than the margin.</li>
+      <li>Live in-game scores are not tracked. Games show as in progress until the final score is published, usually within a few hours.</li>
+      <li>Depth charts are published unofficially by teams and can lag. They are used only when under 24 hours old.</li>
+      <li>News headlines are context only and can be wrong. Open the link for the full story.</li>
+    </ul>
+    <p class="muted small">Independent analysis for entertainment and research. Not affiliated with or endorsed by the NFL or any team. Nothing here is betting advice. Sports betting is not legal in every state, including Idaho.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <a href="/">BE <b>FIERCE</b> Sports</a>
+  <span><a href="/nfl/" style="font-family:inherit;letter-spacing:0">NFL Predictor</a> · <span id="model-version">model</span></span>
+</footer>
+<script src="/nfl/method.js" defer></script>
+</body>
+</html>

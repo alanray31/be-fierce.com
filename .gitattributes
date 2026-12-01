@@ -1,0 +1,2 @@
+# Keep site files byte for byte.
+site/** -text

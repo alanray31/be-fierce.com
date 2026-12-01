@@ -1,0 +1,35 @@
+name: Checks
+
+# No AWS access. The deploy workflow also runs these checks first.
+on:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install verified tools
+        run: scripts/install-ci-tools.sh
+      - name: Check the manifest and sources
+        run: python3 scripts/deploy.py check
+      - name: Run tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Lint workflows and scripts
+        run: |
+          actionlint
+          shellcheck scripts/*.sh
+      - name: Check Terraform
+        run: |
+          terraform fmt -check -recursive infra
+          terraform -chdir=infra init -backend=false -input=false -lockfile=readonly
+          terraform -chdir=infra validate
+      - name: Scan for secrets and misconfigurations
+        run: trivy fs --scanners secret,misconfig --severity MEDIUM,HIGH,CRITICAL --exit-code 1 --skip-dirs infra/.terraform .
