@@ -1,0 +1,1595 @@
+[
+  {
+    "id": "awsrepo-38cd613d5e5275e2",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": ".github/workflows/terraform-apply-dev.yml",
+    "language": "yml",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "c5847ea26da2406401b5dcd24b5f8ce2e66a31884f65aad3d1edb3613e1bcfa3"
+  },
+  {
+    "id": "awsrepo-ce98cd3a9594b66c",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": ".github/workflows/terraform-checks.yml",
+    "language": "yml",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "b2affb61721fd9c5e405c986ae2db9aabd810e89f3d6760d51f1267eaa0df394"
+  },
+  {
+    "id": "awsrepo-558bd1b84c1f0554",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": ".github/workflows/terraform-plan-dev.yml",
+    "language": "yml",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "f55f50623e3c6a2836512fa831d947223b4b252cd97a81e237388e575ca972ee"
+  },
+  {
+    "id": "awsrepo-b335630551682c19",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "README.md",
+    "language": "md",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "dd575fc0d579ba65fd0f6179afbcbb67dfe953edb7ea58798c5e942d09ef2431"
+  },
+  {
+    "id": "awsrepo-140eef3ba41bdcf4",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "docs/architecture.md",
+    "language": "md",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "a0e7ee85d9ae38614e68d14969b81f7155b42fc84537cba745a9a80925148d29"
+  },
+  {
+    "id": "awsrepo-dd4910c8226747e2",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "docs/deployment-report.md",
+    "language": "md",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "c2a210ad80b1d62d2c63272684c97f38fb56135dbd3db5c6fb8110159e53b756"
+  },
+  {
+    "id": "awsrepo-ad74991b96593fde",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "docs/operations.md",
+    "language": "md",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "2ecf1a2180ead9054d170c01dff06e1beaba77edd7c96756f2b8548f57655eb7"
+  },
+  {
+    "id": "awsrepo-ad0a4e80ba82c1ba",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/bootstrap/backend.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "62f42a05843498566e2a49411c86f6a2bd34c7e3a64d777453b94e839dc1bb6a"
+  },
+  {
+    "id": "awsrepo-d5b6bcd319f6a73f",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/bootstrap/main.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "189a3fb5671a270be1f2d847c11cbee6708f31c985bc855a38e94b9bd23c461f"
+  },
+  {
+    "id": "awsrepo-4a930b8147655ee7",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/bootstrap/outputs.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "d1be6e232d6386e066217d77d8d1d526f689e67bee78c44b1bec36ff50914f29"
+  },
+  {
+    "id": "awsrepo-1d4f8915a93b7cc4",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/bootstrap/providers.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "8b68de4ba07f9e9a78f30746340db87865850b4ec678baba54ac5b110a362921"
+  },
+  {
+    "id": "awsrepo-e4cd4066fbe50fa3",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/bootstrap/variables.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "2b4c282aeaf5345c6621a0bb6c48bcbad09add4cc86725253ce1c172dea17187"
+  },
+  {
+    "id": "awsrepo-699b97302c19707f",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/bootstrap/versions.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "42c629f4eb4c42d30676cb0460d77ed56a94fc9f197428e9199f65e4f77fe09b"
+  },
+  {
+    "id": "awsrepo-25a950a7b8a2f8d6",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/environments/dev/backend.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "62f42a05843498566e2a49411c86f6a2bd34c7e3a64d777453b94e839dc1bb6a"
+  },
+  {
+    "id": "awsrepo-8394c3000cb3709a",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/environments/dev/main.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "c6c6e48958c747b011a781955cfcf9539fc28ab0686c30274a23b54b50416a16"
+  },
+  {
+    "id": "awsrepo-c3eca7ae43c944bf",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/environments/dev/outputs.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "ae22e9c13bcffbb20f752ae6198c9c203540f23e23e1f7746f3c7299b6063265"
+  },
+  {
+    "id": "awsrepo-9627cf7e0733a80d",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/environments/dev/providers.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "d464faa59fce58cf1cf863d5713926a6b6e8b739a6751f3d313a48f3fad5fb5d"
+  },
+  {
+    "id": "awsrepo-ff6b358f8afc3521",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/environments/dev/variables.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "3515cc1b7ce9f82cdbebe564833c220be7e3125ae0d0b043c947e26ec1361c96"
+  },
+  {
+    "id": "awsrepo-e1fa30d79bc1cce8",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/environments/dev/versions.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "42c629f4eb4c42d30676cb0460d77ed56a94fc9f197428e9199f65e4f77fe09b"
+  },
+  {
+    "id": "awsrepo-a4cc304f6f4e10f9",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/environments/prod/backend.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "62f42a05843498566e2a49411c86f6a2bd34c7e3a64d777453b94e839dc1bb6a"
+  },
+  {
+    "id": "awsrepo-91429a59b77079f7",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/environments/prod/main.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "158f98bfe14152328efa34e9c36b016b2b7da00a4561bfff937cb1f547b5c964"
+  },
+  {
+    "id": "awsrepo-022a4a6cb2ce00c0",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/environments/prod/outputs.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "0f444d691b73f24f6660523d989b06482a97b27913f521669deb32431858995c"
+  },
+  {
+    "id": "awsrepo-19aec5e8de5bca89",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/environments/prod/providers.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "c9dc4f8cbe9abcba12feed873f81125373a7140446f6be36e6dc716f7bb27043"
+  },
+  {
+    "id": "awsrepo-a53668143914b499",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/environments/prod/variables.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "3515cc1b7ce9f82cdbebe564833c220be7e3125ae0d0b043c947e26ec1361c96"
+  },
+  {
+    "id": "awsrepo-e8383d038b283aae",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/environments/prod/versions.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "42c629f4eb4c42d30676cb0460d77ed56a94fc9f197428e9199f65e4f77fe09b"
+  },
+  {
+    "id": "awsrepo-6fad4fc91c727441",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/environments/staging/backend.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "62f42a05843498566e2a49411c86f6a2bd34c7e3a64d777453b94e839dc1bb6a"
+  },
+  {
+    "id": "awsrepo-dcd44a5ed710d2ff",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/environments/staging/main.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "c5ca254022b87c8787c53119d0be87e792668a343592658fe3f3f9382ad05ebe"
+  },
+  {
+    "id": "awsrepo-a92b781974d8a40f",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/environments/staging/outputs.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "0f444d691b73f24f6660523d989b06482a97b27913f521669deb32431858995c"
+  },
+  {
+    "id": "awsrepo-2d34a19d1526f0d4",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/environments/staging/providers.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "77a9c865d9ed050aa3e96f9a225fd8d00af0c889f3cf5764d86439f42c3592f6"
+  },
+  {
+    "id": "awsrepo-74a4f81ea96da620",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/environments/staging/variables.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "3515cc1b7ce9f82cdbebe564833c220be7e3125ae0d0b043c947e26ec1361c96"
+  },
+  {
+    "id": "awsrepo-c7290a4aa1addf5e",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/environments/staging/versions.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "42c629f4eb4c42d30676cb0460d77ed56a94fc9f197428e9199f65e4f77fe09b"
+  },
+  {
+    "id": "awsrepo-19eae4dd087c3004",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/acm-certificate/main.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "1ddb1288f94fd326fe09af336bd54940a8d17d39505e22a79dc936b416ee2fd9"
+  },
+  {
+    "id": "awsrepo-99c3d8404c529418",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/acm-certificate/outputs.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "da58cc7a7eb562d4552b3f32ae5b1d34fd955e7290b79ff81dcdb29400f06ad1"
+  },
+  {
+    "id": "awsrepo-7d6d4f0a3ff624e1",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/acm-certificate/variables.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "501289558e2e23ce4ce2718e9c27494cf5ce99cc9e438670e556b1ed03e1d734"
+  },
+  {
+    "id": "awsrepo-493445a992764c2d",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/acm-certificate/versions.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "42c629f4eb4c42d30676cb0460d77ed56a94fc9f197428e9199f65e4f77fe09b"
+  },
+  {
+    "id": "awsrepo-6f2a0d3866d26e14",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/bedrock-access/main.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "3f1905e798e734ec3acca1b7a62de6bb0e131913b0c26046d79548b1d3fb2071"
+  },
+  {
+    "id": "awsrepo-0acc52f87f536f96",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/bedrock-access/outputs.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "9329a602c95a7436de556f5f1a02a8bce000fd4a6aec2a687f53b26fa36d17a4"
+  },
+  {
+    "id": "awsrepo-45c7686b55cef135",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/bedrock-access/variables.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "1a5355b064bb0f5aef2f6de6599358ec011a20ccbff9bf1d783d19e3edbe654d"
+  },
+  {
+    "id": "awsrepo-949eb9b709f1f76a",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/bedrock-access/versions.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "42c629f4eb4c42d30676cb0460d77ed56a94fc9f197428e9199f65e4f77fe09b"
+  },
+  {
+    "id": "awsrepo-052b0940d3e96813",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/budget/main.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "a2fbf69301e6ff5fc18663f4a23ea81b11a13ccb5d8d808c88f8fb93fdb70b41"
+  },
+  {
+    "id": "awsrepo-366a9b1a5c8e83b5",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/budget/outputs.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "509bf959015c1b735faf979318ca97f94cdf5a52b890ca9e51b0d6a8b525a300"
+  },
+  {
+    "id": "awsrepo-2866dfd6893de61b",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/budget/variables.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "4522a161ff0f28c30f18ce25d160865d6f6c75806c6e20fa4cd2a27f60ae7218"
+  },
+  {
+    "id": "awsrepo-d87417185fc98b13",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/budget/versions.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "42c629f4eb4c42d30676cb0460d77ed56a94fc9f197428e9199f65e4f77fe09b"
+  },
+  {
+    "id": "awsrepo-06755de7b698426d",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/cloudfront/main.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "0f7063adcc063b42c1cc24f6baf88aff8752fb62e73975c0524327f3cec03135"
+  },
+  {
+    "id": "awsrepo-bb430e607d5a6e2c",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/cloudfront/outputs.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "fcc78d2aef61f9c902dec322832a7f0532b7882b61bb4955347ddfcd9ce70cf0"
+  },
+  {
+    "id": "awsrepo-f9ba9563fc5e19b4",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/cloudfront/variables.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "117feb363270a316080ce0ea08cd540522d7e7c08809d216dc907b7084655a09"
+  },
+  {
+    "id": "awsrepo-53614fc120c16bdb",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/cloudfront/versions.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "42c629f4eb4c42d30676cb0460d77ed56a94fc9f197428e9199f65e4f77fe09b"
+  },
+  {
+    "id": "awsrepo-bf2aaa30c1fdf598",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/cloudwatch/main.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "19f00496eb4d80977671a9f7804d4385ac5a916c911b21d5e06b135a4eff5493"
+  },
+  {
+    "id": "awsrepo-bed5933e4244a128",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/cloudwatch/outputs.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "116bf806b6d75b746ee685c1bd1e36d6b6cdd75205f3a99b0984a5d90ccd87d3"
+  },
+  {
+    "id": "awsrepo-99ab1045a5e63096",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/cloudwatch/variables.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "89eee12acee3657ce74ef1dc4bc496012718a98f1e9dad65dc411922563194a5"
+  },
+  {
+    "id": "awsrepo-c750ed727e3eed72",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/cloudwatch/versions.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "42c629f4eb4c42d30676cb0460d77ed56a94fc9f197428e9199f65e4f77fe09b"
+  },
+  {
+    "id": "awsrepo-8d332a065d91a810",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/dynamodb-table/main.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "82bb9039d61d9b04319179547574828fdc54f1cecaa1c0c9f1d5805b9cb2b3d4"
+  },
+  {
+    "id": "awsrepo-558f178924de6cc6",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/dynamodb-table/outputs.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "a9321a4e495799ff8964dc8aed13ba210d11836d71d981e81a0bc45d1e54b786"
+  },
+  {
+    "id": "awsrepo-1bd515f92283dbc3",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/dynamodb-table/variables.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "39ba5c6ffdcbf0736f9accce884be2c708ec1e5c6291b1db72be11bb9810ad8c"
+  },
+  {
+    "id": "awsrepo-57c85bd0741289af",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/dynamodb-table/versions.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "42c629f4eb4c42d30676cb0460d77ed56a94fc9f197428e9199f65e4f77fe09b"
+  },
+  {
+    "id": "awsrepo-a1acb8d18ad144e6",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/ec2-instance/main.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "1e6f6f8a681ba8e7818249538fc088e3098906d5862fbadf2b24ec73a828082b"
+  },
+  {
+    "id": "awsrepo-635a09e9219f1e9f",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/ec2-instance/outputs.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "5368ec6be1d158766f7c8f708c08262f84c43c41cf298e686c4bef0070f582d4"
+  },
+  {
+    "id": "awsrepo-1639b56422e2c927",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/ec2-instance/variables.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "2e69a8965dda615e11906cbe7c0339d3dd4b949862c7205dad4b795651254640"
+  },
+  {
+    "id": "awsrepo-f84a775971d8a7a2",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/ec2-instance/versions.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "42c629f4eb4c42d30676cb0460d77ed56a94fc9f197428e9199f65e4f77fe09b"
+  },
+  {
+    "id": "awsrepo-07bd0c9c8952161c",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/http-api/main.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "543376d9745bd4a6f96be8ac44e5726cfb26abc47525a025105919082184823c"
+  },
+  {
+    "id": "awsrepo-141ef835c5a5468d",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/http-api/outputs.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "476135ac1a05fe0e69d027d2ef56e3e901ec081866831e62a58f0428ffb0df1b"
+  },
+  {
+    "id": "awsrepo-b2424887de6549e7",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/http-api/variables.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "8a0a38dfe3e551d932bcf263b9ccd4688105441b5f24801e3b3f516c42402d1e"
+  },
+  {
+    "id": "awsrepo-b47562b664b794be",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/http-api/versions.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "42c629f4eb4c42d30676cb0460d77ed56a94fc9f197428e9199f65e4f77fe09b"
+  },
+  {
+    "id": "awsrepo-7256cee0c85147ae",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/iam-role/main.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "a19dce66b39218036588b35054932ab72f7864c2d7cb441e2af7e99da6c17d25"
+  },
+  {
+    "id": "awsrepo-c3750129d2256543",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/iam-role/outputs.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "25b923d13ce45643e1d67ae534defc0dd01479a2cfeb597ba33fde2ab166e1c8"
+  },
+  {
+    "id": "awsrepo-b7b0645f2f4a16ec",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/iam-role/variables.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "2c96105f3576eb438ccc7c432d2d9a38c88215218f2fa65fdb1e2fbbd86db824"
+  },
+  {
+    "id": "awsrepo-82f68eb1f39129ed",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/iam-role/versions.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "42c629f4eb4c42d30676cb0460d77ed56a94fc9f197428e9199f65e4f77fe09b"
+  },
+  {
+    "id": "awsrepo-b9bce917ec879807",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/lambda-function/main.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "21d354896277ee726ad94a315bf68b1207793644f7f8b2e7f833e5a88b6c3f58"
+  },
+  {
+    "id": "awsrepo-0adfaefb6f071edc",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/lambda-function/outputs.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "0b57bfba891cce63a1a0dc05a1769549245222b5bf4a4eb98bbafaf0f55caa48"
+  },
+  {
+    "id": "awsrepo-512da5deda25130e",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/lambda-function/variables.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "993607dac81d4821aa3c535be52fc5d6e70c3c3feb5f6a5edb019cd3d159c121"
+  },
+  {
+    "id": "awsrepo-385b5272f2dfca9f",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/lambda-function/versions.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "42c629f4eb4c42d30676cb0460d77ed56a94fc9f197428e9199f65e4f77fe09b"
+  },
+  {
+    "id": "awsrepo-18cdec9665c15c38",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/network/main.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "6f47bd3c855d3cc467172a123bd183b7ef31ba1c414ff29361c1e27e62ebee62"
+  },
+  {
+    "id": "awsrepo-29d7d448b1d14aae",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/network/outputs.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "0da8042e439ff49483e0a92c2bc72344edd033e54e5b94da8df0bdc1cfd2d0ac"
+  },
+  {
+    "id": "awsrepo-01b4b23ffa30e5aa",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/network/variables.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "2b631b037bfd9817f7bd24711bff3686eb318be1ef65c9a89997ac1a677c51e3"
+  },
+  {
+    "id": "awsrepo-ddec00e3fa4d5eea",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/network/versions.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "42c629f4eb4c42d30676cb0460d77ed56a94fc9f197428e9199f65e4f77fe09b"
+  },
+  {
+    "id": "awsrepo-54133f7f597ed82d",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/rds-instance/main.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "0f7e23ab1cc414294f0019144dfd1083a009c3f3918a736b68733eb0191987a9"
+  },
+  {
+    "id": "awsrepo-cb9836a706bf02c5",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/rds-instance/outputs.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "ec7cd668d895e1ce63918c925c59949e81992b923b952de2ddc093e2567cb660"
+  },
+  {
+    "id": "awsrepo-0f92213fcae0eaf2",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/rds-instance/variables.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "e33c4f1001273bc067713047d02ffc21387e26cd9c6f40d024db8fb6843dba0a"
+  },
+  {
+    "id": "awsrepo-6ad1b37ae6f850b4",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/rds-instance/versions.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "42c629f4eb4c42d30676cb0460d77ed56a94fc9f197428e9199f65e4f77fe09b"
+  },
+  {
+    "id": "awsrepo-5d6b1a5a0d62e663",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/route53-records/main.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "dece1e1f5bc77485cf54c498425a71125000204552a3433d3b71546ed905ae87"
+  },
+  {
+    "id": "awsrepo-844c07c2532cf6b8",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/route53-records/outputs.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "6ae015c95fc73767f0d4076db4835ebffe007605abcb20d116d587ca0664c56a"
+  },
+  {
+    "id": "awsrepo-9e891e8a3b55e634",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/route53-records/variables.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "ef9f81088ee7302513868222fdd0fc7740bd4722759f4fd3ff97bdc477834eed"
+  },
+  {
+    "id": "awsrepo-c6da86e6a1558406",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/route53-records/versions.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "42c629f4eb4c42d30676cb0460d77ed56a94fc9f197428e9199f65e4f77fe09b"
+  },
+  {
+    "id": "awsrepo-7cfb67c48abe38a8",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/s3-bucket/main.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "ee91a8500f5c51bf8c6d006a0a2b61dcf66369721d0c583b9d8f4b27af27dc2a"
+  },
+  {
+    "id": "awsrepo-c2d30f54b82ca172",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/s3-bucket/outputs.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "6fe8c0867adac5f7cf542bc3a04c42b7c4ae682ae0c6aec143f9193fad1d40d9"
+  },
+  {
+    "id": "awsrepo-8fca062f0e632df2",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/s3-bucket/variables.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "1e3e29854540722304bb3b0356d6660b5b5de026debb89080e3d42f64bcd7bd0"
+  },
+  {
+    "id": "awsrepo-aea106d578d8ef1e",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/s3-bucket/versions.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "42c629f4eb4c42d30676cb0460d77ed56a94fc9f197428e9199f65e4f77fe09b"
+  },
+  {
+    "id": "awsrepo-562e9c6febe6d533",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/sns-topic/main.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "8cc0933e0d2ad2127dc36771904b2cab7a762574ad2669eb26fe834447d44e93"
+  },
+  {
+    "id": "awsrepo-bc2a26758e2e6e13",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/sns-topic/outputs.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "9902118e9692205a41baee555197ad3889b4e53d6081dc010d3521b64482c8e8"
+  },
+  {
+    "id": "awsrepo-5127083aaed93ee0",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/sns-topic/variables.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "cc3cf1ceafe6014d728ef26acfd483671b7f51c1a05af561a09d4133c39898ca"
+  },
+  {
+    "id": "awsrepo-9db79f13f5c78d53",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/sns-topic/versions.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "42c629f4eb4c42d30676cb0460d77ed56a94fc9f197428e9199f65e4f77fe09b"
+  },
+  {
+    "id": "awsrepo-aebda486470bfae3",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/ssm-parameter/main.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "909d18b6781f48836a7bbb5c0c9b01438a3888bb95a72c216ab8f6e6d8a70537"
+  },
+  {
+    "id": "awsrepo-f7b7b8e9f8a2d272",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/ssm-parameter/outputs.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "5039f20fe2ef087cb146e84d38d244c1e9f1c8131b74eb71d8c505c904e2569d"
+  },
+  {
+    "id": "awsrepo-9269879683f5cfad",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/ssm-parameter/variables.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "0b36dbac716fb2c1095f47a6e32aa39a9e04aaf122e6fd463b790c25b8d4780d"
+  },
+  {
+    "id": "awsrepo-b0601972f7fc73cf",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/ssm-parameter/versions.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "42c629f4eb4c42d30676cb0460d77ed56a94fc9f197428e9199f65e4f77fe09b"
+  },
+  {
+    "id": "awsrepo-bdfead2fafd01243",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/windows-server/main.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "1d71fff37049373f38f3ed0636b3c0064bb9a36176712a55d7e31b2eedbd7994"
+  },
+  {
+    "id": "awsrepo-512b334730b29849",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/windows-server/outputs.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "5810ffe4fe5cac24c94e2d645a39c1659876cd359ed2ea2c4d30940b89c98c05"
+  },
+  {
+    "id": "awsrepo-7c36429af4735601",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/windows-server/variables.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "2c6886b844b60af24009fed2026a107c9c73c763ed3bd15affa8d716df50ac97"
+  },
+  {
+    "id": "awsrepo-d53cf21a94a8ca29",
+    "project": "AWS platform",
+    "repository": "awsrepo",
+    "path": "terraform/modules/windows-server/versions.tf",
+    "language": "tf",
+    "revision": "15db485cc54a81e8d2dae6bf149ce652c2474b99",
+    "sha256": "42c629f4eb4c42d30676cb0460d77ed56a94fc9f197428e9199f65e4f77fe09b"
+  },
+  {
+    "id": "be-fierce-com-3ea54af4839eb754",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": ".github/workflows/checks.yml",
+    "language": "yml",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "de04de3eb5f2c5c126b2ec8f92ee6baa1c2c13c2e5410139492d1d2e668c2e5b"
+  },
+  {
+    "id": "be-fierce-com-28802fbf11c83a2e",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": ".github/workflows/deploy.yml",
+    "language": "yml",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "af6f5c146507e41e0e89ab261d27498c13e7b0bec795864ecc5fbf6610fa0317"
+  },
+  {
+    "id": "be-fierce-com-b335630551682c19",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "README.md",
+    "language": "md",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "2ab0932e22f7a783e4c49156906b5deee9ffd37792df89415968ef2f2b6f5b1b"
+  },
+  {
+    "id": "be-fierce-com-178a6fd24b3bc28e",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "backend/nfl-predictor/athletics.py",
+    "language": "py",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "2f272b385a578c59c113098545319ab96bd68a3cc2fecbdd97cedfa925a254ee"
+  },
+  {
+    "id": "be-fierce-com-dd8b01b1e60f85fa",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "backend/nfl-predictor/availability.py",
+    "language": "py",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "1c64b6ab70344175a433fe2f452d6951305682b7eea88eb7f72d4c078b682c3e"
+  },
+  {
+    "id": "be-fierce-com-c84adbe1aa61c624",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "backend/nfl-predictor/benchmarks.py",
+    "language": "py",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "fc41664be34d72433116ef4e002a6acc8ab3a7f14024c9270bbf35a0e945e3ee"
+  },
+  {
+    "id": "be-fierce-com-b1934bab0fe614a5",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "backend/nfl-predictor/context.py",
+    "language": "py",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "8d943fcebf3bbed0c2b14e0770a0b1536e76e9b847822a9b75ee95ed8512985d"
+  },
+  {
+    "id": "be-fierce-com-779fd45760759f0d",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "backend/nfl-predictor/evaluate.py",
+    "language": "py",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "e32a8746c29585f2a99f0acda9760c4f039f8acda1eb8ca04618fd171d719660"
+  },
+  {
+    "id": "be-fierce-com-587b6f2d28a8e7d9",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "backend/nfl-predictor/evidence.py",
+    "language": "py",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "482edfdabe6246ad49d88c03fa617d8cff2fa7cfab006a903c38f491c371f377"
+  },
+  {
+    "id": "be-fierce-com-bb1a9ad595aae546",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "backend/nfl-predictor/feeds.py",
+    "language": "py",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "34c0f95876c330c39c36a9be8d49a0ce064d190d28b8cad9910a9f641431b52e"
+  },
+  {
+    "id": "be-fierce-com-b9f7f3028a5f53fd",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "backend/nfl-predictor/handler.py",
+    "language": "py",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "1cc9fa77a7e8a42caf653aa121bfaf2f9b48dcc99ee2bce6ec67497bcdabfbb8"
+  },
+  {
+    "id": "be-fierce-com-2b42e0f3959685ce",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "backend/nfl-predictor/handler_impl.py",
+    "language": "py",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "cd7c671b5a1c8df1657daaed9be5fbdfc9c235d092b5f53c22b8e25e748ddf2e"
+  },
+  {
+    "id": "be-fierce-com-69e0ca8b4835a18c",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "backend/nfl-predictor/model.py",
+    "language": "py",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "75bc5e6300f4242484ef698c641cc6120cc10a0f10a4cabedebcb3c3db7d7bdc"
+  },
+  {
+    "id": "be-fierce-com-ecd4c298bc575492",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "backend/nfl-predictor/news.py",
+    "language": "py",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "14e30ce8a2b273b5b04b5d3e71f145ff8dcf42a8eeae0f06b6dd59c011fe0587"
+  },
+  {
+    "id": "be-fierce-com-c26e2d34e4762b35",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "backend/nfl-predictor/playoffs.py",
+    "language": "py",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "a3bb46430d18fec8cb1c2d624060ed6285d7135b1acdc51914892ff153d1cb77"
+  },
+  {
+    "id": "be-fierce-com-353c60867109dd77",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "backend/nfl-predictor/qa.py",
+    "language": "py",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "834c1cd367f63e477bdcd4e9880f5d9d08caceb1e8137526d5e25714b0c7df3a"
+  },
+  {
+    "id": "be-fierce-com-51e4a5c340f8af24",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "backend/nfl-predictor/quarterbacks.py",
+    "language": "py",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "3c02751fd78cb0fdd6f8f022dcdea94ed1da40de382313d4c3f8585559aa372f"
+  },
+  {
+    "id": "be-fierce-com-194bd7aa29018b8b",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "backend/nfl-predictor/review.py",
+    "language": "py",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "a389f6d929b594a6ec987b54fe76db28ba737d39f9afa58d2220d3e7af008d5c"
+  },
+  {
+    "id": "be-fierce-com-4f3e09dd0df34eaf",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "backend/nfl-predictor/rosters.py",
+    "language": "py",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "f9219d9ae491aeb4d27c960cfa6e72d20cee2f22477c244589f0df95958f0870"
+  },
+  {
+    "id": "be-fierce-com-b9c169fa6986849f",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "backend/nfl-predictor/runs.py",
+    "language": "py",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "1f16e446c702e6e67c361c665904445f89275568dc9a2ae08080ec12386f349b"
+  },
+  {
+    "id": "be-fierce-com-e19957fa4719b987",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "backend/nfl-predictor/team_context.py",
+    "language": "py",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "a05fa6c960f58d63525cd8703c40c8160ed30e35f3b6869495ff3a055b10e32b"
+  },
+  {
+    "id": "be-fierce-com-1a30c51e30d3fe18",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "backend/nfl-predictor/timeline.py",
+    "language": "py",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "ff26663bb35160344b3c01fef61c26cb3de015f0d093f700080136fa8f617290"
+  },
+  {
+    "id": "be-fierce-com-dc7c2120353bd407",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "backend/nfl-predictor/uncertainty.py",
+    "language": "py",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "c36c2aeda062b2b940488d148132db6797b31d0fe101f400bc7ead5e5a77731b"
+  },
+  {
+    "id": "be-fierce-com-afafd8a8a484c880",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "backend/nfl-predictor/validate_data.py",
+    "language": "py",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "3da9033a39c7ecca246984bfb8a41d89d7dd713206ff03e460ed5d890c1f1cb5"
+  },
+  {
+    "id": "be-fierce-com-d3f3620e9e3f8d48",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "backend/nfl-predictor/variants.py",
+    "language": "py",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "f61f9dfd0ff85886db7c1fcbbbaa03272f30f9d9e52a0255ff2a256914cf16c5"
+  },
+  {
+    "id": "be-fierce-com-38eee2c252bdaf38",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "deploy.json",
+    "language": "json",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "8982013d40638f388ccf07217d3eea4acb2e122dcb9369f17513f6a2afbbb770"
+  },
+  {
+    "id": "be-fierce-com-d99b83b2a4234000",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "infra/archive.tf",
+    "language": "tf",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "ddba12f109551ad2711c7c2129a0d6df853a8c81b6052660da896895d4191d6d"
+  },
+  {
+    "id": "be-fierce-com-c4edee4039d22cfe",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "infra/main.tf",
+    "language": "tf",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "5f0ea46fb7d58239fa064fb06f4cc64495429590a75d9dfea0891e084dbaa4a9"
+  },
+  {
+    "id": "be-fierce-com-a5aa54af935090fe",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "infra/site.tf",
+    "language": "tf",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "5683b5bcea31de57809d401f8cb785bc3b098dd0465e97f31ff8bc6457961a30"
+  },
+  {
+    "id": "be-fierce-com-1a61d3f7142e2dba",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "infra/www-redirect.js",
+    "language": "js",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "93bcb9dcafc143427c7ec2704223b4613677eec7876daba1512413a85626d9ab"
+  },
+  {
+    "id": "be-fierce-com-66563bd424ec32d6",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "scripts/deploy.py",
+    "language": "py",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "b7e20296063c6acef923c42aae45ff1b883f573679bf3d55259e5481295d9513"
+  },
+  {
+    "id": "be-fierce-com-0338cf375aacbe9f",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "site/Error.html",
+    "language": "html",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "464e4e93d52f69a7b02526b019b6ed0cdd5c38c98577108a66109e8a3e316925"
+  },
+  {
+    "id": "be-fierce-com-f7858acfc37b8a6b",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "site/Polly/index.html",
+    "language": "html",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "e18814ea9856c08b820409242c5ea3532e543bea026ba800d85b2b780a5c8bf2"
+  },
+  {
+    "id": "be-fierce-com-b252a4c8f31847fe",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "site/assets/carousel.js",
+    "language": "js",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "98294b7f0c75fea2ffcb7e613aa299f1f3f9b520e6d6e45b981a28d9f903604f"
+  },
+  {
+    "id": "be-fierce-com-24c855b02d7323c5",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "site/assets/index.html",
+    "language": "html",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "6e706dc34d2346e8a1f4e20c11ef0437dde20a4186b23d9d4c61a83ba03f5b10"
+  },
+  {
+    "id": "be-fierce-com-0a82e0f24d1564a2",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "site/assets/styles.css",
+    "language": "css",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "8e5fddca49b6648678fdadd6c97fc780f49d420d66408afd8297ad98a5653e8e"
+  },
+  {
+    "id": "be-fierce-com-c1231ece52268ad2",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "site/assets/zoom.js",
+    "language": "js",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "1fe91bb8ff733f55a5cdaa494568df54e9a8240db837903913830bc45fac26d6"
+  },
+  {
+    "id": "be-fierce-com-70b83297715bd484",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "site/image/index.html",
+    "language": "html",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "2840ef4fcdd9f5daee2d366f390f19c07ee854e10b0444ccfd5c9de64a082ca8"
+  },
+  {
+    "id": "be-fierce-com-aef9cf1e2772f383",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "site/index.html",
+    "language": "html",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "be4e47dfba4e6793ca30a0cd5ff5d016b14b7ebba13902b7848d743f4a6c6880"
+  },
+  {
+    "id": "be-fierce-com-b0e2950ce7d50dc9",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "site/nfl/app.js",
+    "language": "js",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "7bcc6f3f8fb046a0654c324045b1b3ca52effb27e8ee379f38d1c7939b864be7"
+  },
+  {
+    "id": "be-fierce-com-3d2e2303338c87e0",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "site/nfl/index.html",
+    "language": "html",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "6656f9b60b230caddb26d2a7d741bcbd659a1701dbeecb8844677597872d6e74"
+  },
+  {
+    "id": "be-fierce-com-a4340e8bc6672bcc",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "site/nfl/menu.js",
+    "language": "js",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "392e61e5d60b1470b5996571ea7212b0bbd8042fb2eddc6954462586902dae25"
+  },
+  {
+    "id": "be-fierce-com-c49b6c12bdd03762",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "site/nfl/method.html",
+    "language": "html",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "23d81f2a23a22da73800df27b06a41fdb25c3f8fd290082c67f40bfcf6d5336e"
+  },
+  {
+    "id": "be-fierce-com-976d666849bc8ec6",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "site/nfl/method.js",
+    "language": "js",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "d9874a96b17fc55596f52f0630aa8e4efc325eb7e9965ab3853cd07b12f09d83"
+  },
+  {
+    "id": "be-fierce-com-1a5810501c0e50fa",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "site/nfl/style.css",
+    "language": "css",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "cda3b3c52e184ea99aada3ece95753665bc3073d93c40ae2d36aca9a0eaab0eb"
+  },
+  {
+    "id": "be-fierce-com-276b64dda016a639",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "site/polly-redirect.html",
+    "language": "html",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "b5ef0888636a17f70039c47ae3dfdc895dcacbb7a280b1b1b463a45bd4f0da13"
+  },
+  {
+    "id": "be-fierce-com-63facc922a488ed7",
+    "project": "Be-Fierce.com and NFL Predictor",
+    "repository": "be-fierce.com",
+    "path": "site/zoom.js",
+    "language": "js",
+    "revision": "dad8dbf9ee1d19ed6bb9f5946f9f28e50c5ce698",
+    "sha256": "8f68a55bbf33ad263dcf64d9c622c78ea66911307c7addf29f510a7f520e4f16"
+  },
+  {
+    "id": "keytouch-me-3ea54af4839eb754",
+    "project": "Keytouch Cards",
+    "repository": "keytouch.me",
+    "path": ".github/workflows/checks.yml",
+    "language": "yml",
+    "revision": "463f79e16821ae7ea5c953321a2583ebc5a2173c",
+    "sha256": "de04de3eb5f2c5c126b2ec8f92ee6baa1c2c13c2e5410139492d1d2e668c2e5b"
+  },
+  {
+    "id": "keytouch-me-28802fbf11c83a2e",
+    "project": "Keytouch Cards",
+    "repository": "keytouch.me",
+    "path": ".github/workflows/deploy.yml",
+    "language": "yml",
+    "revision": "463f79e16821ae7ea5c953321a2583ebc5a2173c",
+    "sha256": "af6f5c146507e41e0e89ab261d27498c13e7b0bec795864ecc5fbf6610fa0317"
+  },
+  {
+    "id": "keytouch-me-b335630551682c19",
+    "project": "Keytouch Cards",
+    "repository": "keytouch.me",
+    "path": "README.md",
+    "language": "md",
+    "revision": "463f79e16821ae7ea5c953321a2583ebc5a2173c",
+    "sha256": "1405196744ee7b6d4c91353d9c50795b31b3afc0010cebf34c45e9757adcf565"
+  },
+  {
+    "id": "keytouch-me-f6faa6d68b3d6d6f",
+    "project": "Keytouch Cards",
+    "repository": "keytouch.me",
+    "path": "backend/prod/handler.py",
+    "language": "py",
+    "revision": "463f79e16821ae7ea5c953321a2583ebc5a2173c",
+    "sha256": "ea4d2904b9419cf043d5df86b5d6665199d7c9b2708784354439e86df6eab684"
+  },
+  {
+    "id": "keytouch-me-65454bb3e8636cc8",
+    "project": "Keytouch Cards",
+    "repository": "keytouch.me",
+    "path": "backend/staging/handler.py",
+    "language": "py",
+    "revision": "463f79e16821ae7ea5c953321a2583ebc5a2173c",
+    "sha256": "67d0548a4e5714d4cd699490fefefbbb44596f23797c16060a5a17952ab2b3ca"
+  },
+  {
+    "id": "keytouch-me-38eee2c252bdaf38",
+    "project": "Keytouch Cards",
+    "repository": "keytouch.me",
+    "path": "deploy.json",
+    "language": "json",
+    "revision": "463f79e16821ae7ea5c953321a2583ebc5a2173c",
+    "sha256": "1ed9eecf06cebd37c124449725854538fc668996165b03889b2deae5807e7889"
+  },
+  {
+    "id": "keytouch-me-c4edee4039d22cfe",
+    "project": "Keytouch Cards",
+    "repository": "keytouch.me",
+    "path": "infra/main.tf",
+    "language": "tf",
+    "revision": "463f79e16821ae7ea5c953321a2583ebc5a2173c",
+    "sha256": "23389a2ed281f236d9155e8ec03e89c647f908efb61eaf6dc8a545d2eed5e20d"
+  },
+  {
+    "id": "keytouch-me-66563bd424ec32d6",
+    "project": "Keytouch Cards",
+    "repository": "keytouch.me",
+    "path": "scripts/deploy.py",
+    "language": "py",
+    "revision": "463f79e16821ae7ea5c953321a2583ebc5a2173c",
+    "sha256": "b7e20296063c6acef923c42aae45ff1b883f573679bf3d55259e5481295d9513"
+  },
+  {
+    "id": "keytouch-me-8cbce8d617d964dd",
+    "project": "Keytouch Cards",
+    "repository": "keytouch.me",
+    "path": "site/404.html",
+    "language": "html",
+    "revision": "463f79e16821ae7ea5c953321a2583ebc5a2173c",
+    "sha256": "ff91e3c5f592320b6dc0cd714dea2370159eabbe565f929942ccfebcd7f52b44"
+  },
+  {
+    "id": "keytouch-me-8762f10bafbcfdd9",
+    "project": "Keytouch Cards",
+    "repository": "keytouch.me",
+    "path": "site/ai/index.html",
+    "language": "html",
+    "revision": "463f79e16821ae7ea5c953321a2583ebc5a2173c",
+    "sha256": "b9769b0f6fcb77095750a65054fdaa1e30d88c8868d1aaac449fd8fb7c967b31"
+  },
+  {
+    "id": "keytouch-me-0d39293e49d70db9",
+    "project": "Keytouch Cards",
+    "repository": "keytouch.me",
+    "path": "site/app.js",
+    "language": "js",
+    "revision": "463f79e16821ae7ea5c953321a2583ebc5a2173c",
+    "sha256": "5525c2debb5235aee97222b7330faf4f2c300743818799053d757f071dae1ddc"
+  },
+  {
+    "id": "keytouch-me-c7f8c5fe9328539d",
+    "project": "Keytouch Cards",
+    "repository": "keytouch.me",
+    "path": "site/cards/app.js",
+    "language": "js",
+    "revision": "463f79e16821ae7ea5c953321a2583ebc5a2173c",
+    "sha256": "c00651dc056136bcdf65596c4ef72904400bab9f7bede33fd87e4d507d080737"
+  },
+  {
+    "id": "keytouch-me-9b319e9f2fda5f06",
+    "project": "Keytouch Cards",
+    "repository": "keytouch.me",
+    "path": "site/cards/config.js",
+    "language": "js",
+    "revision": "463f79e16821ae7ea5c953321a2583ebc5a2173c",
+    "sha256": "b7188b7f180679bdae985aa3750113603d5b319334a2a0a9e47368746fa4b45c"
+  },
+  {
+    "id": "keytouch-me-0f12e15a9500d206",
+    "project": "Keytouch Cards",
+    "repository": "keytouch.me",
+    "path": "site/cards/index.html",
+    "language": "html",
+    "revision": "463f79e16821ae7ea5c953321a2583ebc5a2173c",
+    "sha256": "142deb8242a38a1bcd549181305e89b2cab9aa14eea083cb53fd2f97d90eaa75"
+  },
+  {
+    "id": "keytouch-me-1c998790b411bcb0",
+    "project": "Keytouch Cards",
+    "repository": "keytouch.me",
+    "path": "site/cards/style.css",
+    "language": "css",
+    "revision": "463f79e16821ae7ea5c953321a2583ebc5a2173c",
+    "sha256": "6b209e4a4777019fa136662f7d5f016872138772700fde8ca64625a75b3103e0"
+  },
+  {
+    "id": "keytouch-me-b319bfaca80d1cfe",
+    "project": "Keytouch Cards",
+    "repository": "keytouch.me",
+    "path": "site/catalog.json",
+    "language": "json",
+    "revision": "463f79e16821ae7ea5c953321a2583ebc5a2173c",
+    "sha256": "81a151250434228112ea2a431744d0b3d4315f5fbc052d5f993cea145ed54f8d"
+  },
+  {
+    "id": "keytouch-me-c2cd55312c367f9b",
+    "project": "Keytouch Cards",
+    "repository": "keytouch.me",
+    "path": "site/config.js",
+    "language": "js",
+    "revision": "463f79e16821ae7ea5c953321a2583ebc5a2173c",
+    "sha256": "cb6b6217a15aca983172fd5d9d0f903b0ca7b4d0466fab83060a1dcb49728447"
+  },
+  {
+    "id": "keytouch-me-aef9cf1e2772f383",
+    "project": "Keytouch Cards",
+    "repository": "keytouch.me",
+    "path": "site/index.html",
+    "language": "html",
+    "revision": "463f79e16821ae7ea5c953321a2583ebc5a2173c",
+    "sha256": "ded90f7e6af148e776016356ec287d2b45a8f4877a16bb744b109d42e1118cc4"
+  },
+  {
+    "id": "keytouch-me-f673e0f470e74472",
+    "project": "Keytouch Cards",
+    "repository": "keytouch.me",
+    "path": "site/style.css",
+    "language": "css",
+    "revision": "463f79e16821ae7ea5c953321a2583ebc5a2173c",
+    "sha256": "f16b60c856b2f260db7097fc75201f42ede001b68027954db2a605e444c1fb55"
+  },
+  {
+    "id": "windows-server-2022-lab-3ea54af4839eb754",
+    "project": "Windows Server 2022 PHP lab",
+    "repository": "windows-server-2022-lab",
+    "path": ".github/workflows/checks.yml",
+    "language": "yml",
+    "revision": "e36a76113bb888f1fd17a6f8caac3b4e9c4a9e0a",
+    "sha256": "7bf58a8de3888da338e0c5edc3a76cd89e5e4b800d69582e4e25e2caa5e76b75"
+  },
+  {
+    "id": "windows-server-2022-lab-e4a36510000d60f9",
+    "project": "Windows Server 2022 PHP lab",
+    "repository": "windows-server-2022-lab",
+    "path": "data/main.tf",
+    "language": "tf",
+    "revision": "e36a76113bb888f1fd17a6f8caac3b4e9c4a9e0a",
+    "sha256": "46003caa986b14560de92a93387de26a205f417204ec15791f484251d7dc24c6"
+  },
+  {
+    "id": "windows-server-2022-lab-2bb47ab35b4fcfac",
+    "project": "Windows Server 2022 PHP lab",
+    "repository": "windows-server-2022-lab",
+    "path": "iam.tf",
+    "language": "tf",
+    "revision": "e36a76113bb888f1fd17a6f8caac3b4e9c4a9e0a",
+    "sha256": "894abb4cc7810d3204892e6a7a0216cdaeda2266e2873fdc6d35cb74844910ef"
+  },
+  {
+    "id": "windows-server-2022-lab-dc46acf24afd63ef",
+    "project": "Windows Server 2022 PHP lab",
+    "repository": "windows-server-2022-lab",
+    "path": "main.tf",
+    "language": "tf",
+    "revision": "e36a76113bb888f1fd17a6f8caac3b4e9c4a9e0a",
+    "sha256": "cdb794d226cf39246749cbdfdb51b90b2d6fccb8942c22c793867e368a213abb"
+  },
+  {
+    "id": "windows-server-2022-lab-9e50b8c6ad01d600",
+    "project": "Windows Server 2022 PHP lab",
+    "repository": "windows-server-2022-lab",
+    "path": "network.tf",
+    "language": "tf",
+    "revision": "e36a76113bb888f1fd17a6f8caac3b4e9c4a9e0a",
+    "sha256": "49ed742558ebea155e159db7079105d8d876f8946f84dee151c544acc788484c"
+  },
+  {
+    "id": "windows-server-2022-lab-de6c47c2496bd028",
+    "project": "Windows Server 2022 PHP lab",
+    "repository": "windows-server-2022-lab",
+    "path": "outputs.tf",
+    "language": "tf",
+    "revision": "e36a76113bb888f1fd17a6f8caac3b4e9c4a9e0a",
+    "sha256": "153c1f1f7d8dc1ad830622e578d57bac4c392bf111c1260adb5b2f066f165406"
+  },
+  {
+    "id": "windows-server-2022-lab-cbd2ac2bde47d085",
+    "project": "Windows Server 2022 PHP lab",
+    "repository": "windows-server-2022-lab",
+    "path": "site/app/lib.php",
+    "language": "php",
+    "revision": "e36a76113bb888f1fd17a6f8caac3b4e9c4a9e0a",
+    "sha256": "1ed1d065939ee29ddb40f30a4638aa718849c59c4e4056dbf1a573cb141a9f8b"
+  },
+  {
+    "id": "windows-server-2022-lab-c82ecd063f51c123",
+    "project": "Windows Server 2022 PHP lab",
+    "repository": "windows-server-2022-lab",
+    "path": "site/public/index.php",
+    "language": "php",
+    "revision": "e36a76113bb888f1fd17a6f8caac3b4e9c4a9e0a",
+    "sha256": "fa017b803ff7c7466395fdfcaebd1f58be972d8d1c4ef494f1b81d98df924783"
+  },
+  {
+    "id": "windows-server-2022-lab-7c9035dd08ba2de0",
+    "project": "Windows Server 2022 PHP lab",
+    "repository": "windows-server-2022-lab",
+    "path": "site/public/style.css",
+    "language": "css",
+    "revision": "e36a76113bb888f1fd17a6f8caac3b4e9c4a9e0a",
+    "sha256": "fd812d19e90b76e4d2bf1f79f2c378d6eeca3a381fded7dd6660075f77713393"
+  },
+  {
+    "id": "windows-server-2022-lab-05b5a57c136b6ff5",
+    "project": "Windows Server 2022 PHP lab",
+    "repository": "windows-server-2022-lab",
+    "path": "variables.tf",
+    "language": "tf",
+    "revision": "e36a76113bb888f1fd17a6f8caac3b4e9c4a9e0a",
+    "sha256": "14c8eb1c28949c4a7498beb58fb849a47ec1f43636ac4911bc0d97dd68dbdb6b"
+  },
+  {
+    "id": "windows-server-2022-lab-dfd5848fa77a04d0",
+    "project": "Windows Server 2022 PHP lab",
+    "repository": "windows-server-2022-lab",
+    "path": "versions.tf",
+    "language": "tf",
+    "revision": "e36a76113bb888f1fd17a6f8caac3b4e9c4a9e0a",
+    "sha256": "a7a88efcf64258ad5f9a8f49cf91812543beadc0a4b019f0927d8f1f51657fcd"
+  },
+  {
+    "id": "windows-server-2022-lab-673f54947761de12",
+    "project": "Windows Server 2022 PHP lab",
+    "repository": "windows-server-2022-lab",
+    "path": "web.tf",
+    "language": "tf",
+    "revision": "e36a76113bb888f1fd17a6f8caac3b4e9c4a9e0a",
+    "sha256": "1c0aed4c1c027a6909c2296f451b647e5e78e48b1975096a4b29f0bdc8dda8fb"
+  }
+]

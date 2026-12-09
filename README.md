@@ -7,6 +7,7 @@ site through CloudFront and S3, and runs the predictor on Lambda.
 |---|---|
 | `site/` | Website files |
 | `backend/nfl-predictor/` | Source for the `nfl-predictor-refresh` Lambda |
+| `backend/professor-portal/` | PHP academic review portal Lambda and pinned source index |
 | `deploy.json` | Maps files to S3 keys, content types, and cache settings |
 | `infra/` | Deployment role and the archive bucket for both sites |
 
@@ -83,9 +84,26 @@ They do not include secret values. The archive is a snapshot and does not update
 ## Make a change
 
 1. Edit files in `site/` or `backend/`. Add each new site file to `deploy.json`.
-2. Run `python3 scripts/deploy.py check` and `python3 -m unittest discover -s tests`.
+2. Run `python3 scripts/deploy.py check`, `python3 -m unittest discover -s tests`,
+   and `node --check backend/professor-portal/public/assets/portal.js`.
 3. Open a pull request. Its checks have no AWS access.
 4. Merge to `main`. GitHub runs the checks again, deploys what changed, and tests the live site.
+
+The professor review portal is a separate PHP Lambda behind `review.be-fierce.com`;
+it is not uploaded to the public S3 website. `scripts/deploy.py package` creates
+the ignored Lambda ZIP used by the existing release workflow and Terraform.
+Its source browser reads only the pinned, allowlisted public files in
+`backend/professor-portal/data/source-index.json`. Regenerate that index only
+after reviewing the source paths and revisions:
+
+```sh
+python3 scripts/build_academic_source_index.py --help
+python3 scripts/audit_academic_source_index.py
+```
+
+The portal's Cognito pool, API Gateway domain, Lambda, and DNS require the
+separately reviewed `infra/academic-review.tf` plan to be applied first. The
+feature branch does not deploy infrastructure or create professor accounts.
 
 **Every push to `main` deploys to the live site.** GitHub does not enforce pull requests on this
 repository.
@@ -99,6 +117,7 @@ The deployment:
 - updates only content that differs, and uploads HTML last.
 - never deletes files. Removing an entry from `deploy.json` leaves the live file in place.
 - publishes the current Lambda code as a version before replacing it.
+- packages and deploys the PHP review portal only to its dedicated Lambda.
 - fails if AWS does not match the repository afterward, or if a live test fails. It does not roll
   back on its own.
 
@@ -129,6 +148,13 @@ is not managed by Terraform. To finish setting up `www` and missing pages, updat
 - Use the certificate from the `certificate_arn` output.
 - Attach the function from the `www_redirect_arn` output to viewer requests.
 - For 403 and 404 errors, return `/Error.html` with status 404.
+
+`academic-review.tf` proposes a separate regional API Gateway origin with
+Cognito TOTP MFA and a PHP-FPM Lambda. It uses the existing Terraform backend
+and does not change the live CloudFront distribution or the customer Cognito
+pool. Confirm the Cognito hosted-login prefix is unused, build the ignored
+portal package, and review the exact saved Terraform plan before any apply.
+The deployment role policy will gain only the new Lambda function ARN.
 
 Do not rename the repository, `main`, or `deploy.yml`, or add an environment to the deploy job, without
 updating the role's trust rule first.

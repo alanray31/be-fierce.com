@@ -55,6 +55,16 @@ class Deploy(unittest.TestCase):
         self.assertEqual(deploy.build_zip(files), deploy.build_zip(dict(reversed(files.items()))))
         self.assertEqual(deploy.zip_files(deploy.build_zip(files)), files)
 
+    def test_php_package_preserves_relative_paths(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "public/assets").mkdir(parents=True)
+            (root / "public/index.php").write_text("<?php")
+            (root / "public/assets/app.js").write_text("ok")
+            files = deploy.sources(root, "php")
+        self.assertEqual(set(files), {"public/index.php", "public/assets/app.js"})
+        self.assertEqual(deploy.zip_files(deploy.build_zip(files)), files)
+
     def test_no_changes_means_no_writes(self):
         with mock.patch.object(deploy, "plan", return_value=([], [])), \
                 mock.patch.object(deploy, "aws") as aws:

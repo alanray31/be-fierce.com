@@ -162,6 +162,11 @@
     {
       "name": "nfl-predictor-refresh",
       "source": "backend/nfl-predictor"
+    },
+    {
+      "name": "be-fierce-academic-review",
+      "source": "backend/professor-portal",
+      "language": "php"
     }
   ],
   "smoke_tests": [
@@ -196,6 +201,10 @@
     {
       "url": "https://be-fierce.com/Error.html",
       "contains": "Page not found"
+    },
+    {
+      "url": "https://review.be-fierce.com/",
+      "contains": "Academic Technology Project Review"
     }
   ]
 }
