@@ -1,0 +1,140 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #172033;
+  background: #f3f6fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  width: min(100% - 2rem, 72rem);
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+}
+
+.site-header,
+.panel {
+  background: #fff;
+  border: 1px solid #dce3ee;
+  border-radius: 0.75rem;
+  padding: clamp(1.25rem, 4vw, 2rem);
+}
+
+.site-header {
+  border-top: 0.4rem solid #153f72;
+}
+
+.eyebrow {
+  color: #355a83;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin-block: 0.4rem;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+}
+
+button,
+select {
+  border: 1px solid #244e78;
+  border-radius: 0.4rem;
+  background: #153f72;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  padding: 0.65rem 0.9rem;
+}
+
+button:hover {
+  background: #0e2d53;
+}
+
+button:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 3px solid #e3a72f;
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.2rem 0;
+}
+
+.tabs button {
+  background: #fff;
+  color: #153f72;
+}
+
+.tabs button[aria-current="page"] {
+  background: #153f72;
+  color: #fff;
+}
+
+.project-list,
+.file-list {
+  display: grid;
+  gap: 0.8rem;
+  padding: 0;
+  list-style: none;
+}
+
+.project-list li,
+.file-list li {
+  border: 1px solid #dce3ee;
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+
+.file-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-block: 1rem;
+}
+
+select {
+  background: #fff;
+  color: #172033;
+  min-width: min(100%, 28rem);
+}
+
+pre {
+  overflow: auto;
+  max-height: 65vh;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  background: #111827;
+  color: #f9fafb;
+  tab-size: 4;
+  white-space: pre;
+}
+
+.status {
+  font-weight: 700;
+}
+
+.status[data-ok="false"] {
+  color: #9c2525;
+}
+
+footer {
+  color: #46556c;
+  font-size: 0.9rem;
+  margin-top: 1.2rem;
+}

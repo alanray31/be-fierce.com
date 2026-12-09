@@ -18,10 +18,20 @@ jobs:
           persist-credentials: false
       - name: Install verified tools
         run: scripts/install-ci-tools.sh
+      - name: Install PHP CLI
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y php-cli
       - name: Check the manifest and sources
         run: python3 scripts/deploy.py check
       - name: Run tests
         run: python3 -m unittest discover -s tests -v
+      - name: Check portal JavaScript syntax
+        run: node --check backend/professor-portal/public/assets/portal.js
+      - name: Package the PHP portal
+        run: python3 scripts/deploy.py package
+      - name: Audit pinned academic source files
+        run: python3 scripts/audit_academic_source_index.py
       - name: Lint workflows and scripts
         run: |
           actionlint
