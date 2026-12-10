@@ -14,6 +14,10 @@ locals {
   mail_rule_set = "Alertparse"
   mail_rule     = "fiercefam-forward"
   mail_rule_arn = "arn:aws:ses:us-east-1:${local.account}:receipt-rule-set/${local.mail_rule_set}:receipt-rule/${local.mail_rule}"
+  mail_source   = "${path.module}/../backend/mail-forwarder"
+
+  # Changes when any source file changes, so the package is read only when applying.
+  mail_source_hash = sha256(join("", [for f in sort(fileset(local.mail_source, "*.py")) : filesha256("${local.mail_source}/${f}")]))
 
   # Receiving address => forwarding targets. Addresses are matched in lower case.
   mail_routes = {
@@ -198,7 +202,7 @@ resource "aws_lambda_function" "mail_forwarder" {
   architectures    = ["arm64"]
   handler          = "forwarder.handler"
   filename         = "${path.module}/build/mail-forwarder.zip"
-  source_code_hash = filebase64sha256("${path.module}/build/mail-forwarder.zip")
+  source_code_hash = local.mail_source_hash
   timeout          = 30
   memory_size      = 256
 
