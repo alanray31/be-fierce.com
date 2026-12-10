@@ -30,9 +30,19 @@
       "content_type": "image/jpeg"
     },
     {
+      "key": "assets/alan-hero.webp",
+      "file": "assets/alan-hero.webp",
+      "content_type": "image/webp"
+    },
+    {
       "key": "assets/alan-holiday.jpg",
       "file": "assets/alan-holiday.jpg",
       "content_type": "image/jpeg"
+    },
+    {
+      "key": "assets/alan-holiday.webp",
+      "file": "assets/alan-holiday.webp",
+      "content_type": "image/webp"
     },
     {
       "key": "assets/alan-profile.jpeg",
@@ -55,9 +65,19 @@
       "content_type": "image/jpeg"
     },
     {
+      "key": "assets/family-kauai.webp",
+      "file": "assets/family-kauai.webp",
+      "content_type": "image/webp"
+    },
+    {
       "key": "assets/fierce-sports-bg.jpg",
       "file": "assets/fierce-sports-bg.jpg",
       "content_type": "image/jpeg"
+    },
+    {
+      "key": "assets/fierce-sports-bg.webp",
+      "file": "assets/fierce-sports-bg.webp",
+      "content_type": "image/webp"
     },
     {
       "key": "assets/index.html",
@@ -78,6 +98,11 @@
       "key": "assets/road-trip.jpg",
       "file": "assets/road-trip.jpg",
       "content_type": "image/jpeg"
+    },
+    {
+      "key": "assets/road-trip.webp",
+      "file": "assets/road-trip.webp",
+      "content_type": "image/webp"
     },
     {
       "key": "assets/styles.css",
