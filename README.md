@@ -142,6 +142,9 @@ python3 scripts/package_mail_forwarder.py
 terraform -chdir=infra plan -out=site.tfplan
 ```
 
+The first plan after these were created imports them (`infra/imports.tf`); it also replaces the
+function code with the package built from this repository. Remove `imports.tf` after that apply.
+
 The MX record also turns on the older `Alertdump` rule in the `Alertparse` rule set, which stores mail for
 every other address in `alertparsebe-fierce`. The FierceFam rule runs first and stops there.
 
