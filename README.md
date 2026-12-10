@@ -130,5 +130,24 @@ is not managed by Terraform. To finish setting up `www` and missing pages, updat
 - Attach the function from the `www_redirect_arn` output to viewer requests.
 - For 403 and 404 errors, return `/Error.html` with status 404.
 
+### Email and alerts.be-fierce.com
+
+`mail.tf` receives mail for `fiercefam@be-fierce.com` with SES and forwards it to the family Gmail. SES stores
+each message in `be-fierce-mail-856551316572-us-east-1` for 30 days, and `be-fierce-mail-forwarder` resends
+it from the FierceFam address with the original sender in Reply-To. Spam and viruses are dropped. To add an
+address, add it to `mail_routes`. Build the function package before planning:
+
+```sh
+python3 scripts/package_mail_forwarder.py
+terraform -chdir=infra plan -out=site.tfplan
+```
+
+The MX record also turns on the older `Alertdump` rule in the `Alertparse` rule set, which stores mail for
+every other address in `alertparsebe-fierce`. The FierceFam rule runs first and stops there.
+
+`alerts.tf` creates the certificate and DNS records for `alerts.be-fierce.com`, which points to the Windows
+Server lab's CloudFront site. After applying it, set `site_domain_name` and `site_certificate_arn` (from the
+`alerts_certificate_arn` output) in the lab and apply the lab.
+
 Do not rename the repository, `main`, or `deploy.yml`, or add an environment to the deploy job, without
 updating the role's trust rule first.
