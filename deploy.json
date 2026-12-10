@@ -25,6 +25,42 @@
       "content_type": "text/html"
     },
     {
+      "key": "about",
+      "file": "about/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=60"
+    },
+    {
+      "key": "about/",
+      "file": "about/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=60"
+    },
+    {
+      "key": "about/index.html",
+      "file": "about/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=60"
+    },
+    {
+      "key": "accessibility",
+      "file": "accessibility/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=60"
+    },
+    {
+      "key": "accessibility/",
+      "file": "accessibility/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=60"
+    },
+    {
+      "key": "accessibility/index.html",
+      "file": "accessibility/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=60"
+    },
+    {
       "key": "assets/alan-hero.jpeg",
       "file": "assets/alan-hero.jpeg",
       "content_type": "image/jpeg"
@@ -70,6 +106,30 @@
       "content_type": "application/javascript"
     },
     {
+      "key": "brand/emblem.svg",
+      "file": "brand/emblem.svg",
+      "content_type": "image/svg+xml",
+      "cache_control": "public, max-age=3600"
+    },
+    {
+      "key": "fierce-polly",
+      "file": "fierce-polly/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=60"
+    },
+    {
+      "key": "fierce-polly/",
+      "file": "fierce-polly/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=60"
+    },
+    {
+      "key": "fierce-polly/index.html",
+      "file": "fierce-polly/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=60"
+    },
+    {
       "key": "image/",
       "file": "image/index.html",
       "content_type": "text/html; charset=utf-8",
@@ -81,10 +141,22 @@
       "content_type": "text/html"
     },
     {
+      "key": "img/og-home.png",
+      "file": "img/og-home.png",
+      "content_type": "image/png",
+      "cache_control": "public, max-age=3600"
+    },
+    {
+      "key": "img/og-polly.png",
+      "file": "img/og-polly.png",
+      "content_type": "image/png",
+      "cache_control": "public, max-age=3600"
+    },
+    {
       "key": "index.html",
       "file": "index.html",
       "content_type": "text/html; charset=utf-8",
-      "cache_control": "public,max-age=60"
+      "cache_control": "public, max-age=60"
     },
     {
       "key": "nfl",
@@ -153,6 +225,156 @@
       "cache_control": "public, max-age=60"
     },
     {
+      "key": "privacy",
+      "file": "privacy/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=60"
+    },
+    {
+      "key": "privacy/",
+      "file": "privacy/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=60"
+    },
+    {
+      "key": "privacy/index.html",
+      "file": "privacy/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=60"
+    },
+    {
+      "key": "robots.txt",
+      "file": "robots.txt",
+      "content_type": "text/plain; charset=utf-8",
+      "cache_control": "public, max-age=3600"
+    },
+    {
+      "key": "sitemap.xml",
+      "file": "sitemap.xml",
+      "content_type": "application/xml",
+      "cache_control": "public, max-age=3600"
+    },
+    {
+      "key": "static/about-CAFMB90T.css",
+      "file": "static/about-CAFMB90T.css",
+      "content_type": "text/css; charset=utf-8",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "static/bebas-neue-latin-400-normal-9mHNbWWO.woff2",
+      "file": "static/bebas-neue-latin-400-normal-9mHNbWWO.woff2",
+      "content_type": "font/woff2",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "static/bebas-neue-latin-400-normal-Bi-ndsyu.woff",
+      "file": "static/bebas-neue-latin-400-normal-Bi-ndsyu.woff",
+      "content_type": "font/woff",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "static/game-FnZrRSpp.js",
+      "file": "static/game-FnZrRSpp.js",
+      "content_type": "application/javascript; charset=utf-8",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "static/home-BPZsSoa0.js",
+      "file": "static/home-BPZsSoa0.js",
+      "content_type": "application/javascript; charset=utf-8",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "static/home-DXQQoXwh.css",
+      "file": "static/home-DXQQoXwh.css",
+      "content_type": "text/css; charset=utf-8",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "static/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2",
+      "file": "static/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2",
+      "content_type": "font/woff2",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "static/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+      "file": "static/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+      "content_type": "font/woff2",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "static/inter-greek-ext-wght-normal-DlzME5K_.woff2",
+      "file": "static/inter-greek-ext-wght-normal-DlzME5K_.woff2",
+      "content_type": "font/woff2",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "static/inter-greek-wght-normal-CkhJZR-_.woff2",
+      "file": "static/inter-greek-wght-normal-CkhJZR-_.woff2",
+      "content_type": "font/woff2",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "static/inter-latin-ext-wght-normal-DO1Apj_S.woff2",
+      "file": "static/inter-latin-ext-wght-normal-DO1Apj_S.woff2",
+      "content_type": "font/woff2",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "static/inter-latin-wght-normal-Dx4kXJAl.woff2",
+      "file": "static/inter-latin-wght-normal-Dx4kXJAl.woff2",
+      "content_type": "font/woff2",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "static/inter-vietnamese-wght-normal-CBcvBZtf.woff2",
+      "file": "static/inter-vietnamese-wght-normal-CBcvBZtf.woff2",
+      "content_type": "font/woff2",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "static/page-CDHc0Csr.js",
+      "file": "static/page-CDHc0Csr.js",
+      "content_type": "application/javascript; charset=utf-8",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "static/polly-UwFIHLqQ.js",
+      "file": "static/polly-UwFIHLqQ.js",
+      "content_type": "application/javascript; charset=utf-8",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "static/polly-oREIqXe9.css",
+      "file": "static/polly-oREIqXe9.css",
+      "content_type": "text/css; charset=utf-8",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "static/site-DT_nneMS.js",
+      "file": "static/site-DT_nneMS.js",
+      "content_type": "application/javascript; charset=utf-8",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "static/site-DvCAbFtb.css",
+      "file": "static/site-DvCAbFtb.css",
+      "content_type": "text/css; charset=utf-8",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "static/storage-BNObiO_J.js",
+      "file": "static/storage-BNObiO_J.js",
+      "content_type": "application/javascript; charset=utf-8",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "static/three-VFQAqmVX.js",
+      "file": "static/three-VFQAqmVX.js",
+      "content_type": "application/javascript; charset=utf-8",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
       "key": "zoom.js",
       "file": "zoom.js",
       "content_type": "application/javascript"
@@ -196,6 +418,18 @@
     {
       "url": "https://be-fierce.com/Error.html",
       "contains": "Page not found"
+    },
+    {
+      "url": "https://be-fierce.com/fierce-polly/",
+      "contains": "data-canvas"
+    },
+    {
+      "url": "https://be-fierce.com/about/",
+      "contains": "befiercesports@gmail.com"
+    },
+    {
+      "url": "https://be-fierce.com/privacy/",
+      "contains": "local storage"
     }
   ]
 }

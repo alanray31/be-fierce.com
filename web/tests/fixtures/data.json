@@ -1,0 +1,75 @@
+{
+ "schema_version": 2,
+ "generated_at": "2026-12-10T01:53:34Z",
+ "model_version": "elo-1.6",
+ "season": 2026,
+ "current_week": 14,
+ "upcoming": [
+  {
+   "game_id": "2026_14_MIN_NE",
+   "kickoff": "2026-12-10T22:33:34Z",
+   "home_team": "NE",
+   "away_team": "MIN",
+   "home_name": "New England Patriots",
+   "away_name": "Minnesota Vikings",
+   "reasons": [
+    "Quarterbacks: favors MIN by 70 Elo."
+   ],
+   "prediction": {
+    "predicted_winner": "MIN",
+    "home_win_probability": 0.4032,
+    "confidence": "Toss-up"
+   },
+   "current": {
+    "predicted_winner": "MIN",
+    "home_win_probability": 0.4032,
+    "confidence": "Toss-up"
+   },
+   "final": null
+  },
+  {
+   "game_id": "2026_14_PIT_BAL",
+   "kickoff": "2026-12-12T04:33:34Z",
+   "home_team": "BAL",
+   "away_team": "PIT",
+   "home_name": "Baltimore Ravens",
+   "away_name": "Pittsburgh Steelers",
+   "reasons": [
+    "Team strength: favors BAL by 60 Elo."
+   ],
+   "prediction": {
+    "predicted_winner": "BAL",
+    "home_win_probability": 0.66,
+    "confidence": "Solid"
+   },
+   "current": {
+    "predicted_winner": "BAL",
+    "home_win_probability": 0.66,
+    "confidence": "Solid"
+   },
+   "final": null
+  },
+  {
+   "game_id": "2026_14_DAL_PHI",
+   "kickoff": "2026-12-13T10:33:34Z",
+   "home_team": "PHI",
+   "away_team": "DAL",
+   "home_name": "Philadelphia Eagles",
+   "away_name": "Dallas Cowboys",
+   "reasons": [
+    "Home field: favors PHI by 48 Elo."
+   ],
+   "prediction": {
+    "predicted_winner": "PHI",
+    "home_win_probability": 0.58,
+    "confidence": "Lean"
+   },
+   "current": {
+    "predicted_winner": "PHI",
+    "home_win_probability": 0.58,
+    "confidence": "Lean"
+   },
+   "final": null
+  }
+ ]
+}

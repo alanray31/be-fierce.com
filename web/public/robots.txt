@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://be-fierce.com/sitemap.xml
