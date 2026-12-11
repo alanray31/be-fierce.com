@@ -2,6 +2,7 @@
 """Deploy the files and Lambda code listed in deploy.json.
 
   check   validate the manifest and sources (no AWS access)
+  package build the ignored PHP portal ZIP (no AWS access)
   plan    compare the sources with AWS
   apply   update what differs, then verify it
 
@@ -12,6 +13,8 @@ import hashlib
 import io
 import json
 import os
+import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -61,19 +64,81 @@ def check(cfg, root=ROOT):
         if path not in used:
             errors.append(f"file is not in the manifest: {path.relative_to(site)}")
     for fn in cfg["functions"]:
-        files = sources(root / fn["source"])
-        if "handler.py" not in files:
-            errors.append(f"{fn['name']}: handler.py is missing")
-        for name, data in files.items():
+        language = fn.get("language", "python")
+        try:
+            files = sources(root / fn["source"], language)
+        except DeployError as exc:
+            errors.append(f"{fn['name']}: {exc}")
+            continue
+        if language == "python":
+            if "handler.py" not in files:
+                errors.append(f"{fn['name']}: handler.py is missing")
+            for name, data in files.items():
+                try:
+                    compile(data, name, "exec")
+                except SyntaxError as exc:
+                    errors.append(f"{fn['name']}/{name}: {exc}")
+        elif language == "php":
+            if "public/index.php" not in files:
+                errors.append(f"{fn['name']}: public/index.php is missing")
+            index_path = root / fn["source"] / "data/source-index.json"
             try:
-                compile(data, name, "exec")
-            except SyntaxError as exc:
-                errors.append(f"{fn['name']}/{name}: {exc}")
+                index = json.loads(index_path.read_text())
+                seen = set()
+                for source in index:
+                    path = source["path"]
+                    if not isinstance(path, str):
+                        errors.append(f"{fn['name']}: source path is not a string")
+                        continue
+                    parts = Path(path).parts
+                    if (
+                        source["repository"] not in {
+                            "awsrepo", "be-fierce.com", "keytouch.me", "windows-server-2022-lab"
+                        }
+                        or not isinstance(source["project"], str)
+                        or not isinstance(source["language"], str)
+                        or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,79}", source["id"])
+                        or source["id"] in seen
+                        or not re.fullmatch(r"[0-9a-f]{40}", source["revision"])
+                        or not re.fullmatch(r"[0-9a-f]{64}", source["sha256"])
+                        or Path(path).suffix.lower() not in {
+                            ".css", ".html", ".js", ".json", ".md", ".php", ".py", ".tf", ".yaml", ".yml"
+                        }
+                        or not path
+                        or path.startswith("/")
+                        or "\\" in path
+                        or any(part in (".", "..") for part in parts)
+                        or Path(path).name in {
+                            "passwords.tf", "moderate.php", "terraform.tfstate",
+                            "terraform.tfstate.backup",
+                        }
+                        or Path(path).name.endswith((".tfvars", ".tfvars.json", ".tfplan", ".pem", ".key"))
+                    ):
+                        errors.append(f"{fn['name']}: unsafe source-index entry: {source.get('id', '<missing>')}")
+                    seen.add(source["id"])
+            except (OSError, json.JSONDecodeError, KeyError, TypeError, ValueError) as exc:
+                errors.append(f"{fn['name']}: invalid academic source index: {exc}")
+            if shutil.which("php") is None:
+                errors.append(f"{fn['name']}: PHP CLI is required for syntax validation")
+            else:
+                for path in sorted((root / fn["source"]).rglob("*.php")):
+                    result = subprocess.run(["php", "-l", str(path)], capture_output=True, text=True, check=False)
+                    if result.returncode:
+                        errors.append(f"{fn['name']}/{path.relative_to(root / fn['source'])}: {result.stdout}{result.stderr}")
+        else:
+            errors.append(f"{fn['name']}: unsupported function language: {language}")
     return errors
 
 
-def sources(folder):
-    return {p.name: p.read_bytes() for p in sorted(Path(folder).glob("*.py"))}
+def sources(folder, language="python"):
+    folder = Path(folder)
+    if language == "python":
+        paths = sorted(folder.glob("*.py"))
+        return {p.name: p.read_bytes() for p in paths}
+    if language == "php":
+        paths = sorted(p for p in folder.rglob("*") if p.is_file())
+        return {p.relative_to(folder).as_posix(): p.read_bytes() for p in paths}
+    raise DeployError(f"unsupported function language: {language}")
 
 
 def build_zip(files):
@@ -87,6 +152,18 @@ def build_zip(files):
             info.compress_type = zipfile.ZIP_DEFLATED
             archive.writestr(info, files[name])
     return buf.getvalue()
+
+
+def package_php_portal(root=ROOT):
+    cfg = load(root)
+    fn = next((f for f in cfg["functions"] if f.get("language") == "php"), None)
+    # Until the portal's infrastructure exists it is not listed in deploy.json (so deploys don't try to update
+    # a missing Lambda), but the package is still built for Terraform and checks.
+    source = fn["source"] if fn else "backend/professor-portal"
+    data = build_zip(sources(root / source, "php"))
+    package = root / "backend" / "professor-portal.zip"
+    package.write_bytes(data)
+    return package
 
 
 def zip_files(data):
@@ -112,7 +189,7 @@ def function_differs(fn, root=ROOT):
     live = aws("lambda", "get-function", "--function-name", fn["name"])
     # The URL is presigned. Never print it.
     with urllib.request.urlopen(live["Code"]["Location"], timeout=60) as resp:
-        return zip_files(resp.read()) != sources(root / fn["source"])
+        return zip_files(resp.read()) != sources(root / fn["source"], fn.get("language", "python"))
 
 
 def plan(cfg):
@@ -140,7 +217,7 @@ def put_object(cfg, obj):
 
 def update_function(fn):
     name = fn["name"]
-    data = build_zip(sources(ROOT / fn["source"]))
+    data = build_zip(sources(ROOT / fn["source"], fn.get("language", "python")))
     # Publish the current code first so there is a version to roll back to.
     previous = aws("lambda", "publish-version", "--function-name", name)
     print(f"{name}: the previous code is saved as version {previous['Version']}")
@@ -205,7 +282,7 @@ def apply(cfg):
 
 
 def main(argv):
-    if len(argv) != 2 or argv[1] not in ("check", "plan", "apply"):
+    if len(argv) != 2 or argv[1] not in ("check", "package", "plan", "apply"):
         print(__doc__, file=sys.stderr)
         return 2
     cfg = load()
@@ -215,6 +292,14 @@ def main(argv):
         return 1
     if argv[1] == "check":
         print(f"OK: {len(cfg['objects'])} objects, {len(cfg['functions'])} functions")
+        return 0
+    if argv[1] == "package":
+        try:
+            package = package_php_portal()
+        except DeployError as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
+            return 1
+        print(f"Created {package.relative_to(ROOT)}")
         return 0
     os.environ.update(AWS_PAGER="", AWS_REGION=cfg["region"])
     try:
