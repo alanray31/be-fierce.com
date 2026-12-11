@@ -1,6 +1,6 @@
 // Fierce Bowl offline support. Bump VERSION when app files change.
-const VERSION = 'fb-v2';
-const SHELL = ['/app/', '/app/app.css?v=2', '/app/app.js?v=2', '/app/game.js?v=2', '/app/manifest.webmanifest',
+const VERSION = 'fb-v3';
+const SHELL = ['/app/', '/app/app.css?v=2', '/app/app.js?v=2', '/app/game.js?v=2', '/app/manifest.webmanifest', '/assets/fierce-theme.css?v=1', '/assets/fierce-sports-bg.webp',
   '/app/icons/icon-192.png', '/app/icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
@@ -20,7 +20,7 @@ self.addEventListener('fetch', (e) => {
       .catch(() => caches.match(e.request)));
     return;
   }
-  if (!url.pathname.startsWith('/app/')) return;
+  if (!url.pathname.startsWith('/app/') && !url.pathname.startsWith('/assets/')) return;
   const key = e.request.mode === 'navigate' ? '/app/' : e.request;
   e.respondWith(caches.match(key).then((hit) => {
     const fresh = fetch(e.request).then((r) => { if (r.ok) { const copy = r.clone(); caches.open(VERSION).then((c) => c.put(key, copy)); } return r; });

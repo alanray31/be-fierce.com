@@ -130,6 +130,18 @@ is not managed by Terraform. To finish setting up `www` and missing pages, updat
 - Attach the function from the `www_redirect_arn` output to viewer requests.
 - For 403 and 404 errors, return `/Error.html` with status 404.
 
+### Applying infrastructure changes
+
+From the repository root in AWS CloudShell: `./scripts/terraform-apply.sh`. It checks the AWS identity, installs the
+pinned Terraform if needed (checksum verified), packages the Lambda functions, runs fmt, validate and plan, stops if
+anything would be deleted or replaced, and applies only after you type `APPLY`.
+
+### Site theme
+
+`site/assets/fierce-theme.css` gives every scrolling page the homepage's colors and the Fierce Sports logo fixed
+behind the content: add `class="fierce-bg"` to `<body>` (plus `nfl-theme` or `media-theme`, or `app-theme` on `<html>`
+for app pages) and load the file after the page's own stylesheet.
+
 ### Fierce Bowl app (be-fierce.com/app)
 
 An installable phone app (`site/app/`): the Fierce Bowl football game, this week's picks, and the subscription. It works

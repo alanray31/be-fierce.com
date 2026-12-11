@@ -21,7 +21,7 @@ struct GameView: UIViewRepresentable {
 
         let web = WKWebView(frame: .zero, configuration: config)
         web.isOpaque = false
-        web.backgroundColor = UIColor(red: 0.043, green: 0.059, blue: 0.102, alpha: 1)
+        web.backgroundColor = UIColor(red: 0.090, green: 0.071, blue: 0.090, alpha: 1)
         web.scrollView.bounces = false
         web.scrollView.contentInsetAdjustmentBehavior = .never
         web.allowsLinkPreview = false
@@ -109,6 +109,10 @@ final class BundleSchemeHandler: NSObject, WKURLSchemeHandler {
             }.resume()
             return
         }
+        if url.path.hasPrefix("/assets/"), let file = Bundle.main.url(forResource: url.lastPathComponent, withExtension: nil),
+           !url.lastPathComponent.contains(".."), let data = try? Data(contentsOf: file) {
+            reply(task, url: url, data: data, type: Self.mime(url.path)); return
+        }
         var path = url.path
         if path.hasSuffix("/") { path += "index.html" }
         guard path.hasPrefix("/app/"), !path.contains(".."),
@@ -135,6 +139,8 @@ final class BundleSchemeHandler: NSObject, WKURLSchemeHandler {
         case "js": return "text/javascript; charset=utf-8"
         case "json", "webmanifest": return "application/json"
         case "png": return "image/png"
+        case "webp": return "image/webp"
+        case "jpg", "jpeg": return "image/jpeg"
         case "svg": return "image/svg+xml"
         default: return "application/octet-stream"
         }
