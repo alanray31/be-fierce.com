@@ -142,12 +142,12 @@ anything would be deleted or replaced, and applies only after you type `APPLY`.
 behind the content: add `class="fierce-bg"` to `<body>` (plus `nfl-theme` or `media-theme`, or `app-theme` on `<html>`
 for app pages) and load the file after the page's own stylesheet.
 
-### Fierce Bowl app (be-fierce.com/app)
+### Fierce Baller app (be-fierce.com/app)
 
-An installable phone app (`site/app/`): the Fierce Bowl football game, this week's picks, and the subscription. It works
+An installable phone app (`site/app/`): the Fierce Baller football game, this week's picks, and the subscription. It works
 offline after the first visit (`sw.js`; bump `VERSION` and the `?v=` numbers when app files change).
 
-Subscriptions run on Stripe (account "Fierce Sports Cards"): product `Fierce Bowl app`, price `$0.99/month`, payment link
+Subscriptions run on Stripe (account "Fierce Sports Cards"): product `Fierce Baller app`, price `$0.99/month`, payment link
 `plink_1UlI3d12i1mYVQXh6NNMfsjQ` with a 7-day free trial (card required; the trial cancels if no card), and a customer
 portal for cancelling. `infra/app.tf` runs `be-fierce-app-api`, which checks Stripe and gives the app a signed pass
 that lasts 3 days and is refreshed when the app opens. Nothing about subscribers is stored on AWS.

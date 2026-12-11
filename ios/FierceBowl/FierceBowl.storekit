@@ -7,7 +7,7 @@
     {
       "id" : "FB0D1E5B",
       "localizations" : [ ],
-      "name" : "Fierce Bowl",
+      "name" : "Fierce Baller",
       "subscriptions" : [
         {
           "adHocOffers" : [ ],
@@ -17,10 +17,10 @@
           "groupNumber" : 1,
           "internalID" : "FB0D1E5C",
           "introductoryOffer" : { "internalID" : "FB0D1E5D", "numberOfPeriods" : 1, "paymentMode" : "free", "subscriptionPeriod" : "P1W" },
-          "localizations" : [ { "description" : "Full Fierce Bowl games and weekly picks", "displayName" : "Fierce Bowl Monthly", "locale" : "en_US" } ],
+          "localizations" : [ { "description" : "Full Fierce Baller games and weekly picks", "displayName" : "Fierce Baller Monthly", "locale" : "en_US" } ],
           "productID" : "com.befierce.fiercebowl.monthly",
           "recurringSubscriptionPeriod" : "P1M",
-          "referenceName" : "Fierce Bowl Monthly",
+          "referenceName" : "Fierce Baller Monthly",
           "subscriptionGroupID" : "FB0D1E5B",
           "type" : "RecurringSubscription",
           "winbackOffers" : [ ]

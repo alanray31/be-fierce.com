@@ -20,7 +20,7 @@ body.nfl-theme .card,body.nfl-theme details,body.nfl-theme .freshness,body.nfl-t
 body.nfl-theme h1,body.nfl-theme h2{font-family:Georgia,"Times New Roman",serif;letter-spacing:0}
 body.nfl-theme .brand-sub{color:var(--bf-accent)}
 
-/* Fierce Bowl app and its pages */
+/* Fierce Baller app and its pages */
 html.app-theme{--ink:#171217;--panel:var(--bf-glass);--line:var(--bf-line);--muted:#c2b5b9;--gold:#e0b07c}
 html.app-theme .top,html.app-theme .tabs{background:rgba(17,12,17,.92);border-color:var(--bf-line)}
 html.app-theme #view-play{background:none}

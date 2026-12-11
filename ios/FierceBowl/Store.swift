@@ -1,7 +1,7 @@
 import StoreKit
 import UIKit
 
-/// The Fierce Bowl subscription, sold through Apple In-App Purchase (StoreKit 2).
+/// The Fierce Baller subscription, sold through Apple In-App Purchase (StoreKit 2).
 /// Apple checks and signs every transaction on the device, so no server is needed.
 @MainActor
 final class Store: ObservableObject {
