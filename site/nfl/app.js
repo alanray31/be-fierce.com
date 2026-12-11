@@ -284,8 +284,8 @@
         : `${esc(rate.started)} of ${esc(rate.listed)} QBs with this listing started (2016–2025; they had also started the previous game). ${rate.usable ? 'Used to weigh the scenarios.' : 'Too few cases to weigh the scenarios.'}`;
       return `<h4>${esc(team)}</h4><ul>${rows}</ul>${odds ? `<p class="stamp">${odds}</p>` : ''}`;
     }).join('');
-    return `<section class="scn" aria-label="Quarterback scenarios"><h3>QB scenarios</h3>${body}
-      <p class="stamp">Each row changes only that team's QB. Fit with the opponent's defense is not estimated.</p></section>`;
+    return `<details class="scn" aria-label="Quarterback scenarios"><summary><h3>QB scenarios</h3><span class="scn-hint">Starter not settled · tap to compare</span></summary>${body}
+      <p class="stamp">Each row changes only that team's QB. Fit with the opponent's defense is not estimated.</p></details>`;
   }
 
   function reasonsPanel(g) {
