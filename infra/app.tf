@@ -1,6 +1,8 @@
 # Fierce Bowl app (be-fierce.com/app): subscription checks for the 7-day trial, then $0.99/month.
 # Stripe objects (product, price, payment link, customer portal) are managed in Stripe, not here.
-# The secret's value is set by hand: {"signing_key": "<random>", "stripe_key": "rk_live_..."}.
+# be-fierce/app holds the pass signing key: {"signing_key": "<random>", "stripe_key": ""}.
+# The Stripe key is shared with Keytouch (same Stripe account) and read from keytouch/prod/stripe, which is
+# managed with Keytouch, not here. Rotate it there; this function picks up the new key within 5 minutes.
 # Build the function package first: python3 scripts/package_app_api.py
 locals {
   app_function     = "be-fierce-app-api"
@@ -13,6 +15,10 @@ locals {
 resource "aws_secretsmanager_secret" "app" {
   name        = "be-fierce/app"
   description = "Fierce Bowl app: token signing key and Stripe restricted key (add stripe_key in the console)"
+}
+
+data "aws_secretsmanager_secret" "stripe" {
+  name = "keytouch/prod/stripe"
 }
 
 resource "aws_cloudwatch_log_group" "app" {
@@ -35,12 +41,18 @@ data "aws_iam_policy_document" "app_trust" {
   }
 }
 
-# Read its own secret, send restore links only as no-reply@be-fierce.com, and write its own logs.
+# Read its own secret and the shared Stripe key, send restore links only as no-reply@be-fierce.com, and write its own logs.
 data "aws_iam_policy_document" "app_api" {
   statement {
     sid       = "ReadAppSecret"
     actions   = ["secretsmanager:GetSecretValue"]
     resources = [aws_secretsmanager_secret.app.arn]
+  }
+
+  statement {
+    sid       = "ReadSharedStripeKey"
+    actions   = ["secretsmanager:GetSecretValue"]
+    resources = [data.aws_secretsmanager_secret.stripe.arn]
   }
 
   statement {
@@ -87,9 +99,11 @@ resource "aws_lambda_function" "app_api" {
 
   environment {
     variables = {
-      SECRET_ID    = aws_secretsmanager_secret.app.name
-      PRICE_ID     = local.app_price
-      PAYMENT_LINK = local.app_payment_link
+      SECRET_ID           = aws_secretsmanager_secret.app.name
+      STRIPE_SECRET_ID    = data.aws_secretsmanager_secret.stripe.name
+      STRIPE_SECRET_FIELD = "Stripe_secret_key"
+      PRICE_ID            = local.app_price
+      PAYMENT_LINK        = local.app_payment_link
     }
   }
 
