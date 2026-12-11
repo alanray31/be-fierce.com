@@ -130,6 +130,20 @@ is not managed by Terraform. To finish setting up `www` and missing pages, updat
 - Attach the function from the `www_redirect_arn` output to viewer requests.
 - For 403 and 404 errors, return `/Error.html` with status 404.
 
+### Fierce Bowl app (be-fierce.com/app)
+
+An installable phone app (`site/app/`): the Fierce Bowl football game, this week's picks, and the subscription. It works
+offline after the first visit (`sw.js`; bump `VERSION` and the `?v=` numbers when app files change).
+
+Subscriptions run on Stripe (account "Fierce Sports Cards"): product `Fierce Bowl app`, price `$0.99/month`, payment link
+`plink_1UlI3d12i1mYVQXh6NNMfsjQ` with a 7-day free trial (card required; the trial cancels if no card), and a customer
+portal for cancelling. `infra/app.tf` runs `be-fierce-app-api`, which checks Stripe and gives the app a signed pass
+that lasts 3 days and is refreshed when the app opens. Nothing about subscribers is stored on AWS.
+
+**To turn on subscription checks**, create a Stripe restricted key with Read on Checkout Sessions, Customers and
+Subscriptions and Write on Customer portal, and put it in the `be-fierce/app` secret as `stripe_key`. Until then the
+app trusts Stripe's return link for 8 days and the restore-by-email button is off.
+
 ### Email and alerts.be-fierce.com
 
 `mail.tf` receives mail for `fiercefam@be-fierce.com` with SES and forwards it to the family Gmail. SES stores

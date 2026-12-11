@@ -25,6 +25,72 @@
       "content_type": "text/html"
     },
     {
+      "key": "app/",
+      "file": "app/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=60"
+    },
+    {
+      "key": "app/app.css",
+      "file": "app/app.css",
+      "content_type": "text/css; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "key": "app/app.js",
+      "file": "app/app.js",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "key": "app/game.js",
+      "file": "app/game.js",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "key": "app/icons/apple-touch-icon.png",
+      "file": "app/icons/apple-touch-icon.png",
+      "content_type": "image/png",
+      "cache_control": "public, max-age=86400"
+    },
+    {
+      "key": "app/icons/icon-192.png",
+      "file": "app/icons/icon-192.png",
+      "content_type": "image/png",
+      "cache_control": "public, max-age=86400"
+    },
+    {
+      "key": "app/icons/icon-512.png",
+      "file": "app/icons/icon-512.png",
+      "content_type": "image/png",
+      "cache_control": "public, max-age=86400"
+    },
+    {
+      "key": "app/icons/icon-maskable-512.png",
+      "file": "app/icons/icon-maskable-512.png",
+      "content_type": "image/png",
+      "cache_control": "public, max-age=86400"
+    },
+    {
+      "key": "app/index.html",
+      "file": "app/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=60"
+    },
+    {
+      "key": "app/manifest.webmanifest",
+      "file": "app/manifest.webmanifest",
+      "content_type": "application/manifest+json",
+      "cache_control": "public, max-age=3600"
+    },
+    {
+      "key": "app/sw.js",
+      "file": "app/sw.js",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
       "key": "assets/alan-hero.jpeg",
       "file": "assets/alan-hero.jpeg",
       "content_type": "image/jpeg"
@@ -241,6 +307,10 @@
     {
       "url": "https://be-fierce.com/Error.html",
       "contains": "Page not found"
+    },
+    {
+      "url": "https://be-fierce.com/app/",
+      "contains": "Fierce Bowl"
     }
   ]
 }

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b0f1a">
+<meta name="description" content="Fierce Bowl: a fast retro football game plus Be Fierce NFL Predictor picks. First week free, then $0.99 a month.">
+<title>Fierce Bowl · Be Fierce</title>
+<link rel="manifest" href="/app/manifest.webmanifest">
+<link rel="icon" href="/app/icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/app/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fierce Bowl">
+<meta property="og:title" content="Fierce Bowl · Be Fierce">
+<meta property="og:description" content="Retro football in your pocket, plus weekly NFL picks. First week free.">
+<meta property="og:image" content="https://be-fierce.com/app/icons/icon-512.png">
+<link rel="stylesheet" href="/app/app.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/" aria-label="Be Fierce home">FIERCE <b>BOWL</b></a>
+  <span id="plan" class="plan">Free practice</span>
+</header>
+
+<main>
+  <section id="view-play" class="view" aria-label="Play">
+    <div id="stage" class="stage">
+      <canvas id="field" aria-label="Football field"></canvas>
+      <div id="hud" class="hud" aria-live="polite"></div>
+      <div id="stick" class="stick" aria-hidden="true"><i></i></div>
+      <div class="pad">
+        <button id="btn-pass-l" class="pass" hidden>◀ PASS</button>
+        <button id="btn-pass-r" class="pass" hidden>PASS ▶</button>
+        <button id="btn-burst" class="burst" hidden>BURST</button>
+      </div>
+      <div id="overlay" class="overlay" hidden></div>
+    </div>
+  </section>
+
+  <section id="view-picks" class="view page" aria-label="Picks" hidden>
+    <h1>This week's picks</h1>
+    <p class="sub" id="picks-meta">Loading the latest NFL Predictor picks…</p>
+    <ol id="picks" class="picks"></ol>
+    <p class="fine">Picks are model forecasts for entertainment only. <a href="/nfl/method.html">How they're made</a> · <a href="/nfl/">Full predictor</a></p>
+  </section>
+
+  <section id="view-account" class="view page" aria-label="Account" hidden>
+    <h1>Your subscription</h1>
+    <div id="sub-card" class="card"></div>
+    <div class="card">
+      <h2>Already subscribed?</h2>
+      <p>Use your subscription on this phone. We'll email you a sign-in link.</p>
+      <form id="restore" class="row"><label class="sr" for="restore-email">Email</label>
+        <input id="restore-email" type="email" required autocomplete="email" placeholder="you@example.com">
+        <button>Send link</button></form>
+      <p id="restore-msg" class="note" role="status"></p>
+    </div>
+    <div class="card" id="install-card">
+      <h2>Put Fierce Bowl on your home screen</h2>
+      <p id="install-text">On iPhone: tap Share, then <b>Add to Home Screen</b>. On Android: tap the menu, then <b>Install app</b>.</p>
+      <button id="install-btn" hidden>Install app</button>
+    </div>
+    <p class="fine">7 days free, then $0.99 a month until you cancel. Cancel any time from <b>Manage subscription</b>; you keep access until the paid month ends.
+      Payments are handled by Stripe. We don't store your card. <a href="/">Be Fierce home</a> · <a href="https://alerts.be-fierce.com/alerts.php">Email alerts</a></p>
+  </section>
+</main>
+
+<nav class="tabs" aria-label="App">
+  <a href="#play" data-tab="play"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="6" transform="rotate(-35 12 12)"/><path d="M9 15l6-6M10 11l1 1M12 9l1 1M13 13l1 1"/></svg>Play</a>
+  <a href="#picks" data-tab="picks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Picks</a>
+  <a href="#account" data-tab="account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Account</a>
+</nav>
+
+<script src="/app/app.js?v=1" defer></script>
+<script src="/app/game.js?v=1" defer></script>
+</body>
+</html>
