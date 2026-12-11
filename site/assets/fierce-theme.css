@@ -1,0 +1,34 @@
+/* BE•FIERCE shared theme: the homepage's colors and the Fierce Sports logo fixed behind every scrolling page.
+   Add class="fierce-bg" to <body> and load this file after the page's own stylesheet. */
+:root{--bf-ink:#171217;--bf-ink-2:#211921;--bf-paper:#f5f1eb;--bf-accent:#b88662;--bf-accent-hi:#d6a77f;
+  --bf-red:#a3192a;--bf-line:rgba(184,134,98,.24);--bf-glass:rgba(29,22,29,.80);--bf-glass-2:rgba(44,33,44,.86)}
+html{background:var(--bf-ink)}
+body.fierce-bg{background:transparent!important;position:relative;isolation:isolate}
+/* Fixed layer: works on iPhone Safari, unlike background-attachment: fixed. */
+body.fierce-bg::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(23,18,23,.78) 0%,rgba(23,18,23,.88) 55%,rgba(23,18,23,.95) 100%),
+    url("/assets/fierce-sports-bg.jpg") center 42%/min(760px,94vw) auto no-repeat,#0c080c;
+  background:linear-gradient(180deg,rgba(23,18,23,.78) 0%,rgba(23,18,23,.88) 55%,rgba(23,18,23,.95) 100%),
+    image-set(url("/assets/fierce-sports-bg.webp") type("image/webp"),url("/assets/fierce-sports-bg.jpg") type("image/jpeg")) center 42%/min(760px,94vw) auto no-repeat,#0c080c}
+body.fierce-bg ::selection{background:var(--bf-accent);color:var(--bf-ink)}
+
+/* NFL Predictor pages */
+body.nfl-theme{--bg:transparent;--surface:var(--bf-glass);--surface-2:var(--bf-glass-2);--line:var(--bf-line);
+  --gold:var(--bf-accent-hi);--gold-soft:#ecc9a6;--red:#b3121d;--red-deep:#6e1019}
+body.nfl-theme .top{background:rgba(23,18,23,.88);border-bottom-color:var(--bf-line)}
+body.nfl-theme .card,body.nfl-theme details,body.nfl-theme .freshness,body.nfl-theme table{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+body.nfl-theme h1,body.nfl-theme h2{font-family:Georgia,"Times New Roman",serif;letter-spacing:0}
+body.nfl-theme .brand-sub{color:var(--bf-accent)}
+
+/* Fierce Bowl app and its pages */
+html.app-theme{--ink:#171217;--panel:var(--bf-glass);--line:var(--bf-line);--muted:#c2b5b9;--gold:#e0b07c}
+html.app-theme .top,html.app-theme .tabs{background:rgba(17,12,17,.92);border-color:var(--bf-line)}
+html.app-theme #view-play{background:none}
+html.app-theme .card,html.app-theme .pick-card,html.app-theme .steps li,html.app-theme .qr{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+html.app-theme .page h1,html.app-theme .doc h1,html.app-theme .doc h2{font-family:Georgia,"Times New Roman",serif}
+html.app-theme .brand b{color:#e0414f}
+
+/* Books and media, and the not-found page */
+body.media-theme{--bg:transparent}
+body.media-theme header,body.media-theme nav{background:rgba(23,18,23,.88)!important}
+@media (max-width:700px){body.nfl-theme .top .home-link{display:none}}
