@@ -42,12 +42,25 @@ def client(name):
     return _clients[name]
 
 
+def read_secret(secret_id):
+    return client("secretsmanager").get_secret_value(SecretId=secret_id)["SecretString"]
+
+
 def secret():
-    """Secrets Manager JSON: {"signing_key": "...", "stripe_key": "rk_live_..."}. Cached per container."""
+    """{"signing_key", "stripe_key"}, cached per container for 5 minutes.
+
+    SECRET_ID holds the signing key (and optionally stripe_key). STRIPE_SECRET_ID, when set, names a
+    shared secret with the Stripe key instead: JSON with the field STRIPE_SECRET_FIELD, or a plain string.
+    """
     if not _secret or time.time() - _secret.get("_at", 0) > 300:
-        raw = client("secretsmanager").get_secret_value(SecretId=os.environ["SECRET_ID"])["SecretString"]
+        values = json.loads(read_secret(os.environ["SECRET_ID"]))
+        shared = os.environ.get("STRIPE_SECRET_ID")
+        if shared:
+            raw = read_secret(shared).strip()
+            field = os.environ.get("STRIPE_SECRET_FIELD")
+            values["stripe_key"] = json.loads(raw).get(field, "") if field else raw
         _secret.clear()
-        _secret.update(json.loads(raw), _at=time.time())
+        _secret.update(values, _at=time.time())
     return _secret
 
 
