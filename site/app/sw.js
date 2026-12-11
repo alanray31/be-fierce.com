@@ -1,6 +1,6 @@
 // Fierce Bowl offline support. Bump VERSION when app files change.
-const VERSION = 'fb-v1';
-const SHELL = ['/app/', '/app/app.css?v=1', '/app/app.js?v=1', '/app/game.js?v=1', '/app/manifest.webmanifest',
+const VERSION = 'fb-v2';
+const SHELL = ['/app/', '/app/app.css?v=2', '/app/app.js?v=2', '/app/game.js?v=2', '/app/manifest.webmanifest',
   '/app/icons/icon-192.png', '/app/icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {

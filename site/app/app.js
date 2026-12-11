@@ -6,6 +6,11 @@
   const PORTAL_LOGIN = 'https://billing.stripe.com/p/login/8x228jbyiacd66e68waR200';
   const DAY = 86400000;
   const $ = (s) => document.querySelector(s);
+  // Inside the iPhone App Store app, purchases go through Apple (StoreKit) instead of Stripe.
+  const NATIVE = !!(window.FBNative && window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.fb);
+  const post = (m) => { try { window.webkit.messageHandlers.fb.postMessage(m); } catch { /* not in the app */ } };
+  let native = { active: false };
+  document.documentElement.classList.toggle('native', NATIVE);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   // ---------- subscription pass ----------
@@ -14,7 +19,7 @@
   let pass = load();
   const save = (p) => { pass = p; if (p) localStorage.setItem('fb.pass', JSON.stringify(p)); else localStorage.removeItem('fb.pass'); render(); };
 
-  const entitled = () => !!pass && pass.until > Date.now();
+  const entitled = () => (NATIVE ? !!native.active : !!pass && pass.until > Date.now());
   async function call(path, body) {
     const r = await fetch(API + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
     const data = await r.json().catch(() => ({}));
@@ -49,6 +54,7 @@
   }
 
   async function handleReturn() {
+    if (NATIVE) { post({ type: 'ready' }); return; }
     const q = new URLSearchParams(location.search);
     const sid = q.get('session_id'), restore = q.get('restore');
     if (sid || restore) history.replaceState(null, '', '/app/' + location.hash);
@@ -62,7 +68,32 @@
     } else refresh(false);
   }
 
+  function renderNative() {
+    const plan = $('#plan'), card = $('#sub-card'), n = native, price = esc(n.price || '$0.99');
+    const days = n.trialDays || 7, left = n.expires ? Math.max(0, Math.ceil((n.expires * 1000 - Date.now()) / DAY)) : null;
+    const legal = '<p class="fine">Payment is charged to your Apple Account. The subscription renews automatically each month unless you cancel at least 24 hours before the period ends. Manage or cancel in Settings › Apple Account › Subscriptions. <a href="https://be-fierce.com/app/privacy.html">Privacy Policy</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a></p>';
+    if (n.active) {
+      plan.textContent = n.trial ? `Free week${left ? ` · ${left} day${left === 1 ? '' : 's'} left` : ''}` : 'Subscribed'; plan.className = 'plan on';
+      card.innerHTML = `<h2>${n.trial ? 'Free week active' : 'Subscribed'}</h2>
+        <p>${n.trial ? `Your free trial ends in ${left} day${left === 1 ? '' : 's'}. Then ${price} a month${n.willRenew ? '' : ' (renewal is off)'}.` : `${price} a month${n.willRenew ? '' : '. Renewal is off, so access ends when this month does'}.`}</p>
+        <button id="manage">Manage subscription</button>${legal}`;
+      $('#manage').addEventListener('click', () => post({ type: 'manage' }));
+    } else {
+      plan.textContent = 'Free practice'; plan.className = 'plan';
+      const trial = n.trialEligible !== false;
+      card.innerHTML = `<h2>${trial ? `Play full games free for ${days} days` : 'Unlock full games'}</h2>
+        <ul class="perks"><li>Four-quarter games on Rookie, Pro and Fierce</li><li>Best scores saved on your phone</li><li>Weekly NFL Predictor picks</li></ul>
+        <button id="buy" class="cta" ${n.productLoaded === false ? 'disabled' : ''}>${trial ? `Start ${days}-day free trial` : `Subscribe for ${price}/month`}</button>
+        <p class="note">${trial ? `Free for ${days} days, then ${price} a month.` : `${price} a month.`} Cancel any time.</p>
+        <button id="restore-apple" class="link">Restore purchases</button>${legal}`;
+      $('#buy').addEventListener('click', (e) => { e.target.disabled = true; e.target.textContent = 'Opening App Store…'; post({ type: 'buy' }); });
+      $('#restore-apple').addEventListener('click', () => post({ type: 'restore' }));
+    }
+    if (window.FB && FB.visible && !FB._game.active) FB.title();
+  }
+
   function render() {
+    if (NATIVE) return renderNative();
     const plan = $('#plan'), card = $('#sub-card');
     if (entitled()) {
       const trialLeft = pass.trial_end ? Math.ceil((pass.trial_end * 1000 - Date.now()) / DAY) : null;
@@ -149,10 +180,31 @@
   $('#install-btn').addEventListener('click', async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $('#install-btn').hidden = true; });
   if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) $('#install-card').hidden = true;
 
-  if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/app/sw.js', { scope: '/app/' }).catch(() => {}));
+  // ---------- iPhone Safari: show how to add the app to the home screen ----------
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (ios && !standalone && !NATIVE && !localStorage.getItem('fb.coach')) {
+    const c = document.createElement('div'); c.className = 'coach'; c.setAttribute('role', 'note');
+    c.innerHTML = '<b>Install Fierce Bowl</b><span>Tap <svg viewBox="0 0 24 24" aria-label="Share"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8"/></svg> then <b>Add to Home Screen</b></span><button aria-label="Dismiss">✕</button>';
+    c.querySelector('button').addEventListener('click', () => { localStorage.setItem('fb.coach', '1'); c.remove(); });
+    setTimeout(() => document.body.append(c), 2500);
+  }
+
+  if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('/app/sw.js', { scope: '/app/' }).catch(() => {}));
   addEventListener('online', () => refresh(true));
 
-  window.FBApp = { entitled, refresh, _setPass: (p) => save(p) };
+  function nativeUpdate(s) {
+    const was = entitled();
+    native = s || { active: false };
+    if (s && s.outcome === 'purchased') toast(native.trial ? 'Your free week has started. Have fun!' : 'Subscribed. Thanks!');
+    if (s && s.outcome === 'pending') toast('Purchase is waiting for approval.');
+    if (s && s.outcome === 'failed') toast('The purchase did not go through.');
+    if (s && 'restored' in s) toast(s.restored ? 'Subscription restored.' : 'No subscription found for this Apple Account.');
+    render();
+    if (!was && entitled() && s && (s.outcome === 'purchased' || s.restored)) go('play');
+  }
+
+  window.FBApp = { entitled, refresh, nativeUpdate, native: NATIVE, _setPass: (p) => save(p) };
   render();
   handleReturn();
   addEventListener('DOMContentLoaded', show);

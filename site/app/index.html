@@ -15,7 +15,7 @@
 <meta property="og:title" content="Fierce Bowl · Be Fierce">
 <meta property="og:description" content="Retro football in your pocket, plus weekly NFL picks. First week free.">
 <meta property="og:image" content="https://be-fierce.com/app/icons/icon-512.png">
-<link rel="stylesheet" href="/app/app.css?v=1">
+<link rel="stylesheet" href="/app/app.css?v=2">
 </head>
 <body>
 <header class="top">
@@ -48,7 +48,7 @@
   <section id="view-account" class="view page" aria-label="Account" hidden>
     <h1>Your subscription</h1>
     <div id="sub-card" class="card"></div>
-    <div class="card">
+    <div class="card web-only">
       <h2>Already subscribed?</h2>
       <p>Use your subscription on this phone. We'll email you a sign-in link.</p>
       <form id="restore" class="row"><label class="sr" for="restore-email">Email</label>
@@ -56,13 +56,14 @@
         <button>Send link</button></form>
       <p id="restore-msg" class="note" role="status"></p>
     </div>
-    <div class="card" id="install-card">
+    <div class="card web-only" id="install-card">
       <h2>Put Fierce Bowl on your home screen</h2>
       <p id="install-text">On iPhone: tap Share, then <b>Add to Home Screen</b>. On Android: tap the menu, then <b>Install app</b>.</p>
       <button id="install-btn" hidden>Install app</button>
     </div>
-    <p class="fine">7 days free, then $0.99 a month until you cancel. Cancel any time from <b>Manage subscription</b>; you keep access until the paid month ends.
-      Payments are handled by Stripe. We don't store your card. <a href="/">Be Fierce home</a> · <a href="https://alerts.be-fierce.com/alerts.php">Email alerts</a></p>
+    <p class="fine web-only">7 days free, then $0.99 a month until you cancel. Cancel any time from <b>Manage subscription</b>; you keep access until the paid month ends.
+      Payments are handled by Stripe. We don't store your card. <a href="/">Be Fierce home</a> · <a href="https://alerts.be-fierce.com/alerts.php">Email alerts</a> · <a href="/app/privacy.html">Privacy</a> · <a href="/app/support.html">Help</a></p>
+    <p class="fine ios-only"><a href="/app/support.html">Help</a> · <a href="/app/privacy.html">Privacy</a> · <a href="/">be-fierce.com</a></p>
   </section>
 </main>
 
@@ -72,7 +73,7 @@
   <a href="#account" data-tab="account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Account</a>
 </nav>
 
-<script src="/app/app.js?v=1" defer></script>
-<script src="/app/game.js?v=1" defer></script>
+<script src="/app/app.js?v=2" defer></script>
+<script src="/app/game.js?v=2" defer></script>
 </body>
 </html>
