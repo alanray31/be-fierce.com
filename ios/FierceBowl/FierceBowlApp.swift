@@ -8,7 +8,7 @@ struct FierceBowlApp: App {
         WindowGroup {
             GameView(store: store)
                 .ignoresSafeArea()
-                .background(Color(red: 0.043, green: 0.059, blue: 0.102))
+                .background(Color(red: 0.090, green: 0.071, blue: 0.090))
                 .preferredColorScheme(.dark)
                 .task { await store.start() }
         }

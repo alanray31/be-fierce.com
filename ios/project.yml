@@ -23,6 +23,13 @@ targets:
         type: folder
         buildPhase: resources
         name: app
+      # The shared site theme the app pages load from /assets/.
+      - path: ../site/assets/fierce-theme.css
+        buildPhase: resources
+      - path: ../site/assets/fierce-sports-bg.webp
+        buildPhase: resources
+      - path: ../site/assets/fierce-sports-bg.jpg
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.befierce.fiercebowl
