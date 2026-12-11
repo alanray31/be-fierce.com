@@ -99,3 +99,43 @@ import {
   to = aws_route53_record.alerts["AAAA"]
   id = "Z05879072K1WCDQC6QF69_alerts.be-fierce.com_AAAA"
 }
+
+import {
+  to = aws_secretsmanager_secret.app
+  id = "arn:aws:secretsmanager:us-east-1:856551316572:secret:be-fierce/app-Mhfzjz"
+}
+
+import {
+  to = aws_cloudwatch_log_group.app
+  id = "/aws/lambda/be-fierce-app-api"
+}
+
+import {
+  to = aws_iam_role.app_api
+  id = "be-fierce-app-api"
+}
+
+import {
+  to = aws_iam_role_policy.app_api
+  id = "be-fierce-app-api:app-api"
+}
+
+import {
+  to = aws_lambda_function.app_api
+  id = "be-fierce-app-api"
+}
+
+import {
+  to = aws_lambda_function_url.app_api
+  id = "be-fierce-app-api"
+}
+
+import {
+  to = aws_lambda_permission.app_url
+  id = "be-fierce-app-api/PublicFunctionUrl"
+}
+
+import {
+  to = aws_lambda_permission.app_url_invoke
+  id = "be-fierce-app-api/PublicFunctionUrlInvoke"
+}
