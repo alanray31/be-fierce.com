@@ -140,9 +140,9 @@ Subscriptions run on Stripe (account "Fierce Sports Cards"): product `Fierce Bow
 portal for cancelling. `infra/app.tf` runs `be-fierce-app-api`, which checks Stripe and gives the app a signed pass
 that lasts 3 days and is refreshed when the app opens. Nothing about subscribers is stored on AWS.
 
-**To turn on subscription checks**, create a Stripe restricted key with Read on Checkout Sessions, Customers and
-Subscriptions and Write on Customer portal, and put it in the `be-fierce/app` secret as `stripe_key`. Until then the
-app trusts Stripe's return link for 8 days and the restore-by-email button is off.
+The Stripe key is shared with Keytouch: the function reads `keytouch/prod/stripe` (read-only access) instead of
+keeping its own copy, so rotating the key there updates both. A restricted key with only Read on Checkout Sessions,
+Customers and Subscriptions and Write on Customer portal would limit what this function could do if it were misused.
 
 ### Email and alerts.be-fierce.com
 
