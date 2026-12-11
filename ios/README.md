@@ -1,4 +1,4 @@
-# Fierce Bowl for iPhone
+# Fierce Baller for iPhone
 
 A native SwiftUI app that bundles the same game and app files the website serves (`site/app`), so it works offline,
 and sells the subscription with Apple In-App Purchase (StoreKit 2). The website keeps using Stripe; the two
@@ -18,7 +18,7 @@ In Xcode the scheme uses `FierceBowl.storekit`, so purchases can be tested in th
    (a business needs a D-U-N-S number). Note your **Team ID** (Membership details).
 2. In **App Store Connect › Business**, accept the Paid Apps agreement and add tax and bank details. Subscriptions
    can't be sold until this is done. Consider the App Store Small Business Program (15% instead of 30%).
-3. **App Store Connect › Apps › +**: new iOS app, name *Fierce Bowl*, bundle ID `com.befierce.fiercebowl`
+3. **App Store Connect › Apps › +**: new iOS app, name *Fierce Baller*, bundle ID `com.befierce.fiercebowl`
    (register it under Certificates, Identifiers & Profiles if it isn't offered), SKU `fiercebowl-ios-1`.
 4. Create the subscription exactly as in `AppStore/listing.md` (product ID `com.befierce.fiercebowl.monthly`,
    $0.99/month, 1-week free trial).

@@ -46,7 +46,7 @@ jobs:
           test "${PIPESTATUS[0]}" -eq 0
       - name: Check the bundled game files
         run: |
-          app=$(find ~/Library/Developer/Xcode/DerivedData -name 'Fierce Bowl.app' -path '*iphonesimulator*' | head -1)
+          app=$(find ~/Library/Developer/Xcode/DerivedData -name 'Fierce Baller.app' -path '*iphonesimulator*' | head -1)
           for f in app/index.html app/game.js app/app.js app/app.css PrivacyInfo.xcprivacy; do
             test -f "$app/$f" || { echo "missing $f in $app"; exit 1; }
           done

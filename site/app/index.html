@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#171217">
-<meta name="description" content="Fierce Bowl: a fast retro football game plus Be Fierce NFL Predictor picks. First week free, then $0.99 a month.">
-<title>Fierce Bowl · Be Fierce</title>
+<meta name="description" content="Fierce Baller: a fast retro football game you play on offense and defense, plus Be Fierce NFL Predictor picks. First week free, then $0.99 a month.">
+<title>Fierce Baller · Be Fierce</title>
 <link rel="manifest" href="/app/manifest.webmanifest">
 <link rel="icon" href="/app/icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="/app/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Fierce Bowl">
-<meta property="og:title" content="Fierce Bowl · Be Fierce">
+<meta name="apple-mobile-web-app-title" content="Fierce Baller">
+<meta property="og:title" content="Fierce Baller · Be Fierce">
 <meta property="og:description" content="Retro football in your pocket, plus weekly NFL picks. First week free.">
 <meta property="og:image" content="https://be-fierce.com/app/icons/icon-512.png">
-<link rel="stylesheet" href="/app/app.css?v=2">
+<link rel="stylesheet" href="/app/app.css?v=3">
 <link rel="stylesheet" href="/assets/fierce-theme.css?v=1">
 </head>
 <body class="fierce-bg">
 <header class="top">
-  <a class="brand" href="/" aria-label="Be Fierce home">FIERCE <b>BOWL</b></a>
+  <a class="brand" href="/" aria-label="Be Fierce home">FIERCE <b>BALLER</b></a>
   <span id="plan" class="plan">Free practice</span>
 </header>
 
@@ -30,9 +30,8 @@
       <canvas id="field" aria-label="Football field"></canvas>
       <div id="hud" class="hud" aria-live="polite"></div>
       <div id="stick" class="stick" aria-hidden="true"><i></i></div>
+      <p id="hint" class="hint" hidden></p>
       <div class="pad">
-        <button id="btn-pass-l" class="pass" hidden>◀ PASS</button>
-        <button id="btn-pass-r" class="pass" hidden>PASS ▶</button>
         <button id="btn-burst" class="burst" hidden>BURST</button>
       </div>
       <div id="overlay" class="overlay" hidden></div>
@@ -58,7 +57,7 @@
       <p id="restore-msg" class="note" role="status"></p>
     </div>
     <div class="card web-only" id="install-card">
-      <h2>Put Fierce Bowl on your home screen</h2>
+      <h2>Put Fierce Baller on your home screen</h2>
       <p id="install-text">On iPhone: tap Share, then <b>Add to Home Screen</b>. On Android: tap the menu, then <b>Install app</b>.</p>
       <button id="install-btn" hidden>Install app</button>
     </div>
@@ -74,7 +73,7 @@
   <a href="#account" data-tab="account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Account</a>
 </nav>
 
-<script src="/app/app.js?v=2" defer></script>
-<script src="/app/game.js?v=2" defer></script>
+<script src="/app/app.js?v=3" defer></script>
+<script src="/app/game.js?v=3" defer></script>
 </body>
 </html>

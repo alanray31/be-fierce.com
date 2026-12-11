@@ -1,7 +1,7 @@
 {
   "id": "/app/",
-  "name": "Fierce Bowl",
-  "short_name": "Fierce Bowl",
+  "name": "Fierce Baller",
+  "short_name": "Fierce Baller",
   "description": "Retro football game and weekly Be Fierce NFL Predictor picks. First week free, then $0.99 a month.",
   "start_url": "/app/",
   "scope": "/app/",

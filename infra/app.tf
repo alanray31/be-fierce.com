@@ -1,4 +1,4 @@
-# Fierce Bowl app (be-fierce.com/app): subscription checks for the 7-day trial, then $0.99/month.
+# Fierce Baller app (be-fierce.com/app): subscription checks for the 7-day trial, then $0.99/month.
 # Stripe objects (product, price, payment link, customer portal) are managed in Stripe, not here.
 # The secret's value is set by hand: {"signing_key": "<random>", "stripe_key": "rk_live_..."}.
 # Build the function package first: python3 scripts/package_app_api.py
@@ -12,7 +12,7 @@ locals {
 
 resource "aws_secretsmanager_secret" "app" {
   name        = "be-fierce/app"
-  description = "Fierce Bowl app: token signing key and Stripe restricted key (add stripe_key in the console)"
+  description = "Fierce Baller app: token signing key and Stripe restricted key (add stripe_key in the console)"
 }
 
 resource "aws_cloudwatch_log_group" "app" {
@@ -63,7 +63,7 @@ data "aws_iam_policy_document" "app_api" {
 
 resource "aws_iam_role" "app_api" {
   name               = local.app_function
-  description        = "Fierce Bowl app subscription checks"
+  description        = "Fierce Baller app subscription checks"
   assume_role_policy = data.aws_iam_policy_document.app_trust.json
 }
 
@@ -75,7 +75,7 @@ resource "aws_iam_role_policy" "app_api" {
 
 resource "aws_lambda_function" "app_api" {
   function_name    = local.app_function
-  description      = "Fierce Bowl app subscription checks"
+  description      = "Fierce Baller app subscription checks"
   role             = aws_iam_role.app_api.arn
   runtime          = "python3.13"
   architectures    = ["arm64"]
