@@ -176,6 +176,12 @@
       "content_type": "image/webp"
     },
     {
+      "key": "assets/fierce-theme.css",
+      "file": "assets/fierce-theme.css",
+      "content_type": "text/css; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
       "key": "assets/index.html",
       "file": "assets/index.html",
       "content_type": "text/html"

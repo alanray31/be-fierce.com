@@ -10,3 +10,4 @@ __pycache__/
 *.zip
 ios/FierceBowl.xcodeproj/
 ios/build/
+infra/site.tfplan.json
