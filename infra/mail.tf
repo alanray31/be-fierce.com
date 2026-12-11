@@ -25,6 +25,10 @@ locals {
       label = "FierceFam"
       to    = ["flemingfamily0913@gmail.com"]
     }
+    "support@be-fierce.com" = {
+      label = "Fierce Bowl support"
+      to    = ["flemingfamily0913@gmail.com"]
+    }
   }
 }
 
