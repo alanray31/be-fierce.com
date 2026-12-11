@@ -32,7 +32,7 @@ jobs:
           persist-credentials: false
       - name: Use the newest Xcode on the runner
         run: |
-          xcode=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          xcode=$(find /Applications -maxdepth 1 -name "Xcode_*.app" | sort -V | tail -1)
           sudo xcode-select -s "$xcode"
           xcodebuild -version
       - name: Generate the Xcode project
@@ -65,7 +65,7 @@ jobs:
           persist-credentials: false
       - name: Use the newest Xcode on the runner
         run: |
-          xcode=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          xcode=$(find /Applications -maxdepth 1 -name "Xcode_*.app" | sort -V | tail -1)
           sudo xcode-select -s "$xcode"
           xcodebuild -version
       - name: Generate the Xcode project
