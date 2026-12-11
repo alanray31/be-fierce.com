@@ -1,0 +1,12 @@
+body{display:block;padding:0}
+.doc{max-width:680px;margin:0 auto;padding:28px 18px 60px}
+.doc h1{font-size:1.9rem}.doc h2{margin-top:1.6em}
+.doc p,.doc li{color:#d3d8e4}
+.doc .back{display:inline-block;margin-bottom:12px;text-decoration:none}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:12px}
+.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 56px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--ink);font-weight:900;display:grid;place-items:center}
+.steps svg{width:20px;height:20px;vertical-align:-4px;fill:none;stroke:#0a84ff;stroke-width:2;stroke-linecap:round}
+.qr{display:flex;gap:18px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0}
+.qr img{width:132px;height:132px;background:#fff;border-radius:10px;padding:6px}
+.big{display:inline-block;margin:10px 0;padding:14px 22px;border-radius:14px;background:var(--gold);color:var(--ink);font-weight:900;text-decoration:none}
