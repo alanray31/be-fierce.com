@@ -5,7 +5,8 @@ site through CloudFront and S3, and runs the predictor on Lambda.
 
 | Path | Contents |
 |---|---|
-| `site/` | Website files |
+| `site/` | Website files (what gets deployed) |
+| `web/` | Source for the homepage, About, Privacy, Accessibility and Fierce Polly. Its build is copied into `site/` |
 | `backend/nfl-predictor/` | Source for the `nfl-predictor-refresh` Lambda |
 | `backend/professor-portal/` | PHP academic review portal Lambda and pinned source index |
 | `deploy.json` | Maps files to S3 keys, content types, and cache settings |
@@ -81,11 +82,36 @@ than 128 KB move to Glacier Instant Retrieval after 30 days. Copies are under
 checksums. They include site files, Lambda packages, table exports, and DNS, CloudFront, and API settings.
 They do not include secret values. The archive is a snapshot and does not update automatically.
 
+## Website source (`web/`)
+
+The homepage, `/about/`, `/privacy/`, `/accessibility/` and the Fierce Polly game at `/fierce-polly/` are
+built from `web/` with Vite and TypeScript (see `web/README.md`). `npm --prefix web run build:site`
+builds them, replaces only the files listed in `web/generated.json` inside `site/`, and updates their
+entries in `deploy.json`. It refuses to overwrite any file it does not own, so the NFL pages, classic
+Polly, photos and `Error.html` are never touched. CI rebuilds and fails if `site/` does not match the
+source, so always commit the build output with the source change.
+
+### NFL Predictor page
+
+`site/nfl/index.html` shows one group of sections at a time: a "Show" drop-down (chips on wide screens) switches
+between this week's picks, schedule, scorecard, teams, how it works and Fierce Baller. `views.js` handles the switch
+and opens the right group for menu links and `#game-...` links. `fun.js` adds the next-kickoff countdown, "Beat the
+model" pick'em (saved in the visitor's browser only) and loads Fierce Baller at the bottom of the page on demand.
+`app.js` still renders all predictor data; QB scenarios fold into a drop-down in each card.
+
+### Games
+
+- **Fierce Polly** (`/fierce-polly/`, source in `web/`): the 3D game. The homepage plays it in place (Play here),
+  loading the game page in embed mode only when pressed.
+- **Fierce Baller** (`/app/`): the retro football game, also playable at the bottom of the NFL Predictor.
+
 ## Make a change
 
-1. Edit files in `site/` or `backend/`. Add each new site file to `deploy.json`.
+1. Edit files in `site/`, `web/` or `backend/`. Add each new hand-written site file to `deploy.json`;
+   for `web/` changes run `npm --prefix web run build:site` instead.
 2. Run `python3 scripts/deploy.py check`, `python3 -m unittest discover -s tests`,
-   and `node --check backend/professor-portal/public/assets/portal.js`.
+   `node --check backend/professor-portal/public/assets/portal.js`, and for `web/` changes
+   `npm --prefix web test` and `npm --prefix web run test:e2e`.
 3. Open a pull request. Its checks have no AWS access.
 4. Merge to `main`. GitHub runs the checks again, deploys what changed, and tests the live site.
 
@@ -108,7 +134,8 @@ feature branch does not deploy infrastructure or create professor accounts.
 **Every push to `main` deploys to the live site.** GitHub does not enforce pull requests on this
 repository.
 
-To preview a deployment, sign in to AWS and run `AWS_PROFILE=awsrepo-admin python3 scripts/deploy.py plan`.
+To preview a deployment, sign in to AWS as the approved IAM user `alanray` and run
+`python3 scripts/deploy.py plan` (set `AWS_PROFILE` to the profile that holds those credentials).
 
 The deployment:
 
@@ -134,7 +161,7 @@ replace the restored code.
 run Terraform applies. To change it, sign in as an administrator, then run and review a saved plan:
 
 ```sh
-export AWS_PROFILE=awsrepo-admin
+export AWS_PROFILE=<profile for IAM user alanray>
 terraform -chdir=infra init
 terraform -chdir=infra plan -out=site.tfplan
 terraform -chdir=infra apply site.tfplan

@@ -32,6 +32,25 @@ jobs:
         run: python3 scripts/deploy.py package
       - name: Audit pinned academic source files
         run: python3 scripts/audit_academic_source_index.py
+      - name: Install website dependencies (lockfile only)
+        working-directory: web
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Audit website dependencies
+        working-directory: web
+        run: npm audit --audit-level=high
+      - name: Type check and unit tests (course simulations included)
+        working-directory: web
+        run: npm run typecheck && npm test
+      - name: Check that site/ matches the website source
+        run: |
+          npm --prefix web run build:site
+          git status --porcelain -- site deploy.json web/generated.json
+          test -z "$(git status --porcelain -- site deploy.json web/generated.json)" || { echo "::error::Run 'npm --prefix web run build:site' and commit the result."; exit 1; }
+      - name: Browser tests (desktop and mobile)
+        working-directory: web
+        env:
+          CHROME: /usr/bin/google-chrome
+        run: npx playwright test
       - name: Lint workflows and scripts
         run: |
           actionlint
@@ -42,4 +61,4 @@ jobs:
           terraform -chdir=infra init -backend=false -input=false -lockfile=readonly
           terraform -chdir=infra validate
       - name: Scan for secrets and misconfigurations
-        run: trivy fs --scanners secret,misconfig --severity MEDIUM,HIGH,CRITICAL --exit-code 1 --skip-dirs infra/.terraform .
+        run: trivy fs --scanners secret,misconfig --severity MEDIUM,HIGH,CRITICAL --exit-code 1 --skip-dirs infra/.terraform --skip-dirs web/node_modules --skip-dirs web/dist --skip-dirs web/test-results .

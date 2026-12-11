@@ -1,0 +1,83 @@
+/* Be Fierce design tokens. One source for colour, type, spacing and motion across
+   the homepage, the info pages and Fierce Polly. The NFL Predictor keeps its own
+   stylesheet for now and borrows these values. */
+:root {
+  /* Surfaces */
+  --bf-obsidian: #07070a;
+  --bf-ink: #0e0e12;
+  --bf-graphite: #17171d;
+  --bf-charcoal: #22222a;
+  --bf-steel: #2f2f38;
+
+  /* Brand: the maroon of the original FIERCE SPORTS mark, plus silver */
+  --bf-maroon: #8e1b24;
+  --bf-red: #d32f3a;
+  --bf-orange: #ff6a1a;
+  --bf-orange-soft: #ff8a47;
+  --bf-silver: #c9ccd3;
+  --bf-silver-hi: #eef0f4;
+  --bf-white: #ffffff;
+
+  /* Text (all pass WCAG AA on --bf-ink) */
+  --bf-text: #f4f4f6;
+  --bf-text-2: #b9bac3;
+  --bf-text-3: #8d8e98;
+
+  --bf-line: rgba(255, 255, 255, 0.1);
+  --bf-line-2: rgba(255, 255, 255, 0.18);
+  --bf-glow-orange: 0 0 48px rgba(255, 106, 26, 0.35);
+  --bf-glow-red: 0 0 60px rgba(211, 47, 58, 0.3);
+
+  --bf-grad-ember: linear-gradient(135deg, var(--bf-orange) 0%, var(--bf-red) 55%, var(--bf-maroon) 100%);
+  --bf-grad-metal: linear-gradient(180deg, #ffffff 0%, #d7d9df 45%, #8f929c 100%);
+
+  /* Type */
+  --bf-font-display: 'Bebas Neue', 'Oswald', 'Arial Narrow', Impact, 'Helvetica Neue', sans-serif;
+  --bf-font-body: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --bf-font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --bf-step--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.92rem);
+  --bf-step-0: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+  --bf-step-1: clamp(1.2rem, 1.1rem + 0.5vw, 1.45rem);
+  --bf-step-2: clamp(1.5rem, 1.3rem + 1vw, 2.1rem);
+  --bf-step-3: clamp(2rem, 1.6rem + 2vw, 3.2rem);
+  --bf-step-4: clamp(2.6rem, 1.8rem + 4vw, 5.4rem);
+  --bf-step-5: clamp(3.2rem, 2rem + 6.5vw, 8.5rem);
+
+  /* Space */
+  --bf-s1: 4px;
+  --bf-s2: 8px;
+  --bf-s3: 12px;
+  --bf-s4: 16px;
+  --bf-s5: 24px;
+  --bf-s6: 32px;
+  --bf-s7: 48px;
+  --bf-s8: 72px;
+  --bf-s9: 112px;
+  --bf-gutter: clamp(20px, 5vw, 72px);
+  --bf-max: 1240px;
+
+  --bf-radius-s: 10px;
+  --bf-radius: 18px;
+  --bf-radius-l: 28px;
+
+  /* Motion */
+  --bf-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --bf-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --bf-dur-1: 140ms;
+  --bf-dur-2: 260ms;
+  --bf-dur-3: 600ms;
+  --bf-dur-4: 1100ms;
+
+  --bf-tap: 48px;
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --bf-dur-1: 0ms;
+    --bf-dur-2: 0ms;
+    --bf-dur-3: 0ms;
+    --bf-dur-4: 0ms;
+  }
+}

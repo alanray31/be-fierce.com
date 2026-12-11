@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Be Fierce | Sports analysis, original games and bold projects</title>
+<meta name="description" content="Be Fierce: an independent NFL Predictor with public, graded picks, Fierce Polly, an original 3D endless platform game, and the projects behind them.">
+<meta name="theme-color" content="#07070a">
+<link rel="canonical" href="https://be-fierce.com/">
+<link rel="icon" href="/brand/emblem.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Be Fierce">
+<meta property="og:title" content="Be Bold. Play Hard. Be Fierce.">
+<meta property="og:description" content="NFL predictions graded in public, an original 3D platform game and more.">
+<meta property="og:url" content="https://be-fierce.com/">
+<meta property="og:image" content="https://be-fierce.com/img/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/src/styles/base.css">
+<link rel="stylesheet" href="/src/styles/home.css">
+</head>
+<body data-route="home">
+<!--@nav-->
+
+<main id="main">
+
+  <!-- ============ 1. HERO ============ -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <canvas class="hero-canvas" data-embers aria-hidden="true"></canvas>
+    <div class="hero-layer hero-bg" data-depth="0.15" aria-hidden="true">
+      <div class="beam beam-1"></div><div class="beam beam-2"></div><div class="beam beam-3"></div>
+    </div>
+    <div class="hero-layer hero-mid" data-depth="0.35" aria-hidden="true">
+      <svg class="arena" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="arena-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1b22"/><stop offset="1" stop-color="#07070a"/></linearGradient>
+          <linearGradient id="tower-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff5e0"/><stop offset="1" stop-color="#ff6a1a" stop-opacity="0"/></linearGradient>
+        </defs>
+        <g fill="url(#tower-g)" opacity=".55">
+          <path d="M160 0h60l-20 260h-20Z"/><path d="M1380 0h60l-20 260h-20Z"/><path d="M20 60h40l-14 220h-12Z"/><path d="M1540 60h40l-14 220h-12Z"/>
+        </g>
+        <g fill="#2a2a33"><rect x="186" y="0" width="8" height="300"/><rect x="1406" y="0" width="8" height="300"/><rect x="37" y="60" width="6" height="250"/><rect x="1557" y="60" width="6" height="250"/></g>
+        <g fill="#fff8e8"><rect x="160" y="0" width="60" height="14" rx="3"/><rect x="1380" y="0" width="60" height="14" rx="3"/><rect x="20" y="60" width="40" height="10" rx="3"/><rect x="1540" y="60" width="40" height="10" rx="3"/></g>
+        <path d="M0 300C260 220 520 196 800 196s540 24 800 104v120H0Z" fill="url(#arena-g)"/>
+        <path d="M0 330C260 260 520 238 800 238s540 22 800 92" fill="none" stroke="#ff6a1a" stroke-opacity=".35" stroke-width="2"/>
+        <path d="M0 360C260 300 520 280 800 280s540 20 800 80" fill="none" stroke="#c9ccd3" stroke-opacity=".12" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="hero-vignette" aria-hidden="true"></div>
+
+    <div class="hero-fore wrap" data-depth="-0.08">
+      <div class="logo-stage" data-tilt>
+        <div class="logo-glow" aria-hidden="true"></div>
+        <!--@emblem:h:hero-emblem-->
+        <p class="wordmark display" aria-label="Be Fierce"><span class="wm-be">BE</span><span class="wm-fierce">FIERCE</span></p>
+        <p class="wm-tag">Don't be afraid. Be fierce.</p>
+      </div>
+      <h1 id="hero-title" class="hero-title display">Be bold. Play hard. <span>Be fierce.</span></h1>
+      <p class="hero-sub">Where competition, innovation and adventure come together.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/nfl/">Explore NFL Predictor <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-silver" href="#polly" data-play-link>Play Fierce Polly</a>
+        <a class="btn" href="#ecosystem">Explore Be Fierce</a>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#nfl" aria-label="Scroll to NFL Predictor"><span></span></a>
+  </section>
+
+  <!-- ============ 2. NFL PREDICTOR ============ -->
+  <section class="sec sec-nfl" id="nfl" aria-labelledby="nfl-title">
+    <div class="field-wrap" aria-hidden="true" data-depth="0.12"><div class="field"></div></div>
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">NFL Predictor</p>
+        <h2 id="nfl-title" class="display sec-title">Every matchup. <span class="ember">Called before kickoff.</span></h2>
+        <p class="lead">An independent Elo model updated every hour with quarterback, injury and roster news. Final picks lock two hours before kickoff and are graded in public. No sportsbook inputs.</p>
+      </div>
+      <div class="nfl-board" data-nfl-board aria-live="polite" aria-busy="true">
+        <div class="nfl-meta" data-nfl-meta><span class="skeleton" style="display:block;height:22px;width:260px"></span></div>
+        <div class="match-grid" data-nfl-games>
+          <div class="skeleton match-skel"></div><div class="skeleton match-skel"></div><div class="skeleton match-skel"></div>
+        </div>
+        <noscript><p class="muted">Turn on JavaScript to see this week's matchups here, or open the NFL Predictor.</p></noscript>
+      </div>
+      <div class="sec-actions" data-reveal>
+        <a class="btn btn-primary" href="/nfl/">Open the full predictor <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn" href="https://alerts.be-fierce.com/alerts.php">Get email alerts</a>
+        <a class="btn" href="/nfl/method.html">How the model works</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. FIERCE POLLY ============ -->
+  <section class="sec sec-polly" id="polly" aria-labelledby="polly-title">
+    <div class="sky" aria-hidden="true">
+      <div class="isle isle-1" data-depth="0.25"></div>
+      <div class="isle isle-2" data-depth="0.4"></div>
+      <div class="isle isle-3" data-depth="0.18"></div>
+      <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+    </div>
+    <div class="wrap polly-grid">
+      <div class="polly-copy" data-reveal>
+        <p class="eyebrow">New game</p>
+        <h2 id="polly-title" class="display sec-title">Fierce Polly</h2>
+        <p class="polly-tag">Run. Jump. Explore. Never stop.</p>
+        <p class="lead">Polly is back in a full 3D endless platform adventure. Seven worlds generate as you run, from Fierce Forest to Cosmic Frontier, each one harder than the last. Every run is different, and every jump can be made.</p>
+        <ul class="polly-facts">
+          <li><b>7</b> worlds</li>
+          <li><span class="dev" aria-hidden="true">&#9000;</span> Keyboard</li>
+          <li><span class="dev" aria-hidden="true">&#9758;</span> Touch</li>
+          <li><span class="dev" aria-hidden="true">&#9673;</span> Plays in your browser</li>
+        </ul>
+        <div class="best" data-best><span class="muted">Your best score</span> <strong data-best-score>Play to set one</strong></div>
+        <div class="sec-actions">
+          <button class="btn btn-primary" type="button" data-play-inline>Play here <span class="arrow" aria-hidden="true">&rarr;</span></button>
+          <a class="btn" href="/fierce-polly/">Full-screen page</a>
+          <a class="btn" href="/image/index.html#game-section">Classic Polly</a>
+        </div>
+      </div>
+      <div class="polly-stage" data-reveal data-polly-stage>
+        <button class="polly-char" type="button" data-polly aria-label="Make Polly jump">
+          <!--@polly-->
+        </button>
+        <div class="demo" aria-hidden="true">
+          <div class="demo-track">
+            <span class="plat p1"></span><span class="plat p2"></span><span class="plat p3"></span><span class="plat p4"></span>
+            <span class="coin k1"></span><span class="coin k2"></span><span class="coin k3"></span>
+          </div>
+        </div>
+        <p class="stage-hint muted small">Tap Polly to jump.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. ECOSYSTEM ============ -->
+  <section class="sec sec-eco" id="ecosystem" aria-labelledby="eco-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">The Be Fierce ecosystem</p>
+        <h2 id="eco-title" class="display sec-title">Built to compete. <span class="ember">Built to last.</span></h2>
+      </div>
+      <div class="eco-grid">
+        <a class="card eco-card eco-nfl" href="/nfl/" data-reveal>
+          <span class="eco-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><ellipse cx="24" cy="24" rx="20" ry="12" transform="rotate(-35 24 24)" fill="none" stroke="currentColor" stroke-width="3"/><path d="M18 30l12-12M20 22l6 6M23 19l6 6M17 25l6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+          </span>
+          <h3>NFL Predictor</h3>
+          <p>Hourly win probabilities, QB and injury tracking, locked picks and a public prediction record.</p>
+          <span class="eco-link">Open predictor &rarr;</span>
+        </a>
+        <a class="card eco-card eco-polly" href="/fierce-polly/" data-reveal>
+          <span class="eco-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M10 38h28M14 30h10M28 22h10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="19" cy="18" r="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 13l-2-6 5 3M23 13l2-6-5 3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>
+          </span>
+          <h3>Fierce Polly</h3>
+          <p>An original 3D endless platformer with seven worlds, power-ups and personal bests.</p>
+          <span class="eco-link">Play now &rarr;</span>
+        </a>
+        <a class="card eco-card eco-baller" href="/app/" data-reveal>
+          <span class="eco-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 10v28M6 24h6M36 24h6" stroke="currentColor" stroke-width="2.5"/><circle cx="24" cy="24" r="4" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
+          </span>
+          <h3>Fierce Baller</h3>
+          <p>A retro football game plus this week's picks, installable on your phone.</p>
+          <span class="eco-link">Play Fierce Baller &rarr;</span>
+        </a>
+        <a class="card eco-card" href="https://alerts.be-fierce.com/alerts.php" data-reveal>
+          <span class="eco-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><rect x="6" y="12" width="36" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M7 14l17 13 17-13" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
+          </span>
+          <h3>NFL email alerts</h3>
+          <p>An email about an hour before kickoff with the latest picks. Unsubscribe any time.</p>
+          <span class="eco-link">Sign up &rarr;</span>
+        </a>
+        <a class="card eco-card" href="/image/index.html#game-section" data-reveal>
+          <span class="eco-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><rect x="6" y="14" width="36" height="22" rx="8" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 21v8M11 25h8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="31" cy="23" r="2.5" fill="currentColor"/><circle cx="36" cy="28" r="2.5" fill="currentColor"/></svg>
+          </span>
+          <h3>Classic Polly</h3>
+          <p>The original Polly game, kept exactly as it was.</p>
+          <span class="eco-link">Play classic &rarr;</span>
+        </a>
+        <a class="card eco-card" href="https://keytouch.me" rel="noopener" data-reveal>
+          <span class="eco-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M24 40S8 30 8 18a8 8 0 0 1 16-2 8 8 0 0 1 16 2c0 12-16 22-16 22Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
+          </span>
+          <h3>KeyTouch</h3>
+          <p>A cinematic anniversary experience built as a lightweight static site.</p>
+          <span class="eco-link">Visit keytouch.me &rarr;</span>
+        </a>
+        <a class="card eco-card" href="https://keytouch.me/cards/" rel="noopener" data-reveal>
+          <span class="eco-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><rect x="10" y="6" width="22" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(-8 21 22)"/><rect x="18" y="10" width="22" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(8 29 26)"/></svg>
+          </span>
+          <h3>KeyTouch Cards</h3>
+          <p>A sports trading card store.</p>
+          <span class="eco-link">Shop cards &rarr;</span>
+        </a>
+        <a class="card eco-card" href="/about/" data-reveal>
+          <span class="eco-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><circle cx="24" cy="17" r="8" fill="none" stroke="currentColor" stroke-width="3"/><path d="M9 41c2-9 8-13 15-13s13 4 15 13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+          </span>
+          <h3>About Be Fierce</h3>
+          <p>Alan Fleming: operations and reliability leader, builder, publisher, husband and dad.</p>
+          <span class="eco-link">Read the story &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. COMMUNITY ============ -->
+  <section class="sec sec-comm" id="community" aria-labelledby="comm-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Community and competition</p>
+        <h2 id="comm-title" class="display sec-title">Your next challenge <span class="ember">starts here.</span></h2>
+        <p class="lead">Personal bests and achievements are saved on your device today. Shared leaderboards come later, with every score checked on the server before it's posted.</p>
+      </div>
+      <div class="comm-grid">
+        <div class="card comm-card" data-reveal>
+          <h3>Personal bests</h3>
+          <p>Your top score, longest run and coin total, saved in this browser. Nothing is uploaded.</p>
+          <dl class="pb" data-pb>
+            <div><dt>Best score</dt><dd data-pb-score>&mdash;</dd></div>
+            <div><dt>Longest run</dt><dd data-pb-dist>&mdash;</dd></div>
+            <div><dt>Coins collected</dt><dd data-pb-coins>&mdash;</dd></div>
+          </dl>
+        </div>
+        <div class="card comm-card" data-reveal>
+          <h3>Achievements</h3>
+          <p>Earn badges in Fierce Polly. Unlocked ones show here.</p>
+          <ul class="ach" data-ach></ul>
+        </div>
+        <div class="card comm-card" data-reveal>
+          <h3>Leaderboards <span class="pill">Coming soon</span></h3>
+          <p>Global and weekly boards are planned. Verified scores will be marked clearly, and rate-limited submissions will keep the boards fair.</p>
+          <p class="muted small">No leaderboard data is shown until it's real.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!--@footer-->
+<script type="module" src="/src/home/main.ts"></script>
+</body>
+</html>
