@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Shasta College — Academic Technology Project Review</title>
+  <link rel="stylesheet" href="/assets/portal.css">
+</head>
+<body>
+  <main id="portal"
+        data-cognito-domain="@@COGNITO_DOMAIN@@"
+        data-client-id="@@COGNITO_CLIENT_ID@@"
+        data-portal-url="@@PORTAL_URL@@">
+    <header class="site-header">
+      <p class="eyebrow">Shasta College</p>
+      <h1>Academic Technology Project Review</h1>
+      <p>Student: Alan Fleming</p>
+      <div id="auth" aria-live="polite">
+        <button id="login" type="button">Sign in with your professor account</button>
+        <button id="logout" type="button" hidden>Sign out</button>
+        <span id="identity"></span>
+      </div>
+    </header>
+    <section id="signed-out" class="panel">
+      <h2>Secure project review</h2>
+      <p>This invitation-only portal provides read-only project documentation and source code.</p>
+      <p>A verified professor account and MFA are required. There is no public registration.</p>
+      <p id="message" role="status"></p>
+    </section>
+    <div id="dashboard" hidden>
+      <nav class="tabs" aria-label="Project review sections">
+        <button type="button" data-view="projects">Project overview</button>
+        <button type="button" data-view="files">Source browser</button>
+        <button type="button" data-view="health">Operational health</button>
+      </nav>
+      <section id="view" class="panel" aria-live="polite"></section>
+    </div>
+    <footer>
+      <p>Source is presented as escaped text from reviewed, pinned public commits. Terraform state,
+      saved plans, credentials, customer records, and secret values are not available in this portal.</p>
+    </footer>
+  </main>
+  <script src="/assets/portal.js" defer></script>
+</body>
+</html>
