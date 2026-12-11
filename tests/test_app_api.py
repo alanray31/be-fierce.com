@@ -80,6 +80,16 @@ class AppApi(unittest.TestCase):
         self.assertEqual(call("/health", method="GET", sec=sec)[1], {"configured": False})
         self.assertEqual(call("/verify", {"session_id": SID}, sec=sec)[0], 503)
 
+    def test_stripe_key_can_come_from_a_shared_secret(self):
+        store = {"app": '{"signing_key": "s", "stripe_key": ""}', "shared": '{"Stripe_secret_key": "sk_live_shared"}', "plain": " sk_live_plain\n"}
+        for env, want in (({"STRIPE_SECRET_ID": "shared", "STRIPE_SECRET_FIELD": "Stripe_secret_key"}, "sk_live_shared"),
+                          ({"STRIPE_SECRET_ID": "plain"}, "sk_live_plain"), ({}, "")):
+            with self.subTest(env), mock.patch.dict(os.environ, dict(ENV, SECRET_ID="app", **env), clear=True), \
+                    mock.patch.object(api, "read_secret", side_effect=store.__getitem__):
+                api._secret.clear()
+                self.assertEqual(api.secret()["stripe_key"], want)
+                self.assertEqual(api.secret()["signing_key"], "s")
+
     def test_rejects_unknown_routes_and_bad_bodies(self):
         self.assertEqual(call("/nope")[0], 404)
         api._secret.update(SEC)
