@@ -1,4 +1,4 @@
-"""Fierce Bowl app subscriptions: checks Stripe and hands the app a short-lived signed pass.
+"""Fierce Baller app subscriptions: checks Stripe and hands the app a short-lived signed pass.
 
 Stripe is the only record of who has paid; nothing about subscribers is stored here.
 Endpoints (Lambda function URL, JSON):
@@ -94,7 +94,7 @@ def stripe(method, path, key, params=None):
 
 
 def subscription_for(customer, key):
-    """The customer's best Fierce Bowl subscription, or None."""
+    """The customer's best Fierce Baller subscription, or None."""
     subs = stripe("GET", "subscriptions", key, {"customer": customer, "price": os.environ["PRICE_ID"],
                                                  "status": "all", "limit": 10}) or {}
     live = [s for s in subs.get("data", []) if s.get("status") in ACTIVE]
@@ -155,10 +155,10 @@ def restore(body, sec):
 
 def send_restore(email, url):
     client("sesv2").send_email(
-        FromEmailAddress="Fierce Bowl <no-reply@be-fierce.com>",
+        FromEmailAddress="Fierce Baller <no-reply@be-fierce.com>",
         Destination={"ToAddresses": [email]},
-        Content={"Simple": {"Subject": {"Data": "Your Fierce Bowl sign-in link"},
-                            "Body": {"Text": {"Data": "Open this link on your phone to use your Fierce Bowl subscription. "
+        Content={"Simple": {"Subject": {"Data": "Your Fierce Baller sign-in link"},
+                            "Body": {"Text": {"Data": "Open this link on your phone to use your Fierce Baller subscription. "
                                                       "It works for 30 minutes:\n\n" + url +
                                                       "\n\nIf you did not ask for this, you can ignore it."}}}})
 

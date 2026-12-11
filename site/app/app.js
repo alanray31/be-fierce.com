@@ -1,4 +1,4 @@
-// Fierce Bowl app shell: tabs, subscription pass, picks, install prompt and offline support.
+// Fierce Baller app shell: tabs, subscription pass, picks, install prompt and offline support.
 (() => {
   'use strict';
   const API = 'https://yvtuzyenygu6urm4fhutd234oq0hqvxp.lambda-url.us-east-1.on.aws';
@@ -185,7 +185,7 @@
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   if (ios && !standalone && !NATIVE && !localStorage.getItem('fb.coach')) {
     const c = document.createElement('div'); c.className = 'coach'; c.setAttribute('role', 'note');
-    c.innerHTML = '<b>Install Fierce Bowl</b><span>Tap <svg viewBox="0 0 24 24" aria-label="Share"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8"/></svg> then <b>Add to Home Screen</b></span><button aria-label="Dismiss">✕</button>';
+    c.innerHTML = '<b>Install Fierce Baller</b><span>Tap <svg viewBox="0 0 24 24" aria-label="Share"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8"/></svg> then <b>Add to Home Screen</b></span><button aria-label="Dismiss">✕</button>';
     c.querySelector('button').addEventListener('click', () => { localStorage.setItem('fb.coach', '1'); c.remove(); });
     setTimeout(() => document.body.append(c), 2500);
   }

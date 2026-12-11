@@ -33,7 +33,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.befierce.fiercebowl
-        PRODUCT_NAME: Fierce Bowl
+        PRODUCT_NAME: Fierce Baller
         INFOPLIST_FILE: FierceBowl/Info.plist
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ENABLE_PREVIEWS: NO

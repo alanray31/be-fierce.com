@@ -1,10 +1,11 @@
 # Notes for App Review (paste into App Store Connect › App Review Information › Notes)
 
-Fierce Bowl is an original retro football game. No sign-in is needed.
+Fierce Baller is an original retro football game. No sign-in is needed.
 
 How to test:
-1. Open the app. On the title screen tap PRACTICE DRIVE to play one free drive.
-2. Drag on the left side of the field to run, tap BURST for speed, and tap MASH! quickly when tackled.
+1. Open the app. On the title screen tap PLAY PRACTICE (one free drive on offense and one on defense).
+2. Offense: drag anywhere to run, tap a receiver to throw, BURST for speed, tap MASH! quickly when wrapped up.
+   Defense: drag to move the gold-ringed linebacker and tap to dive for the tackle.
 3. Open the Account tab and tap "Start 7-day free trial" to buy the auto-renewing subscription
    com.befierce.fiercebowl.monthly (sandbox). Full games (Rookie / Pro / Fierce) then unlock on the Play tab.
 4. "Restore purchases" and "Manage subscription" are on the Account tab.
