@@ -60,7 +60,13 @@
     crowd: () => noise(0.9, 0.04, 1400),
     first: () => { tone(660, 0.08, 'square', 0.04); tone(990, 0.1, 'square', 0.04, 0, 0.09); },
   };
-  const buzz = (ms) => { try { navigator.vibrate && navigator.vibrate(ms); } catch { /* not supported */ } };
+  const buzz = (ms) => {
+    const first = Array.isArray(ms) ? ms[0] : ms;
+    try {
+      if (window.FBNative) window.webkit.messageHandlers.fb.postMessage({ type: 'haptic', ms: first });
+      else if (navigator.vibrate) navigator.vibrate(ms);
+    } catch { /* not supported */ }
+  };
 
   // ---------- input ----------
   const input = { x: 0, y: 0, keys: new Set(), stickId: null, sx: 0, sy: 0 };

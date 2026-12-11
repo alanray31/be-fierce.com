@@ -1,0 +1,44 @@
+# XcodeGen spec. Generate the Xcode project with: xcodegen generate --spec ios/project.yml
+name: FierceBowl
+options:
+  bundleIdPrefix: com.befierce
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    CODE_SIGN_STYLE: Automatic
+targets:
+  FierceBowl:
+    type: application
+    platform: iOS
+    sources:
+      - path: FierceBowl
+      # The same game and app files the website serves, bundled so the app works offline.
+      - path: ../site/app
+        type: folder
+        buildPhase: resources
+        name: app
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.befierce.fiercebowl
+        PRODUCT_NAME: Fierce Bowl
+        INFOPLIST_FILE: FierceBowl/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_PREVIEWS: NO
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
+schemes:
+  FierceBowl:
+    build:
+      targets:
+        FierceBowl: all
+    run:
+      config: Debug
+      storeKitConfiguration: FierceBowl/FierceBowl.storekit
+    archive:
+      config: Release

@@ -73,16 +73,46 @@
       "cache_control": "public, max-age=86400"
     },
     {
+      "key": "app/icons/qr-app.svg",
+      "file": "app/icons/qr-app.svg",
+      "content_type": "image/svg+xml",
+      "cache_control": "public, max-age=86400"
+    },
+    {
       "key": "app/index.html",
       "file": "app/index.html",
       "content_type": "text/html; charset=utf-8",
       "cache_control": "public, max-age=60"
     },
     {
+      "key": "app/install.html",
+      "file": "app/install.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
       "key": "app/manifest.webmanifest",
       "file": "app/manifest.webmanifest",
       "content_type": "application/manifest+json",
       "cache_control": "public, max-age=3600"
+    },
+    {
+      "key": "app/page.css",
+      "file": "app/page.css",
+      "content_type": "text/css; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "key": "app/privacy.html",
+      "file": "app/privacy.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "key": "app/support.html",
+      "file": "app/support.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=300"
     },
     {
       "key": "app/sw.js",
