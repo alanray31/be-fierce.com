@@ -438,20 +438,14 @@
       "cache_control": "public, max-age=31536000, immutable"
     },
     {
-      "key": "static/game-FnZrRSpp.js",
-      "file": "static/game-FnZrRSpp.js",
+      "key": "static/home-DrnfXWJr.js",
+      "file": "static/home-DrnfXWJr.js",
       "content_type": "application/javascript; charset=utf-8",
       "cache_control": "public, max-age=31536000, immutable"
     },
     {
-      "key": "static/home-BTxSrqjU.js",
-      "file": "static/home-BTxSrqjU.js",
-      "content_type": "application/javascript; charset=utf-8",
-      "cache_control": "public, max-age=31536000, immutable"
-    },
-    {
-      "key": "static/home-DWEeH90X.css",
-      "file": "static/home-DWEeH90X.css",
+      "key": "static/home-Tjoso3p7.css",
+      "file": "static/home-Tjoso3p7.css",
       "content_type": "text/css; charset=utf-8",
       "cache_control": "public, max-age=31536000, immutable"
     },
@@ -504,18 +498,6 @@
       "cache_control": "public, max-age=31536000, immutable"
     },
     {
-      "key": "static/polly-BCJgZE6E.css",
-      "file": "static/polly-BCJgZE6E.css",
-      "content_type": "text/css; charset=utf-8",
-      "cache_control": "public, max-age=31536000, immutable"
-    },
-    {
-      "key": "static/polly-IhmmgOec.js",
-      "file": "static/polly-IhmmgOec.js",
-      "content_type": "application/javascript; charset=utf-8",
-      "cache_control": "public, max-age=31536000, immutable"
-    },
-    {
       "key": "static/site-DT_nneMS.js",
       "file": "static/site-DT_nneMS.js",
       "content_type": "application/javascript; charset=utf-8",
@@ -525,18 +507,6 @@
       "key": "static/site-DvCAbFtb.css",
       "file": "static/site-DvCAbFtb.css",
       "content_type": "text/css; charset=utf-8",
-      "cache_control": "public, max-age=31536000, immutable"
-    },
-    {
-      "key": "static/storage-BNObiO_J.js",
-      "file": "static/storage-BNObiO_J.js",
-      "content_type": "application/javascript; charset=utf-8",
-      "cache_control": "public, max-age=31536000, immutable"
-    },
-    {
-      "key": "static/three-VFQAqmVX.js",
-      "file": "static/three-VFQAqmVX.js",
-      "content_type": "application/javascript; charset=utf-8",
       "cache_control": "public, max-age=31536000, immutable"
     },
     {
@@ -570,7 +540,7 @@
     },
     {
       "url": "https://be-fierce.com/polly/",
-      "contains": "/image/index.html#game-section"
+      "contains": "keytouch.me/polly/"
     },
     {
       "url": "https://be-fierce.com/Polly/",
@@ -590,7 +560,7 @@
     },
     {
       "url": "https://be-fierce.com/fierce-polly/",
-      "contains": "data-canvas"
+      "contains": "keytouch.me/polly/"
     },
     {
       "url": "https://be-fierce.com/about/",

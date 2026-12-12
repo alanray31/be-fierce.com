@@ -23,7 +23,7 @@ const collectErrors = (page: import('@playwright/test').Page) => {
   return errors;
 };
 
-for (const path of ['/', '/about/', '/privacy/', '/accessibility/', '/fierce-polly/']) {
+for (const path of ['/', '/about/', '/privacy/', '/accessibility/']) {
   test(`${path} loads without errors or horizontal overflow`, async ({ page }) => {
     const errors = collectErrors(page);
     await page.goto(path, { waitUntil: 'networkidle' });
@@ -34,6 +34,12 @@ for (const path of ['/', '/about/', '/privacy/', '/accessibility/', '/fierce-pol
     expect(errors).toEqual([]);
   });
 }
+
+test('/fierce-polly/ redirects to Polly & Piper on Keytouch', async ({ page }) => {
+  await page.route('https://keytouch.me/**', (r) => r.fulfill({ contentType: 'text/html', body: '<title>Polly &amp; Piper</title><h1>Keytouch</h1>' }));
+  await page.goto('/fierce-polly/');
+  await page.waitForURL('https://keytouch.me/polly/');
+});
 
 test('homepage never loads the 3D engine', async ({ page }) => {
   const scripts: string[] = [];
@@ -62,7 +68,7 @@ test('homepage handles a missing feed gracefully', async ({ page }) => {
 
 test('every internal link on the new pages resolves in site/', async ({ page }) => {
   const seen = new Set<string>();
-  for (const path of ['/', '/about/', '/privacy/', '/accessibility/', '/fierce-polly/']) {
+  for (const path of ['/', '/about/', '/privacy/', '/accessibility/']) {
     await page.goto(path, { waitUntil: 'domcontentloaded' });
     const hrefs = await page.$$eval('a[href^="/"]', (as) => as.map((a) => a.getAttribute('href')!.split('#')[0]).filter(Boolean));
     hrefs.forEach((h) => seen.add(h));
@@ -81,7 +87,7 @@ test('keyboard users can reach the main actions', async ({ page }, info) => {
     seen.add((await page.evaluate(() => (document.activeElement as HTMLElement)?.textContent?.trim() ?? '')) || '');
   }
   expect([...seen].some((t) => t.includes('Explore NFL Predictor'))).toBe(true);
-  expect([...seen].some((t) => t.includes('Play Fierce Polly'))).toBe(true);
+  expect([...seen].some((t) => t.includes('Play Polly & Piper'))).toBe(true);
 });
 
 test('mobile menu opens and closes', async ({ page }, info) => {

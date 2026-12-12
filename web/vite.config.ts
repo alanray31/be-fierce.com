@@ -42,7 +42,7 @@ function preloadFonts(): Plugin {
 }
 
 // Multi-page static build. Each route is its own HTML entry so the homepage never
-// downloads the 3D engine; Three.js is only pulled in by /fierce-polly/.
+// stays light. /fierce-polly/ is now a redirect to keytouch.me/polly/.
 export default defineConfig({
   base: '/',
   plugins: [partials(), preloadFonts()],
@@ -58,9 +58,6 @@ export default defineConfig({
         privacy: resolve(__dirname, 'privacy/index.html'),
         accessibility: resolve(__dirname, 'accessibility/index.html'),
         polly: resolve(__dirname, 'fierce-polly/index.html'),
-      },
-      output: {
-        manualChunks: { three: ['three'] },
       },
     },
   },

@@ -1,7 +1,7 @@
 {
   "name": "be-fierce-site",
   "version": "1.0.0",
-  "description": "Be Fierce website and Fierce Polly game (static, deployed to S3 + CloudFront)",
+  "description": "Be Fierce website (static, deployed to S3 + CloudFront). Fierce Polly moved to keytouch.me/polly.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
@@ -9,21 +9,18 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "sim": "vitest run tests/unit/simulation.test.ts",
     "build:site": "npm run build && node scripts/sync-site.mjs"
   },
   "license": "UNLICENSED",
   "devDependencies": {
     "@playwright/test": "^1.65.2",
-    "@types/three": "^0.170.0",
     "typescript": "^5.9.3",
     "vite": "^6.4.6",
     "vitest": "^5.1.2"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",
-    "@fontsource/bebas-neue": "^5.3.1",
-    "three": "^0.170.0"
+    "@fontsource/bebas-neue": "^5.3.1"
   },
   "private": true,
   "type": "module"
