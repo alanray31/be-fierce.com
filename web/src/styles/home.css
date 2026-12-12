@@ -147,8 +147,6 @@
 .polly-facts { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 22px 0; }
 .polly-facts li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); border: 1px solid var(--bf-line); font-weight: 600; font-size: 0.9rem; }
 .polly-facts b { color: #ffd45c; }
-.best { display: inline-flex; gap: 10px; align-items: baseline; padding: 12px 18px; border-radius: var(--bf-radius); background: rgba(0, 0, 0, 0.3); border: 1px solid var(--bf-line); }
-.best strong { font-variant-numeric: tabular-nums; font-size: 1.2rem; }
 .polly-stage { position: relative; display: grid; justify-items: center; min-height: 420px; }
 .polly-char { position: relative; z-index: 2; padding: 0; border: 0; background: none; cursor: pointer; width: min(300px, 72vw); border-radius: 30px; }
 .polly-svg { width: 100%; height: auto; overflow: visible; }
@@ -174,9 +172,6 @@
 .coin { position: absolute; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff4b0, #f5b301 60%, #b77a00); box-shadow: 0 0 12px rgba(255, 210, 80, 0.7); }
 .k1 { left: 30%; bottom: 80px; } .k2 { left: 60%; bottom: 52px; } .k3 { left: 80%; bottom: 80px; }
 .stage-hint { position: absolute; bottom: 0; margin: 0; }
-.polly-stage.playing { display: block; min-height: 0; }
-.inline-game { display: block; width: 100%; aspect-ratio: 16 / 10; max-height: 80svh; border: 1px solid var(--bf-line-2); border-radius: var(--bf-radius-l); background: #07070a; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); }
-@media (max-width: 960px) { .inline-game { aspect-ratio: 3 / 4; max-height: 78svh; } }
 .sec-polly .polly-grid:has(.playing) { grid-template-columns: 1fr; }
 .sec-polly .polly-grid:has(.playing) .polly-stage { order: -1; }
 

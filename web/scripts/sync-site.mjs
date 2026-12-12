@@ -66,7 +66,7 @@ const kept = manifest.objects.filter((o) => !owned.has(o.file));
 manifest.objects = [...kept, ...generated].sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
 
 const smoke = [
-  { url: 'https://be-fierce.com/fierce-polly/', contains: 'data-canvas' },
+  { url: 'https://be-fierce.com/fierce-polly/', contains: 'keytouch.me/polly/' },
   { url: 'https://be-fierce.com/about/', contains: 'befiercesports@gmail.com' },
   { url: 'https://be-fierce.com/privacy/', contains: 'local storage' },
 ];

@@ -131,12 +131,9 @@ test('Fierce Baller plays with touch: tap the menus, drag to move, page never sc
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
 });
 
-test('Fierce Polly plays right on the homepage', async ({ page }) => {
+test('homepage sends players to Polly & Piper on Keytouch', async ({ page }) => {
   await page.route('**/nfl/data.json', (r) => r.fulfill({ contentType: 'application/json', body: readFileSync('tests/fixtures/data.json') }));
   await page.goto('/', { waitUntil: 'networkidle' });
-  await page.locator('[data-play-inline]').click();
-  const frame = page.frameLocator('iframe.inline-game');
-  await expect(frame.locator('[data-act="play"]:not([disabled])')).toBeVisible({ timeout: 30000 });
-  // Embedded mode shows only the game.
-  await expect(frame.locator('#game-info')).toBeHidden();
+  await expect(page.locator('#polly a[href="https://keytouch.me/polly/"]').first()).toBeVisible();
+  expect(await page.locator('iframe.inline-game').count()).toBe(0);
 });

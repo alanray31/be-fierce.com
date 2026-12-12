@@ -1,7 +1,5 @@
 import { initReveal, initSite, prefersReducedMotion } from '../shared/site';
-import { ACHIEVEMENTS, loadRecords } from '../game/storage';
 import { initEmbers } from './embers';
-import { initInlineGame } from './inline-game';
 import { initNflPreview } from './nfl-preview';
 
 initSite();
@@ -75,33 +73,8 @@ function initPolly(): void {
   }, { passive: true });
 }
 
-// ---- Personal bests and achievements from this device ----
-function initRecords(): void {
-  const r = loadRecords();
-  const fmt = (n: number) => n.toLocaleString();
-  const set = (sel: string, v: string) => { const el = document.querySelector(sel); if (el) el.textContent = v; };
-  if (r.runs > 0) {
-    set('[data-best-score]', fmt(r.bestScore));
-    set('[data-pb-score]', fmt(r.bestScore));
-    set('[data-pb-dist]', `${fmt(r.bestDistance)} m`);
-    set('[data-pb-coins]', fmt(r.totalCoins));
-  }
-  const list = document.querySelector('[data-ach]');
-  if (list) {
-    list.innerHTML = '';
-    for (const a of ACHIEVEMENTS.slice(0, 6)) {
-      const li = document.createElement('li');
-      li.textContent = a.name;
-      if (r.achievements.includes(a.id)) { li.classList.add('got'); li.setAttribute('aria-label', `${a.name}, unlocked`); }
-      list.appendChild(li);
-    }
-  }
-}
-
 initParallax();
 initTilt();
 initPolly();
-initRecords();
 initEmbers(document.querySelector<HTMLCanvasElement>('[data-embers]'), reduced);
 initNflPreview();
-initInlineGame();

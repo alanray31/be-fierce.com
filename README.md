@@ -6,7 +6,7 @@ site through CloudFront and S3, and runs the predictor on Lambda.
 | Path | Contents |
 |---|---|
 | `site/` | Website files (what gets deployed) |
-| `web/` | Source for the homepage, About, Privacy, Accessibility and Fierce Polly. Its build is copied into `site/` |
+| `web/` | Source for the homepage, About, Privacy and Accessibility. Its build is copied into `site/` |
 | `backend/nfl-predictor/` | Source for the `nfl-predictor-refresh` Lambda |
 | `backend/professor-portal/` | PHP academic review portal Lambda and pinned source index |
 | `deploy.json` | Maps files to S3 keys, content types, and cache settings |
@@ -84,7 +84,7 @@ They do not include secret values. The archive is a snapshot and does not update
 
 ## Website source (`web/`)
 
-The homepage, `/about/`, `/privacy/`, `/accessibility/` and the Fierce Polly game at `/fierce-polly/` are
+The homepage, `/about/`, `/privacy/` and `/accessibility/` are
 built from `web/` with Vite and TypeScript (see `web/README.md`). `npm --prefix web run build:site`
 builds them, replaces only the files listed in `web/generated.json` inside `site/`, and updates their
 entries in `deploy.json`. It refuses to overwrite any file it does not own, so the NFL pages, classic
@@ -101,8 +101,8 @@ model" pick'em (saved in the visitor's browser only) and loads Fierce Baller at 
 
 ### Games
 
-- **Fierce Polly** (`/fierce-polly/`, source in `web/`): the 3D game. The homepage plays it in place (Play here),
-  loading the game page in embed mode only when pressed.
+- **Polly & Piper** (formerly Fierce Polly): the 3D game moved to https://keytouch.me/polly/ (source in the
+  `alanray31/keytouch.me` repository, `game/`). `/fierce-polly/` and `/polly/` here redirect to it.
 - **Fierce Baller** (`/app/`): the retro football game, also playable at the bottom of the NFL Predictor.
 
 ## Make a change
