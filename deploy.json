@@ -259,6 +259,12 @@
       "cache_control": "public, max-age=3600"
     },
     {
+      "key": "brand/fierce-shield.png",
+      "file": "brand/fierce-shield.png",
+      "content_type": "image/png",
+      "cache_control": "public, max-age=3600"
+    },
+    {
       "key": "fierce-polly",
       "file": "fierce-polly/index.html",
       "content_type": "text/html; charset=utf-8",
@@ -286,6 +292,12 @@
       "key": "image/index.html",
       "file": "image/index.html",
       "content_type": "text/html"
+    },
+    {
+      "key": "img/fierce-cats-shield.jpg",
+      "file": "img/fierce-cats-shield.jpg",
+      "content_type": "application/octet-stream",
+      "cache_control": "public, max-age=3600"
     },
     {
       "key": "img/og-home.png",
@@ -438,15 +450,15 @@
       "cache_control": "public, max-age=31536000, immutable"
     },
     {
-      "key": "static/home-DrnfXWJr.js",
-      "file": "static/home-DrnfXWJr.js",
-      "content_type": "application/javascript; charset=utf-8",
+      "key": "static/home-BH1_ZsiU.css",
+      "file": "static/home-BH1_ZsiU.css",
+      "content_type": "text/css; charset=utf-8",
       "cache_control": "public, max-age=31536000, immutable"
     },
     {
-      "key": "static/home-Tjoso3p7.css",
-      "file": "static/home-Tjoso3p7.css",
-      "content_type": "text/css; charset=utf-8",
+      "key": "static/home-Cm949L2I.js",
+      "file": "static/home-Cm949L2I.js",
+      "content_type": "application/javascript; charset=utf-8",
       "cache_control": "public, max-age=31536000, immutable"
     },
     {

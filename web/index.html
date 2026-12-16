@@ -23,6 +23,12 @@
 <body data-route="home">
 <!--@nav-->
 
+<!-- Fixed brand artwork that stays put while the page content scrolls over it. -->
+<div class="bf-backdrop">
+  <img class="bf-backdrop-art" src="/img/fierce-cats-shield.jpg" width="1290" height="1812" decoding="async" fetchpriority="high"
+       alt="Full-body illustration of the male and female Fierce Cats standing together in front of a red, black, and silver shield.">
+</div>
+
 <main id="main">
 
   <!-- ============ 1. HERO ============ -->
@@ -52,8 +58,8 @@
     <div class="hero-fore wrap" data-depth="-0.08">
       <div class="logo-stage" data-tilt>
         <div class="logo-glow" aria-hidden="true"></div>
-        <!--@emblem:h:hero-emblem-->
-        <p class="wordmark display" aria-label="Be Fierce"><span class="wm-be">BE</span><span class="wm-fierce">FIERCE</span></p>
+        <img class="hero-emblem hero-shield" src="/brand/fierce-shield.png" width="460" height="555" decoding="async" fetchpriority="high"
+             alt="Be Fierce shield: a silver F on a red and silver shield">
         <p class="wm-tag">Don't be afraid. Be fierce.</p>
       </div>
       <h1 id="hero-title" class="hero-title display">Be bold. Play hard. <span>Be fierce.</span></h1>
