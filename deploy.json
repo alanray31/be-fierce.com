@@ -318,6 +318,60 @@
       "cache_control": "public, max-age=60"
     },
     {
+      "key": "jude-shooter",
+      "file": "jude-shooter/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=60"
+    },
+    {
+      "key": "jude-shooter/",
+      "file": "jude-shooter/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=60"
+    },
+    {
+      "key": "jude-shooter/game.js",
+      "file": "jude-shooter/game.js",
+      "content_type": "text/javascript; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "key": "jude-shooter/img/jude-card.jpg",
+      "file": "jude-shooter/img/jude-card.jpg",
+      "content_type": "image/jpeg",
+      "cache_control": "public, max-age=86400"
+    },
+    {
+      "key": "jude-shooter/img/jude-cheer.png",
+      "file": "jude-shooter/img/jude-cheer.png",
+      "content_type": "image/png",
+      "cache_control": "public, max-age=86400"
+    },
+    {
+      "key": "jude-shooter/img/jude-head.png",
+      "file": "jude-shooter/img/jude-head.png",
+      "content_type": "image/png",
+      "cache_control": "public, max-age=86400"
+    },
+    {
+      "key": "jude-shooter/img/jude-hero.jpg",
+      "file": "jude-shooter/img/jude-hero.jpg",
+      "content_type": "image/jpeg",
+      "cache_control": "public, max-age=86400"
+    },
+    {
+      "key": "jude-shooter/index.html",
+      "file": "jude-shooter/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=60"
+    },
+    {
+      "key": "jude-shooter/style.css",
+      "file": "jude-shooter/style.css",
+      "content_type": "text/css; charset=utf-8",
+      "cache_control": "public, max-age=300"
+    },
+    {
       "key": "nfl",
       "file": "nfl/index.html",
       "content_type": "text/html; charset=utf-8",

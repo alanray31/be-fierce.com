@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0d1a10">
+<meta name="description" content="Jude Shooter: a fast 1v1 soccer game on be-fierce.com. Drag to run, tap Pass, hold Shoot. Plays on phones and keyboards.">
+<title>Jude Shooter · Be Fierce</title>
+<link rel="icon" href="/jude-shooter/img/jude-head.png" type="image/png">
+<link rel="apple-touch-icon" href="/jude-shooter/img/jude-head.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Jude Shooter">
+<meta property="og:title" content="Jude Shooter · Be Fierce">
+<meta property="og:description" content="1v1 soccer. Beat the defender, beat the keeper, be fierce.">
+<meta property="og:image" content="https://be-fierce.com/jude-shooter/img/jude-card.jpg">
+<link rel="stylesheet" href="/jude-shooter/style.css?v=1">
+</head>
+<body>
+<div id="stage" class="stage">
+  <canvas id="pitch" aria-label="Soccer pitch"></canvas>
+
+  <header class="hud" aria-live="polite">
+    <a class="home" href="/" aria-label="Be Fierce home">&#8592;</a>
+    <div class="score">
+      <span class="team jude"><img src="/jude-shooter/img/jude-head.png" alt="">JUDE</span>
+      <b id="s-jude">0</b><i>–</i><b id="s-cpu">0</b>
+      <span class="team cpu">RIVAL</span>
+    </div>
+    <span id="clock" class="clock">3:00</span>
+    <button id="pause" class="pause" aria-label="Pause">II</button>
+  </header>
+
+  <div id="stick" class="stick" aria-hidden="true"><i></i></div>
+
+  <div class="pad">
+    <button id="btn-pass" class="btn pass" aria-label="Pass">PASS</button>
+    <button id="btn-shoot" class="btn shoot" aria-label="Shoot, hold for power"><span id="power" class="power"></span><em>SHOOT</em></button>
+  </div>
+
+  <div id="banner" class="banner" hidden><img src="/jude-shooter/img/jude-cheer.png" alt=""><strong>GOAL!</strong></div>
+  <p id="toast" class="toast" hidden></p>
+
+  <section id="menu" class="menu">
+    <div class="menu-card">
+      <img class="hero" src="/jude-shooter/img/jude-hero.jpg" alt="Jude in his soccer kit, foot on the ball">
+      <div class="menu-body">
+        <p class="eyebrow">BE FIERCE ARCADE</p>
+        <h1>JUDE <span>SHOOTER</span></h1>
+        <p id="menu-msg" class="msg">1v1 soccer. Beat the rival, beat the keeper. First to 5 or most goals in 3 minutes wins.</p>
+        <div class="levels" role="radiogroup" aria-label="Difficulty">
+          <button data-level="0" role="radio" aria-checked="false">Rookie</button>
+          <button data-level="1" role="radio" aria-checked="true" class="on">Pro</button>
+          <button data-level="2" role="radio" aria-checked="false">Fierce</button>
+        </div>
+        <button id="play" class="play">KICK OFF</button>
+        <ul class="how">
+          <li><b>Move:</b> drag anywhere on the left side (or arrow keys / WASD)</li>
+          <li><b>Pass:</b> tap to knock the ball ahead and run onto it (X or J)</li>
+          <li><b>Shoot:</b> hold to power up, release to fire. Steer left or right to pick a corner (Space or K)</li>
+          <li><b>Defend:</b> without the ball, Pass and Shoot become Tackle</li>
+        </ul>
+        <p class="best">Best win streak: <b id="best">0</b></p>
+      </div>
+    </div>
+  </section>
+</div>
+<script src="/jude-shooter/game.js?v=1" defer></script>
+</body>
+</html>
