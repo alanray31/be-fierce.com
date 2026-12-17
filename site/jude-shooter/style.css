@@ -1,0 +1,58 @@
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{height:100%;background:#0b130d;color:#f4f6f2;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+.stage{position:fixed;inset:0;touch-action:none}
+#pitch{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+.hud{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent)}
+.hud a,.hud button{pointer-events:auto}
+.home,.pause{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.18);color:#fff;text-decoration:none;font-weight:800}
+.score{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:900;letter-spacing:.04em}
+.score b{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 6px;border-radius:9px;background:#111;border:1px solid rgba(255,255,255,.2);font-size:20px}
+.score i{opacity:.6;font-style:normal}
+.team{display:flex;align-items:center;gap:6px;font-size:13px}
+.team img{width:26px;height:26px;border-radius:50%;object-fit:cover;border:2px solid #39e05f}
+.team.cpu::before{content:"";width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff7a6b,#b3141f 70%);border:2px solid #d9d9df}
+.team.cpu{flex-direction:row}
+.clock{min-width:52px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums;background:rgba(0,0,0,.45);border-radius:10px;padding:6px 8px}
+
+.stick{position:absolute;width:130px;height:130px;margin:-65px 0 0 -65px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.10),rgba(255,255,255,.04));border:2px solid rgba(255,255,255,.28);pointer-events:none;opacity:0;transition:opacity .15s}
+.stick.on{opacity:1}
+.stick i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#bfc6c0 55%,#7d877f);box-shadow:0 6px 16px rgba(0,0,0,.5)}
+
+.pad{position:absolute;right:calc(env(safe-area-inset-right) + 16px);bottom:calc(env(safe-area-inset-bottom) + 22px);width:190px;height:170px;pointer-events:none}
+.btn{position:absolute;pointer-events:auto;display:grid;place-items:center;border-radius:50%;font-weight:900;letter-spacing:.06em;box-shadow:0 10px 24px rgba(0,0,0,.55),inset 0 -6px 0 rgba(0,0,0,.25),inset 0 4px 0 rgba(255,255,255,.35);transition:transform .06s}
+.btn:active,.btn.down{transform:scale(.92)}
+.pass{left:0;bottom:6px;width:78px;height:78px;font-size:14px;background:radial-gradient(circle at 35% 30%,#7ef59a,#1fae45 60%,#0e6f2a);color:#04210c}
+.shoot{right:0;top:0;width:112px;height:112px;font-size:17px;background:radial-gradient(circle at 35% 30%,#fff07a,#f2b705 55%,#a86d00);color:#2a1a00;overflow:hidden}
+.shoot em{position:relative;font-style:normal}
+.power{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(0deg,rgba(255,60,30,.85),rgba(255,140,30,.6))}
+.btn.tackle{background:radial-gradient(circle at 35% 30%,#ff8f80,#e0262f 58%,#7d0b12);color:#fff}
+
+.banner{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+.banner img{width:min(40vw,190px);filter:drop-shadow(0 10px 24px rgba(0,0,0,.6))}
+.banner strong{margin-top:-14px;font-size:clamp(46px,12vw,92px);font-weight:900;font-style:italic;letter-spacing:.02em;color:#fff;-webkit-text-stroke:3px #0b5a1e;text-shadow:0 6px 0 #0b5a1e,0 12px 30px rgba(0,0,0,.6)}
+.banner.cpu strong{-webkit-text-stroke-color:#7a0d14;text-shadow:0 6px 0 #7a0d14,0 12px 30px rgba(0,0,0,.6)}
+@keyframes pop{from{transform:translate(-50%,-50%) scale(.3);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+.toast{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 64px);transform:translateX(-50%);padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.6);font-weight:800;font-size:14px;pointer-events:none;white-space:nowrap}
+
+.menu{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:radial-gradient(ellipse at 50% 30%,rgba(20,60,30,.55),rgba(0,0,0,.82));overflow:auto;touch-action:pan-y}
+.menu[hidden]{display:none}
+.menu-card{display:flex;width:min(760px,100%);border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#18201a,#0d110e);border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.hero{width:42%;object-fit:cover;object-position:50% 20%}
+.menu-body{flex:1;padding:22px 22px 18px}
+.eyebrow{font-size:11px;letter-spacing:.2em;color:#39e05f;font-weight:800}
+h1{font-size:clamp(34px,7vw,52px);font-weight:900;font-style:italic;line-height:1;margin:6px 0 10px}
+h1 span{color:#f2b705}
+.msg{color:#c9d2ca;font-size:15px;line-height:1.4}
+.levels{display:flex;gap:8px;margin:16px 0 12px}
+.levels button{flex:1;padding:10px 0;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);font-weight:800}
+.levels button.on{background:#39e05f;color:#04210c;border-color:#39e05f}
+.play{width:100%;padding:16px;border-radius:14px;font-size:20px;font-weight:900;letter-spacing:.08em;background:linear-gradient(180deg,#ffe35c,#f2b705);color:#2a1a00;box-shadow:0 8px 0 #9a6400,0 14px 30px rgba(0,0,0,.5)}
+.play:active{transform:translateY(4px);box-shadow:0 4px 0 #9a6400}
+.how{list-style:none;margin:16px 0 8px;font-size:13px;color:#aeb8af;display:grid;gap:5px}
+.how b{color:#fff}
+.best{font-size:13px;color:#aeb8af}
+@media (max-width:640px){.menu-card{flex-direction:column}.hero{width:100%;height:30vh;object-position:50% 12%}.how{font-size:12px}}
+@media (max-height:500px){.pad{transform:scale(.82);transform-origin:100% 100%}.menu-card{max-height:none}.hero{height:auto}}
