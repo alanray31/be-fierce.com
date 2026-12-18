@@ -168,9 +168,47 @@ resource "aws_lambda_permission" "piper_url_invoke" {
   invoked_via_function_url = true
 }
 
+# CloudWatch alarms cannot publish to a topic encrypted with the AWS managed
+# alias/aws/sns key, so the alarm topic gets its own key that CloudWatch may use.
+data "aws_iam_policy_document" "piper_alarms_key" {
+  statement {
+    sid       = "AccountAdministersKeyThroughIam"
+    actions   = ["kms:*"]
+    resources = ["*"]
+    principals {
+      type        = "AWS"
+      identifiers = ["arn:aws:iam::${data.aws_caller_identity.piper.account_id}:root"]
+    }
+  }
+
+  statement {
+    sid       = "CloudWatchAlarmsPublish"
+    actions   = ["kms:Decrypt", "kms:GenerateDataKey*"]
+    resources = ["*"]
+    principals {
+      type        = "Service"
+      identifiers = ["cloudwatch.amazonaws.com"]
+    }
+  }
+}
+
+data "aws_caller_identity" "piper" {}
+
+resource "aws_kms_key" "piper_alarms" {
+  description             = "Piper Shop alarm topic"
+  enable_key_rotation     = true
+  deletion_window_in_days = 7
+  policy                  = data.aws_iam_policy_document.piper_alarms_key.json
+}
+
+resource "aws_kms_alias" "piper_alarms" {
+  name          = "alias/piper-shop-alarms"
+  target_key_id = aws_kms_key.piper_alarms.key_id
+}
+
 resource "aws_sns_topic" "piper_alarms" {
   name              = "piper-shop-alarms"
-  kms_master_key_id = "alias/aws/sns"
+  kms_master_key_id = aws_kms_key.piper_alarms.arn
 }
 
 resource "aws_sns_topic_subscription" "piper_alarm_email" {

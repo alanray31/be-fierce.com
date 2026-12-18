@@ -85,7 +85,7 @@ cd be-fierce.com && git pull
 ```
 
 The plan should add about 14 resources: the table, secret, role, policy, log group, function, URL, two
-permissions, SNS topic, two alarms, and the optional email subscription. It must destroy nothing. The
+permissions, KMS key and alias, SNS topic, two alarms, and the optional email subscription. It must destroy nothing. The
 script stops if it would.
 
 Then:
@@ -202,8 +202,9 @@ At small-shop volume (a few hundred visits and a few dozen orders a month):
 | Secrets Manager (1 secret) | $0.40 |
 | CloudWatch Logs (30-day retention) + 2 alarms | Under $0.30 |
 | SNS email | Free tier |
+| KMS key for the alarm topic (CloudWatch can't publish to a topic using the AWS managed SNS key) | $1.00 |
 | S3 / CloudFront for the pages | Already part of be-fierce.com; adds about 100 KB of assets |
-| **Total** | **About $1 a month** |
+| **Total** | **About $2 a month** |
 
 Stripe charges its standard processing fee per successful card payment. Check the current rate in the
 Stripe Dashboard.
