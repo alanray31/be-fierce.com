@@ -1,0 +1,55 @@
+{
+  "_note": "Display data for the Piper Sandwich Shop. All products are DRAFTS: no prices, inventory or fulfillment yet. Prices and stock come only from the shop API (DynamoDB), never from this file. Ingredient and allergen lists are proposals to check against the real supplier labels before anything is sold.",
+  "products": [
+    {
+      "id": "classic",
+      "name": "Classic Piper PB&J",
+      "flavor": "Raspberry",
+      "image": "/piper-sandwich/img/product-classic.svg",
+      "description": "Piper's signature: creamy peanut butter and bright raspberry jelly on soft white sandwich bread, cut corner to corner.",
+      "ingredients": ["White sandwich bread (enriched wheat flour, water, sugar, yeast, soybean oil, salt)", "Creamy peanut butter (roasted peanuts, salt)", "Raspberry jelly (raspberries, sugar, pectin, lemon juice)"],
+      "allergens": ["Peanuts", "Wheat (gluten)", "Soy (in most breads)"],
+      "serves": "1 sandwich"
+    },
+    {
+      "id": "strawberry",
+      "name": "Strawberry Piper PB&J",
+      "flavor": "Strawberry",
+      "image": "/piper-sandwich/img/product-strawberry.svg",
+      "description": "A sunny classic with smooth peanut butter and sweet strawberry jam.",
+      "ingredients": ["White sandwich bread (enriched wheat flour, water, sugar, yeast, soybean oil, salt)", "Creamy peanut butter (roasted peanuts, salt)", "Strawberry jam (strawberries, sugar, pectin, lemon juice)"],
+      "allergens": ["Peanuts", "Wheat (gluten)", "Soy (in most breads)"],
+      "serves": "1 sandwich"
+    },
+    {
+      "id": "grape",
+      "name": "Grape Piper PB&J",
+      "flavor": "Grape",
+      "image": "/piper-sandwich/img/product-grape.svg",
+      "description": "The lunchbox legend: peanut butter and deep purple grape jelly.",
+      "ingredients": ["White sandwich bread (enriched wheat flour, water, sugar, yeast, soybean oil, salt)", "Creamy peanut butter (roasted peanuts, salt)", "Grape jelly (grape juice, sugar, pectin, citric acid)"],
+      "allergens": ["Peanuts", "Wheat (gluten)", "Soy (in most breads)"],
+      "serves": "1 sandwich"
+    },
+    {
+      "id": "two-pack",
+      "name": "Piper Sandwich Two-Pack",
+      "flavor": "Choose 2 flavors",
+      "image": "/piper-sandwich/img/product-two-pack.svg",
+      "description": "Two sandwiches to share, in any two of our three flavors.",
+      "ingredients": ["Two sandwiches made with the ingredients listed for each flavor"],
+      "allergens": ["Peanuts", "Wheat (gluten)", "Soy (in most breads)"],
+      "serves": "2 sandwiches"
+    },
+    {
+      "id": "party-pack",
+      "name": "Piper Sandwich Party Pack",
+      "flavor": "Mixed flavors",
+      "image": "/piper-sandwich/img/product-party-pack.svg",
+      "description": "Six sandwiches, two of each flavor, cut into quarters for parties and picnics.",
+      "ingredients": ["Six sandwiches made with the ingredients listed for each flavor"],
+      "allergens": ["Peanuts", "Wheat (gluten)", "Soy (in most breads)"],
+      "serves": "6 sandwiches (24 quarters)"
+    }
+  ]
+}

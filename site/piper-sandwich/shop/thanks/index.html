@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff6e9">
+<meta name="robots" content="noindex">
+<meta name="piper-api" content="">
+<title>Order confirmation · Piper Sandwich Shop</title>
+<link rel="icon" href="/piper-sandwich/img/product-classic.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/piper-sandwich/piper.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="ps-top">
+  <div class="wrap">
+    <a class="ps-brand" href="/piper-sandwich/"><span class="dot" aria-hidden="true"></span>Piper Sandwich</a>
+    <nav class="ps-nav" aria-label="Piper Sandwich">
+      <a href="/piper-sandwich/">Home</a>
+      <a href="/piper-sandwich/recipe/">Recipe</a>
+      <a href="/piper-sandwich/shop/">Shop</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap article" style="padding:48px 0">
+  <div class="card" style="text-align:center">
+    <img src="/piper-sandwich/img/step-6.svg" width="400" height="300" alt="" style="margin:0 auto 10px;max-width:280px">
+    <h1 id="title" style="font-size:2.2rem">Checking your order…</h1>
+    <p id="detail" role="status" aria-live="polite">One moment while we confirm your payment with Stripe.</p>
+    <div id="summary"></div>
+    <p style="margin-top:20px"><a class="btn btn-pb" href="/piper-sandwich/shop/">Back to the shop</a></p>
+    <p style="font-size:.9rem;color:var(--muted)">Questions or a problem with your order? Email <a href="mailto:befiercesports@gmail.com">befiercesports@gmail.com</a> within 24 hours.</p>
+  </div>
+</main>
+<script>
+(() => {
+  'use strict';
+  const api = (window.PIPER_API_OVERRIDE ?? document.querySelector('meta[name="piper-api"]').content).replace(/\/$/, '');
+  const sid = new URLSearchParams(location.search).get('session_id') || '';
+  const title = document.getElementById('title');
+  const detail = document.getElementById('detail');
+  const summary = document.getElementById('summary');
+  const money = (c) => (c / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  if (!api || !/^cs_(test|live)_[A-Za-z0-9]{10,200}$/.test(sid)) {
+    title.textContent = 'No order to show';
+    detail.textContent = 'We could not find an order on this page. If you just paid, check your email receipt from Stripe.';
+    return;
+  }
+  let tries = 0;
+  async function check() {
+    tries += 1;
+    try {
+      const r = await fetch(`${api}/order?session_id=${encodeURIComponent(sid)}`);
+      const o = await r.json();
+      if (r.ok && o.status === 'paid') {
+        try { localStorage.removeItem('piper.cart.v1'); } catch { /* private mode */ }
+        title.textContent = 'Thank you! Your order is confirmed.';
+        detail.textContent = `Order ${o.order_ref}. A receipt is on its way from Stripe.`;
+        summary.innerHTML = `<ul style="list-style:none;padding:0">${o.items.map((i) => `<li>${esc(i.quantity)} × ${esc(i.name)}</li>`).join('')}</ul><p><strong>Total paid: ${money(o.total_cents)}</strong></p>`;
+        return;
+      }
+      if (r.ok && (o.status === 'canceled' || o.status === 'expired')) {
+        title.textContent = 'Payment not completed';
+        detail.textContent = 'No payment was taken. Your sandwiches are back in stock. You can try again from the shop.';
+        return;
+      }
+    } catch { /* retry below */ }
+    if (tries < 8) { setTimeout(check, 1500 * tries); return; }
+    title.textContent = 'Still confirming…';
+    detail.textContent = 'Your payment is being confirmed. You will get a Stripe receipt by email once it completes.';
+  }
+  check();
+})();
+</script>
+</body>
+</html>

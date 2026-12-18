@@ -32,6 +32,7 @@ terraform version | head -1
 
 python3 scripts/package_mail_forwarder.py
 python3 scripts/package_app_api.py
+python3 scripts/package_piper_shop.py
 
 terraform -chdir=infra init -input=false -lockfile=readonly
 terraform -chdir=infra fmt -check
