@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff6e9">
+<!-- Shop API (Lambda function URL from `terraform output piper_shop_url`). Empty = preview mode: products show, checkout is off. -->
+<meta name="piper-api" content="">
+<title>Piper Sandwich Shop</title>
+<meta name="description" content="The Piper Sandwich Shop: Classic, Strawberry and Grape PB&amp;J, plus Two-Packs and Party Packs. Coming soon.">
+<link rel="icon" href="/piper-sandwich/img/product-classic.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/piper-sandwich/piper.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="notice-bar" id="sales-banner" role="status">Coming soon! Our sandwiches aren't for sale yet. Make your own with <a href="/piper-sandwich/recipe/">Piper's recipe</a>.</div>
+<header class="ps-top">
+  <div class="wrap">
+    <a class="ps-brand" href="/piper-sandwich/"><span class="dot" aria-hidden="true"></span>Piper Sandwich</a>
+    <nav class="ps-nav" aria-label="Piper Sandwich">
+      <a href="/piper-sandwich/">Home</a>
+      <a href="/piper-sandwich/recipe/">Recipe</a>
+      <a href="/piper-sandwich/shop/" aria-current="page">Shop</a>
+    </nav>
+    <button class="ps-cart-btn" type="button" data-open-cart aria-controls="cart" aria-expanded="false">Cart<span class="count" data-cart-count aria-label="items in cart">0</span></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" style="padding-bottom:10px">
+    <div class="wrap" style="grid-template-columns:1fr">
+      <div>
+        <p class="tagline">Made with love, one sandwich at a time.</p>
+        <h1>Piper Sandwich Shop</h1>
+        <p class="lede">Fresh peanut butter and jelly sandwiches in three flavors, plus packs for sharing. Every product contains <strong>peanuts</strong> and <strong>wheat</strong>.</p>
+      </div>
+    </div>
+  </section>
+  <section style="padding-top:10px">
+    <div class="wrap">
+      <div class="products" id="products" aria-live="polite"><p>Loading products…</p></div>
+      <div class="notice draft" style="margin-top:28px" role="note">
+        <h3>Ordering, fulfillment and refunds</h3>
+        <p style="margin:0">When ordering opens, payment will be handled securely by Stripe. We never see or store your card number. We'll ask only for what's needed to deliver your order. Orders will be prepared fresh and offered only where our food business and delivery requirements are met. If something is wrong with your order, contact <a href="mailto:befiercesports@gmail.com">befiercesports@gmail.com</a> within 24 hours for a refund or replacement. For food safety, we can't accept returns of food.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="drawer" id="cart" aria-hidden="true">
+  <div class="scrim" data-close-cart></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    <header style="display:flex;justify-content:space-between;align-items:center">
+      <h2 id="cart-title" style="margin:0;font-size:1.5rem">Your cart</h2>
+      <button class="btn btn-ghost" type="button" data-close-cart style="padding:8px 14px">Close</button>
+    </header>
+    <div class="items" data-cart-items></div>
+    <footer>
+      <div class="totals" data-cart-totals></div>
+      <p class="msg" data-cart-msg role="status" aria-live="polite"></p>
+      <button class="btn btn-grape" type="button" data-checkout style="width:100%">Checkout</button>
+      <p style="font-size:.82rem;color:var(--muted);margin:10px 0 0">Prices are confirmed on the secure Stripe checkout page. Taxes and delivery, if any, are shown there before you pay.</p>
+    </footer>
+  </div>
+</div>
+
+<footer class="ps-foot">
+  <div class="wrap">
+    <div><strong>Piper Sandwich</strong><br><small>Made with love, one sandwich at a time.</small></div>
+    <div><a href="/">Be Fierce home</a> · <a href="https://keytouch.me/">Keytouch</a> · <a href="/privacy/">Privacy</a></div>
+  </div>
+</footer>
+<script src="/piper-sandwich/site.js?v=1" defer></script>
+<script src="/piper-sandwich/shop.js?v=1" defer></script>
+</body>
+</html>
