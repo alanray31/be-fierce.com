@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Piper Sandwich Shop | Piper Sandwich</title>
+<meta name="description" content="The Piper Sandwich Shop: Classic, Strawberry and Grape Piper PB&amp;J, two-packs and party packs, with full ingredient and allergen details. Sandwiches are not for sale yet.">
+<meta name="theme-color" content="#fff6e8">
+<link rel="canonical" href="https://be-fierce.com/piper-sandwich/shop/">
+<link rel="icon" href="/brand/emblem.svg" type="image/svg+xml">
+<meta property="og:title" content="Piper Sandwich Shop">
+<meta property="og:description" content="Made with love, one sandwich at a time.">
+<meta property="og:image" content="https://be-fierce.com/img/og-home.png">
+<link rel="stylesheet" href="/src/styles/base.css">
+<link rel="stylesheet" href="/src/piper/piper.css">
+</head>
+<body data-route="piper-sandwich" class="piper">
+<!--@nav-->
+<main id="main" class="pb-main shop-main">
+  <div class="wrap">
+    <header class="shop-head">
+      <div>
+        <h1>Piper Sandwich Shop</h1>
+        <p class="pb-intro" style="margin:8px 0 0">Made with love, one sandwich at a time.</p>
+      </div>
+      <a class="pb-btn alt" href="/piper-sandwich/recipe/">Make one at home</a>
+    </header>
+    <div class="notice" id="shop-notice" role="status"><p><b>Sandwiches are not for sale yet.</b> These are proposed products.</p></div>
+
+    <section aria-label="Products">
+      <div class="products" id="products" aria-busy="true"></div>
+      <noscript><p>Turn on JavaScript to see the products and use the cart.</p></noscript>
+    </section>
+
+    <section class="pb-section" aria-labelledby="allergens-h">
+      <div class="label" style="max-width:44rem">
+        <h2 id="allergens-h">Allergens in every Piper sandwich</h2>
+        <p class="contains" id="allergen-statement">Contains peanuts and wheat (gluten).</p>
+        <p>Ingredient lists show the planned recipe. When sales open, each package will carry a full label with the exact brands used.</p>
+      </div>
+    </section>
+
+    <section class="pb-section" aria-labelledby="how-h">
+      <h2 id="how-h">How orders will work</h2>
+      <p>These are our proposed policies. They will be confirmed before the first sandwich is sold.</p>
+      <div class="policy">
+        <div><h3>Making and pickup</h3><p>Sandwiches will be made fresh to order and offered for local pickup or delivery in our area only. We won't ship sandwiches by mail.</p></div>
+        <div><h3>Refunds</h3><p>If an order is wrong, missing or not right, contact us the same day for a full refund. Orders canceled before we start making them are refunded in full.</p></div>
+        <div><h3>Payment and privacy</h3><p>Payment happens on Stripe's secure checkout. We never see or store card numbers, and you don't need an account to order.</p></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<button class="pb-btn cart-fab" id="cart-open" type="button" aria-haspopup="dialog" aria-controls="cart" aria-label="Open cart, 0 items">Cart <span class="count" id="cart-count">0</span></button>
+<dialog class="cart" id="cart" aria-labelledby="cart-h">
+  <div class="cart-inner">
+    <div class="cart-top"><h2 id="cart-h">Your cart</h2><button class="icon-btn" id="cart-close" type="button" aria-label="Close cart">&times;</button></div>
+    <ul class="cart-lines" id="cart-lines"></ul>
+    <div class="cart-sum">
+      <div class="row"><span>Subtotal</span><span id="cart-subtotal">$0.00</span></div>
+      <p class="cart-msg" id="cart-msg" role="alert"></p>
+      <button class="pb-btn" id="checkout" type="button" disabled>Checkout opens soon</button>
+      <p class="fine" id="checkout-note">Checkout is closed while we finish food safety, labeling and delivery checks.</p>
+    </div>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<!--@footer-->
+<script type="module" src="/src/piper/shop.ts"></script>
+</body>
+</html>

@@ -438,6 +438,156 @@
       "cache_control": "public, max-age=300"
     },
     {
+      "key": "piper-sandwich",
+      "file": "piper-sandwich/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=60"
+    },
+    {
+      "key": "piper-sandwich/",
+      "file": "piper-sandwich/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=60"
+    },
+    {
+      "key": "piper-sandwich/config.json",
+      "file": "piper-sandwich/config.json",
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "key": "piper-sandwich/img/classic.svg",
+      "file": "piper-sandwich/img/classic.svg",
+      "content_type": "image/svg+xml",
+      "cache_control": "public, max-age=3600"
+    },
+    {
+      "key": "piper-sandwich/img/grape.svg",
+      "file": "piper-sandwich/img/grape.svg",
+      "content_type": "image/svg+xml",
+      "cache_control": "public, max-age=3600"
+    },
+    {
+      "key": "piper-sandwich/img/hero-sandwich.svg",
+      "file": "piper-sandwich/img/hero-sandwich.svg",
+      "content_type": "image/svg+xml",
+      "cache_control": "public, max-age=3600"
+    },
+    {
+      "key": "piper-sandwich/img/party-pack.svg",
+      "file": "piper-sandwich/img/party-pack.svg",
+      "content_type": "image/svg+xml",
+      "cache_control": "public, max-age=3600"
+    },
+    {
+      "key": "piper-sandwich/img/step-1-wash.svg",
+      "file": "piper-sandwich/img/step-1-wash.svg",
+      "content_type": "image/svg+xml",
+      "cache_control": "public, max-age=3600"
+    },
+    {
+      "key": "piper-sandwich/img/step-2-slices.svg",
+      "file": "piper-sandwich/img/step-2-slices.svg",
+      "content_type": "image/svg+xml",
+      "cache_control": "public, max-age=3600"
+    },
+    {
+      "key": "piper-sandwich/img/step-3-peanut-butter.svg",
+      "file": "piper-sandwich/img/step-3-peanut-butter.svg",
+      "content_type": "image/svg+xml",
+      "cache_control": "public, max-age=3600"
+    },
+    {
+      "key": "piper-sandwich/img/step-4-jelly.svg",
+      "file": "piper-sandwich/img/step-4-jelly.svg",
+      "content_type": "image/svg+xml",
+      "cache_control": "public, max-age=3600"
+    },
+    {
+      "key": "piper-sandwich/img/step-5-together.svg",
+      "file": "piper-sandwich/img/step-5-together.svg",
+      "content_type": "image/svg+xml",
+      "cache_control": "public, max-age=3600"
+    },
+    {
+      "key": "piper-sandwich/img/step-6-slice.svg",
+      "file": "piper-sandwich/img/step-6-slice.svg",
+      "content_type": "image/svg+xml",
+      "cache_control": "public, max-age=3600"
+    },
+    {
+      "key": "piper-sandwich/img/strawberry.svg",
+      "file": "piper-sandwich/img/strawberry.svg",
+      "content_type": "image/svg+xml",
+      "cache_control": "public, max-age=3600"
+    },
+    {
+      "key": "piper-sandwich/img/two-pack.svg",
+      "file": "piper-sandwich/img/two-pack.svg",
+      "content_type": "image/svg+xml",
+      "cache_control": "public, max-age=3600"
+    },
+    {
+      "key": "piper-sandwich/index.html",
+      "file": "piper-sandwich/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=60"
+    },
+    {
+      "key": "piper-sandwich/order",
+      "file": "piper-sandwich/order/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=60"
+    },
+    {
+      "key": "piper-sandwich/order/",
+      "file": "piper-sandwich/order/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=60"
+    },
+    {
+      "key": "piper-sandwich/order/index.html",
+      "file": "piper-sandwich/order/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=60"
+    },
+    {
+      "key": "piper-sandwich/recipe",
+      "file": "piper-sandwich/recipe/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=60"
+    },
+    {
+      "key": "piper-sandwich/recipe/",
+      "file": "piper-sandwich/recipe/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=60"
+    },
+    {
+      "key": "piper-sandwich/recipe/index.html",
+      "file": "piper-sandwich/recipe/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=60"
+    },
+    {
+      "key": "piper-sandwich/shop",
+      "file": "piper-sandwich/shop/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=60"
+    },
+    {
+      "key": "piper-sandwich/shop/",
+      "file": "piper-sandwich/shop/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=60"
+    },
+    {
+      "key": "piper-sandwich/shop/index.html",
+      "file": "piper-sandwich/shop/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=60"
+    },
+    {
       "key": "polly",
       "file": "polly-redirect.html",
       "content_type": "text/html; charset=utf-8",
@@ -489,6 +639,48 @@
       "key": "static/about-C0xVnARj.css",
       "file": "static/about-C0xVnARj.css",
       "content_type": "text/css; charset=utf-8",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "static/api-gsb97wqv.js",
+      "file": "static/api-gsb97wqv.js",
+      "content_type": "application/javascript; charset=utf-8",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "static/atkinson-hyperlegible-latin-400-normal-BbWidj28.woff",
+      "file": "static/atkinson-hyperlegible-latin-400-normal-BbWidj28.woff",
+      "content_type": "font/woff",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "static/atkinson-hyperlegible-latin-400-normal-BrHNak5F.woff2",
+      "file": "static/atkinson-hyperlegible-latin-400-normal-BrHNak5F.woff2",
+      "content_type": "font/woff2",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "static/atkinson-hyperlegible-latin-700-normal-BK6Glc0m.woff",
+      "file": "static/atkinson-hyperlegible-latin-700-normal-BK6Glc0m.woff",
+      "content_type": "font/woff",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "static/atkinson-hyperlegible-latin-700-normal-GZI4o3u0.woff2",
+      "file": "static/atkinson-hyperlegible-latin-700-normal-GZI4o3u0.woff2",
+      "content_type": "font/woff2",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "static/bagel-fat-one-latin-400-normal-BFAfIXLM.woff",
+      "file": "static/bagel-fat-one-latin-400-normal-BFAfIXLM.woff",
+      "content_type": "font/woff",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "static/bagel-fat-one-latin-400-normal-CB1T13M1.woff2",
+      "file": "static/bagel-fat-one-latin-400-normal-CB1T13M1.woff2",
+      "content_type": "font/woff2",
       "cache_control": "public, max-age=31536000, immutable"
     },
     {
@@ -564,6 +756,30 @@
       "cache_control": "public, max-age=31536000, immutable"
     },
     {
+      "key": "static/piper-DMSSxMYZ.css",
+      "file": "static/piper-DMSSxMYZ.css",
+      "content_type": "text/css; charset=utf-8",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "static/piperOrder-MblO4VUe.js",
+      "file": "static/piperOrder-MblO4VUe.js",
+      "content_type": "application/javascript; charset=utf-8",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "static/piperRecipe-BFF05Ld1.js",
+      "file": "static/piperRecipe-BFF05Ld1.js",
+      "content_type": "application/javascript; charset=utf-8",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "key": "static/piperShop-BDl6rUh9.js",
+      "file": "static/piperShop-BDl6rUh9.js",
+      "content_type": "application/javascript; charset=utf-8",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
       "key": "static/site-DT_nneMS.js",
       "file": "static/site-DT_nneMS.js",
       "content_type": "application/javascript; charset=utf-8",
@@ -635,6 +851,18 @@
     {
       "url": "https://be-fierce.com/privacy/",
       "contains": "local storage"
+    },
+    {
+      "url": "https://be-fierce.com/piper-sandwich/",
+      "contains": "Made with love, one sandwich at a time"
+    },
+    {
+      "url": "https://be-fierce.com/piper-sandwich/recipe/",
+      "contains": "How to Make a Piper Sandwich"
+    },
+    {
+      "url": "https://be-fierce.com/piper-sandwich/shop/",
+      "contains": "Piper Sandwich Shop"
     }
   ]
 }

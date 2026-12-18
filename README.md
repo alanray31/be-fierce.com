@@ -8,6 +8,7 @@ site through CloudFront and S3, and runs the predictor on Lambda.
 | `site/` | Website files (what gets deployed) |
 | `web/` | Source for the homepage, About, Privacy and Accessibility. Its build is copied into `site/` |
 | `backend/nfl-predictor/` | Source for the `nfl-predictor-refresh` Lambda |
+| `backend/piper-shop/` | Piper Sandwich Shop API (Stripe test mode only; see `docs/piper-sandwich.md`) |
 | `backend/professor-portal/` | PHP academic review portal Lambda and pinned source index |
 | `deploy.json` | Maps files to S3 keys, content types, and cache settings |
 | `infra/` | Deployment role and the archive bucket for both sites |
@@ -98,6 +99,13 @@ between this week's picks, schedule, scorecard, teams, how it works and Fierce B
 and opens the right group for menu links and `#game-...` links. `fun.js` adds the next-kickoff countdown, "Beat the
 model" pick'em (saved in the visitor's browser only) and loads Fierce Baller at the bottom of the page on demand.
 `app.js` still renders all predictor data; QB scenarios fold into a drop-down in each card.
+
+### Piper Sandwich
+
+`/piper-sandwich/` (landing), `/piper-sandwich/recipe/` and `/piper-sandwich/shop/` are built from `web/piper-sandwich/`.
+The shop is a preview: every product is a draft and checkout is off. The API, its Terraform (`infra/piper-shop.tf`),
+security design, staging steps, costs, rollback, image slots and the production readiness checklist are in
+`docs/piper-sandwich.md`. Live food sales stay off until that checklist is done.
 
 ### Games
 

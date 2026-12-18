@@ -45,6 +45,8 @@ function preloadFonts(): Plugin {
 // stays light. /fierce-polly/ is now a redirect to keytouch.me/polly/.
 export default defineConfig({
   base: '/',
+  // The shop reads its price list from ../backend/piper-shop/catalog.json (the server's copy).
+  server: { fs: { allow: ['..'] } },
   plugins: [partials(), preloadFonts()],
   build: {
     outDir: 'dist',
@@ -58,6 +60,10 @@ export default defineConfig({
         privacy: resolve(__dirname, 'privacy/index.html'),
         accessibility: resolve(__dirname, 'accessibility/index.html'),
         polly: resolve(__dirname, 'fierce-polly/index.html'),
+        piper: resolve(__dirname, 'piper-sandwich/index.html'),
+        piperRecipe: resolve(__dirname, 'piper-sandwich/recipe/index.html'),
+        piperShop: resolve(__dirname, 'piper-sandwich/shop/index.html'),
+        piperOrder: resolve(__dirname, 'piper-sandwich/order/index.html'),
       },
     },
   },

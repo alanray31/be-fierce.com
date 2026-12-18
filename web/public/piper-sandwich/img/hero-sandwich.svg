@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="A peanut butter and jelly sandwich cut in half">
+<ellipse cx="160" cy="212" rx="140" ry="20" fill="#fff" stroke="#EAD3BC" stroke-width="3"/>
+<ellipse cx="160" cy="210" rx="115" ry="9" fill="#3b2314" opacity=".07"/><g transform="translate(150 22) rotate(8) scale(1)">
+<path d="M6 100 Q-2 58 28 32 Q56 6 94 14 Q136 22 140 62 Q144 90 136 104Z" fill="#C07F43"/>
+<path d="M16 100 Q10 62 36 40 Q60 20 92 28 Q126 36 128 68 Q130 92 124 102Z" fill="#FDF1DC"/>
+<circle cx="60" cy="66" r="3" fill="#EAD2AB"/><circle cx="92" cy="54" r="2.5" fill="#EAD2AB"/><circle cx="104" cy="82" r="2" fill="#EAD2AB"/>
+<path d="M2 100 L140 104 Q144 114 136 118 L6 118 Q-2 112 2 100Z" fill="#6E3391"/>
+<path d="M4 118 L138 118 Q142 128 136 134 L8 134 Q0 128 4 118Z" fill="#B97A3D"/>
+<path d="M24 117 q5 16 10 0 M70 117 q4 10 8 0 M112 117 q6 18 12 0" fill="#6E3391"/>
+<path d="M14 124 h118" stroke="#D9A066" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+<rect x="2" y="134" width="138" height="24" rx="8" fill="#C07F43"/>
+<rect x="8" y="134" width="126" height="17" rx="6" fill="#FDF1DC"/>
+</g><g transform="translate(34 52) rotate(-4) scale(1)">
+<path d="M6 100 Q-2 58 28 32 Q56 6 94 14 Q136 22 140 62 Q144 90 136 104Z" fill="#C07F43"/>
+<path d="M16 100 Q10 62 36 40 Q60 20 92 28 Q126 36 128 68 Q130 92 124 102Z" fill="#FDF1DC"/>
+<circle cx="60" cy="66" r="3" fill="#EAD2AB"/><circle cx="92" cy="54" r="2.5" fill="#EAD2AB"/><circle cx="104" cy="82" r="2" fill="#EAD2AB"/>
+<path d="M2 100 L140 104 Q144 114 136 118 L6 118 Q-2 112 2 100Z" fill="#D93A6E"/>
+<path d="M4 118 L138 118 Q142 128 136 134 L8 134 Q0 128 4 118Z" fill="#B97A3D"/>
+<path d="M24 117 q5 16 10 0 M70 117 q4 10 8 0 M112 117 q6 18 12 0" fill="#D93A6E"/>
+<path d="M14 124 h118" stroke="#D9A066" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+<rect x="2" y="134" width="138" height="24" rx="8" fill="#C07F43"/>
+<rect x="8" y="134" width="126" height="17" rx="6" fill="#FDF1DC"/>
+</g><path d="M276 30 c-7 -12 -24 -5 -18 7 c4 9 18 16 18 16 s14 -7 18 -16 c6 -12 -11 -19 -18 -7z" fill="#D93A6E"/>
+</svg>
