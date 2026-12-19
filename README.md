@@ -65,6 +65,11 @@ It runs every hour and needs no API keys or new settings. All data calls happen 
   replacement rules. The weights are in `model.py`. Clinch weights are negative because clinched teams did worse than expected; in the
   2021-2025 check, positive weights made predictions worse. QB form, age, and time played did not
   help consistently, so only comparison models use them. Do not tune weights to later seasons that have already been checked.
+- **Integrity:** from this change, each new pick has an `integrity` SHA-256 of its canonical JSON
+  (`integrity.py`). Older picks are reported as `unsealed`, never as failures.
+- **Weekly report:** `python3 scripts/nfl_weekly_report.py data.json` writes the weekly report for every week
+  whose games are all final. Final games without a pregame pick are `MISSING_PREGAME_PREDICTION` and count
+  against coverage, not accuracy. The `NFL weekly report` workflow runs it on Tuesdays. See `docs/predictor/`.
 - **Saved runs:** `__runs__#<game_id>` adds one entry per run and is never written within 6 minutes of
   kickoff. To read one, use `runs.unpack()`. If a run cannot be saved, the data checks show a warning. Pick
   scans still read these items in DynamoDB but do not return them.

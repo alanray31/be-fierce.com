@@ -1,0 +1,40 @@
+name: NFL weekly report
+
+# Reads the public data.json and writes the weekly report to the run summary.
+# No AWS access and no writes to the repository. It reports only weeks whose games are all final,
+# so a late or rescheduled game simply leaves that week out until it is played.
+on:
+  schedule:
+    - cron: '17 16 * * 2'   # Tuesdays 16:17 UTC; rerunning on any day is safe
+  workflow_dispatch:
+    inputs:
+      week:
+        description: 'Week number (blank = every completed week)'
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Download the published predictions
+        run: curl -fsS --retry 3 -o "$RUNNER_TEMP/data.json" https://be-fierce.com/nfl/data.json
+      - name: Write the report
+        env:
+          WEEK: ${{ inputs.week }}
+        run: |
+          out="$RUNNER_TEMP/reports"
+          if [ -n "$WEEK" ]; then
+            case "$WEEK" in *[!0-9]*) echo "week must be a number"; exit 1;; esac
+            python3 scripts/nfl_weekly_report.py "$RUNNER_TEMP/data.json" --out "$out" --week "$WEEK"
+          else
+            python3 scripts/nfl_weekly_report.py "$RUNNER_TEMP/data.json" --out "$out"
+          fi
+          latest=$(ls "$out"/*.md 2>/dev/null | sort | tail -1)
+          if [ -n "$latest" ]; then cat "$latest" >> "$GITHUB_STEP_SUMMARY"; fi

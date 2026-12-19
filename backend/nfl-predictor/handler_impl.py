@@ -16,6 +16,7 @@ import context
 import evaluate
 import evidence
 import feeds
+import integrity
 import model
 import news
 import playoffs
@@ -95,7 +96,8 @@ class DynamoStore:
             pass
 
     def put_if_absent(self, item: dict) -> bool:
-        clean = json.loads(json.dumps(item), parse_float=Decimal)
+        # New picks carry a checksum so later edits can be detected (see integrity.py).
+        clean = json.loads(json.dumps(integrity.seal(item)), parse_float=Decimal)
         try:
             self.table.put_item(Item=clean, ConditionExpression=self._attr('game_id').not_exists())
             return True

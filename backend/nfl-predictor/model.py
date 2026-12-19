@@ -306,14 +306,19 @@ def run_history(games: list[dict], schedule: list[dict] | None=None, qb_elo: flo
     return (eng, rows, qbs)
 
 def score_error(rows: list[dict]) -> dict:
+    """Projected-score errors. Margin is home minus away; bias is projected minus actual."""
     sel = [r for r in rows if r.get('proj')]
     n = len(sel)
     if not n:
-        return {'games': 0, 'margin_mae': None, 'total_mae': None, 'team_points_mae': None}
-    m = sum((abs(r['proj']['home'] - r['proj']['away'] - (r['game']['home_score'] - r['game']['away_score'])) for r in sel))
+        return {'games': 0, 'margin_mae': None, 'total_mae': None, 'team_points_mae': None,
+                'margin_rmse': None, 'margin_bias': None, 'home_mae': None, 'away_mae': None}
+    diff = [r['proj']['home'] - r['proj']['away'] - (r['game']['home_score'] - r['game']['away_score']) for r in sel]
     t = sum((abs(r['proj']['home'] + r['proj']['away'] - r['game']['home_score'] - r['game']['away_score']) for r in sel))
-    p = sum((abs(r['proj']['home'] - r['game']['home_score']) + abs(r['proj']['away'] - r['game']['away_score']) for r in sel))
-    return {'games': n, 'margin_mae': round(m / n, 1), 'total_mae': round(t / n, 1), 'team_points_mae': round(p / (2 * n), 1)}
+    h = sum(abs(r['proj']['home'] - r['game']['home_score']) for r in sel)
+    a = sum(abs(r['proj']['away'] - r['game']['away_score']) for r in sel)
+    return {'games': n, 'margin_mae': round(sum(abs(d) for d in diff) / n, 1), 'total_mae': round(t / n, 1),
+            'team_points_mae': round((h + a) / (2 * n), 1), 'margin_rmse': round(math.sqrt(sum(d * d for d in diff) / n), 1),
+            'margin_bias': round(sum(diff) / n, 1), 'home_mae': round(h / n, 1), 'away_mae': round(a / n, 1)}
 
 def confidence_label(p_winner: float) -> str:
     if p_winner < 0.55:
@@ -401,7 +406,7 @@ def make_prediction(eng: EloEngine, g: dict, created: datetime, data_cutoff: dat
 def score(records: list[dict]) -> dict:
     n = len(records)
     if not n:
-        return {'games': 0, 'correct': 0, 'incorrect': 0, 'ties': 0, 'accuracy': None, 'accuracy_range': None, 'brier': None, 'log_loss': None, 'calibration': []}
+        return {'games': 0, 'correct': 0, 'incorrect': 0, 'ties': 0, 'accuracy': None, 'accuracy_range': None, 'brier': None, 'log_loss': None, 'calibration_error': None, 'calibration': []}
     decided = [r for r in records if r['outcome'] != 0.5]
     correct = sum((1 for r in decided if (r['p_home'] >= 0.5) == (r['outcome'] == 1.0)))
     brier = sum(((r['p_home'] - r['outcome']) ** 2 for r in records)) / n
@@ -417,7 +422,9 @@ def score(records: list[dict]) -> dict:
                 sel.append((pw, (r['p_home'] >= 0.5) == (r['outcome'] == 1.0)))
         if sel:
             bins.append({'bin': f'{int(lo * 100)}-{int(min(hi, 1) * 100)}%', 'games': len(sel), 'avg_predicted': round(sum((s[0] for s in sel)) / len(sel), 4), 'actual_win_rate': round(sum((s[1] for s in sel)) / len(sel), 4)})
-    return {'games': n, 'correct': correct, 'incorrect': len(decided) - correct, 'ties': n - len(decided), 'accuracy': round(correct / len(decided), 4) if decided else None, 'accuracy_range': evaluate.wilson(correct, len(decided)), 'brier': round(brier, 4), 'log_loss': round(log_loss, 4), 'calibration': bins}
+    # Expected calibration error: game-weighted gap between average confidence and hit rate per bin.
+    ece = round(sum(b['games'] * abs(b['avg_predicted'] - b['actual_win_rate']) for b in bins) / len(decided), 4) if decided else None
+    return {'games': n, 'correct': correct, 'incorrect': len(decided) - correct, 'ties': n - len(decided), 'accuracy': round(correct / len(decided), 4) if decided else None, 'accuracy_range': evaluate.wilson(correct, len(decided)), 'brier': round(brier, 4), 'log_loss': round(log_loss, 4), 'calibration_error': ece, 'calibration': bins}
 
 def outcome_of(g: dict) -> float:
     m = g['home_score'] - g['away_score']
